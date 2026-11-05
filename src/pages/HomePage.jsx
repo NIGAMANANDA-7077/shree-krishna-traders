@@ -241,9 +241,6 @@ export default function HomePage({ onOpenQuote }) {
               <h2 className="s-heading text-3xl sm:text-5xl lg:text-6xl text-[#2D241C]">
                 VISIT OUR CENTRAL SUPPLY HUB.
               </h2>
-              <p className="text-sm sm:text-base text-[#5C4D3E] mt-2 max-w-2xl">
-                Authorised stockists &amp; direct godown dispatches. Walk in for counter inquiries or direct bulk pickups with instant GST billing.
-              </p>
             </div>
 
             <div className="flex items-center space-x-2 shrink-0">
