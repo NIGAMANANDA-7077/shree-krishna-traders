@@ -177,17 +177,8 @@ export default function HomePage({ onOpenQuote }) {
         {/* Hero Content (Clean & centered above the fold) */}
         <div ref={heroRef} className="max-w-6xl mx-auto w-full my-auto space-y-6 sm:space-y-8 lg:space-y-10 relative z-10">
 
-          {/* Eyebrow */}
-          <div className={`flex justify-start reveal d1 ${heroInView ? 'visible' : ''}`}>
-            <div className="s-pill max-w-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02] animate-pulse shrink-0" />
-              <span className="hidden sm:inline">INDUSTRIAL HARDWARE, FASTENERS &amp; SITE CONSUMABLES · CUTTACK, ODISHA</span>
-              <span className="sm:hidden text-[10px]">INDUSTRIAL HARDWARE &amp; SUPPLIES · CUTTACK</span>
-            </div>
-          </div>
-
           {/* Headline */}
-          <div className={`space-y-3 reveal d2 ${heroInView ? 'visible' : ''}`}>
+          <div className={`space-y-3 reveal d1 ${heroInView ? 'visible' : ''}`}>
             <h1 className="s-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] text-[#2D241C] leading-[1.05]">
               BUILT TO<br />
               <span className="text-[#F45F02]">SUPPLY.</span>
@@ -198,7 +189,7 @@ export default function HomePage({ onOpenQuote }) {
           </div>
 
           {/* Subtitle & CTAs */}
-          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end pt-2 reveal d3 ${heroInView ? 'visible' : ''}`}>
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end pt-2 reveal d2 ${heroInView ? 'visible' : ''}`}>
             <div className="lg:col-span-7">
               <p className="text-sm sm:text-base lg:text-lg text-[#5C4D3E] leading-relaxed max-w-2xl">
                 Authorised stockists &amp; project suppliers of genuine industrial fasteners, chemical anchors, HP Landmark self-drilling screws, power tools, and construction chemicals. Direct dispatches from our Madhupatna, Cuttack godown to project sites across Odisha.
