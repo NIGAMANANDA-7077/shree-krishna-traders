@@ -178,11 +178,14 @@ export default function HomePage({ onOpenQuote }) {
         <div ref={heroRef} className="max-w-6xl mx-auto w-full my-auto space-y-6 sm:space-y-8 lg:space-y-10 relative z-10">
 
           {/* Headline */}
-          <div className={`reveal d1 ${heroInView ? 'visible' : ''}`}>
-            <h1 className="s-heading text-5xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[104px] text-[#2D241C] leading-[1.02]">
-              BUILT TO<br />
-              <span className="text-[#F45F02]">SUPPLY.</span>
+          <div className={`space-y-3 sm:space-y-4 reveal d1 ${heroInView ? 'visible' : ''}`}>
+            <h1 className="s-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[90px] text-[#2D241C] leading-[1.04]">
+              ENGINEERED TO DELIVER.<br />
+              <span className="text-[#F45F02]">BUILT TO SUSTAIN.</span>
             </h1>
+            <p className="s-heading text-lg sm:text-2xl md:text-3xl text-[#9A8470] tracking-wide">
+              WHERE WE ARE FOR YOU EVERYTHING.
+            </p>
           </div>
 
           {/* Subtitle & CTAs */}
