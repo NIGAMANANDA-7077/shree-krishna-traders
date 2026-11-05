@@ -236,7 +236,7 @@ export default function HomePage({ onOpenQuote }) {
             <div>
               <div className="s-pill mb-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02] animate-pulse shrink-0" />
-                <span className="text-[11px] sm:text-xs">LIVE WAREHOUSE HEADQUARTERS · MADHUPATNA, CUTTACK</span>
+                <span className="text-[11px] sm:text-xs">REACH OUT TO US WHERE WE ARE</span>
               </div>
               <h2 className="s-heading text-3xl sm:text-5xl lg:text-6xl text-[#2D241C]">
                 VISIT OUR CENTRAL SUPPLY HUB.
