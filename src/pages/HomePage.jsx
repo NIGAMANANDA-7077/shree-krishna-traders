@@ -239,7 +239,7 @@ export default function HomePage({ onOpenQuote }) {
                 <span className="text-[11px] sm:text-xs">REACH OUT TO US WHERE WE ARE</span>
               </div>
               <h2 className="s-heading text-3xl sm:text-5xl lg:text-6xl text-[#2D241C]">
-                VISIT OUR CENTRAL SUPPLY HUB.
+                JUST VISIT YOUR DESTINATION WITH YOUR PERCEPTION.
               </h2>
             </div>
 
