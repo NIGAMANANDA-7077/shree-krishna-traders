@@ -18,7 +18,6 @@ import { companyInfo, productCategories, brands } from '../data/companyData';
 import HomeHero from '../components/HomeHero';
 import CompanyIntroduction from '../components/CompanyIntroduction';
 import FeaturesSection from '../components/FeaturesSection';
-import IndustriesSection from '../components/IndustriesSection';
 import ProductMarqueeGallery from '../components/ProductMarqueeGallery';
 import FaqSection from '../components/FaqSection';
 import CategoryCard from '../components/CategoryCard';
@@ -66,11 +65,11 @@ export default function HomePage({ onOpenQuote }) {
               <div className="flex items-center gap-3 mb-3">
                 <span className="block w-8 h-[3px] bg-[#ff571d]" />
                 <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">
-                  REACH OUT TO US WHERE WE ARE
+                  REACH OUT TO US
                 </span>
               </div>
               <h2 className="font-['Oswald'] font-bold uppercase text-3xl sm:text-5xl lg:text-6xl text-[#001134] leading-[0.95]">
-                JUST VISIT YOUR DESTINATION WITH YOUR PERCEPTION.
+                VISIT OUR DESTINATION WITH YOUR PERCEPTION.
               </h2>
             </div>
 
@@ -116,17 +115,17 @@ export default function HomePage({ onOpenQuote }) {
               />
 
               {/* Floating Top Bar Control */}
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10 gap-2">
+              <div className="absolute top-4 left-4 right-4 flex flex-col items-start sm:flex-row sm:items-center justify-between pointer-events-none z-10 gap-2">
                 {/* Live GPS Beacon Pill */}
-                <div className="pointer-events-auto flex items-center space-x-2.5 px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[rgba(30,22,21,0.12)] shadow-md">
+                <div className="pointer-events-auto max-w-full min-h-11 flex items-center space-x-2 px-3 sm:px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[rgba(30,22,21,0.12)] shadow-md">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F45F02] opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F45F02]"></span>
                   </span>
                   <span className="text-[11px] font-mono font-bold tracking-wider text-[#2D241C]">
-                    LIVE GPS · MADHUPATNA WAREHOUSE
+                    MADHUPATNA, CUTTACK
                   </span>
-                  <span className="hidden sm:inline-block text-[10px] font-mono text-[#9A8470] border-l border-[rgba(30,22,21,0.12)] pl-2">
+                  <span className="hidden md:inline-block text-[10px] font-mono text-[#9A8470] border-l border-[rgba(30,22,21,0.12)] pl-2">
                     {companyInfo.address.coordinates}
                   </span>
                 </div>
@@ -135,7 +134,7 @@ export default function HomePage({ onOpenQuote }) {
                 <button
                   type="button"
                   onClick={() => setMapExpanded(!mapExpanded)}
-                  className={`pointer-events-auto flex items-center space-x-2 px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 shadow-lg ${
+                  className={`pointer-events-auto min-h-11 flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 shadow-lg ${
                     mapExpanded
                       ? 'bg-[#2D241C] text-white hover:bg-[#F45F02]'
                       : 'bg-[#F45F02] text-white hover:bg-[#E05300] hover:scale-105 active:scale-95'
@@ -149,8 +148,8 @@ export default function HomePage({ onOpenQuote }) {
                     </>
                   ) : (
                     <>
-                      <LuSparkles className="w-3.5 h-3.5 animate-pulse text-amber-200" />
-                      <span className="font-semibold">Expand Live Map</span>
+                      <LuSparkles className="hidden sm:block w-3.5 h-3.5 animate-pulse text-amber-200" />
+                      <span className="font-semibold"><span className="sm:hidden">Expand Map</span><span className="hidden sm:inline">Expand Live Map</span></span>
                       <LuMaximize2 className="w-3.5 h-3.5" />
                     </>
                   )}
@@ -159,13 +158,13 @@ export default function HomePage({ onOpenQuote }) {
 
               {/* Expanded Mode: High-Tech Full HUD Dock at bottom */}
               {mapExpanded && (
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white/98 backdrop-blur-2xl rounded-2xl sm:rounded-3xl border border-[rgba(30,22,21,0.12)] p-5 sm:p-6 shadow-2xl transition-all animate-in fade-in slide-in-from-bottom-6 duration-500 z-20">
+                <div className="absolute bottom-4 left-4 right-4 max-h-[65%] overflow-y-auto sm:bottom-6 sm:left-6 sm:right-6 bg-white/98 backdrop-blur-2xl rounded-2xl sm:rounded-3xl border border-[rgba(30,22,21,0.12)] p-4 sm:p-6 shadow-2xl transition-all animate-in fade-in slide-in-from-bottom-6 duration-500 z-20">
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                    {/* Warehouse Address & Coordinates */}
+                    {/* Address & Coordinates */}
                     <div className="md:col-span-6 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="px-2.5 py-0.5 rounded-full bg-[#F45F02]/10 text-[#F45F02] text-[10px] font-mono font-bold uppercase">
-                          📍 Verified Warehouse Location
+                          📍 Our Location
                         </span>
                         <span className="text-xs font-mono text-[#9A8470]">
                           Prop: <strong className="text-[#2D241C]">{companyInfo.proprietor}</strong>
@@ -174,8 +173,8 @@ export default function HomePage({ onOpenQuote }) {
                       <h4 className="text-base sm:text-lg font-bold text-[#2D241C] leading-snug">
                         {companyInfo.address.full}
                       </h4>
-                      <p className="text-xs text-[#5C4D3E] flex items-center space-x-2">
-                        <span className="font-mono text-[11px] bg-[#F5EDD8] px-2 py-0.5 rounded text-[#2D241C]">
+                      <p className="text-xs text-[#5C4D3E] flex flex-wrap items-center gap-2">
+                        <span className="max-w-full break-words font-mono text-[10px] sm:text-[11px] bg-[#F5EDD8] px-2 py-0.5 rounded text-[#2D241C]">
                           GPS: {companyInfo.address.coordinates}
                         </span>
                         <span className="text-[#9A8470]">· Open Mon–Sat 9AM–8PM</span>
@@ -218,7 +217,7 @@ export default function HomePage({ onOpenQuote }) {
                         </span>
                       </a>
 
-                      {/* Call Warehouse Button with Uiverse Bubbles */}
+                      {/* Call Button with Uiverse Bubbles */}
                       <a
                         href={`tel:${companyInfo.primaryPhone.replace(/\s+/g, '')}`}
                         className="btn-bubbles text-xs"
@@ -407,9 +406,6 @@ export default function HomePage({ onOpenQuote }) {
         </div>
       </section>
 
-      {/* ─── 6. INDUSTRIES ───────────────────────────────────────── */}
-      <IndustriesSection />
-
       {/* ─── 8. PRODUCT SCROLLING GALLERY (RIGHT TO LEFT) ─────────── */}
       <ProductMarqueeGallery onOpenQuote={onOpenQuote} />
 
@@ -464,7 +460,7 @@ export default function HomePage({ onOpenQuote }) {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center text-[#001134] font-semibold">
                       <LuMapPin className="w-3.5 h-3.5 text-[#ff571d] mr-1.5" />
-                      <span>Office &amp; Warehouse (Cuttack):</span>
+                      <span>Our Address (Cuttack):</span>
                     </div>
                     <a
                       href={companyInfo.googleMapsDirectLink}

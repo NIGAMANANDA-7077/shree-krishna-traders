@@ -4,6 +4,7 @@ import { galleryVideos } from '../data/companyData';
 import { useGalleryItems } from '../hooks/useGalleryItems';
 import GalleryModal from '../components/GalleryModal';
 import VideoModal from '../components/VideoModal';
+import { PageMotion, MotionHeading } from '../components/PageMotion';
 import '../components/ProductGallery.css';
 
 const videoTitles = ['Warehouse Tour', 'Stock & Dispatch', 'Fasteners & Anchors', 'Site Delivery', 'Materials Check', 'Tools & Equipment'];
@@ -19,14 +20,14 @@ export default function GalleryPage() {
   const photos = activeCategory === 'All Products' ? items : items.filter(item => item.category === activeCategory);
 
   return (
-    <div className="gallery-page">
+    <PageMotion className="gallery-page" motionKey={`${activeTab}:${activeCategory}:${items.length}`}>
       <header className="gallery-page__hero">
         <div className="product-gallery__container">
-          <h1 className="product-gallery__title">Gallery</h1>
-          <div className="gallery-page__toolbar">
+          <MotionHeading className="product-gallery__title">Gallery</MotionHeading>
+          <div data-page-reveal="rise" style={{ '--page-delay': '120ms' }} className="gallery-page__toolbar">
             <div className="gallery-page__tabs" role="group" aria-label="Gallery view">
               {['Photos', 'Videos', 'All'].map(tab => (
-                <button key={tab} type="button" className={activeTab === tab ? 'is-active' : ''} aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}>{tab}</button>
+                <button key={tab} type="button" data-page-magnetic className={activeTab === tab ? 'is-active' : ''} aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}>{tab}</button>
               ))}
             </div>
             {activeTab !== 'Videos' && (
@@ -41,26 +42,26 @@ export default function GalleryPage() {
       {activeTab !== 'Videos' && (
         <section className="gallery-page__section" aria-label="Product photos">
           <div className="product-gallery__container">
-            {activeTab === 'All' && <h2 className="gallery-page__section-title">Photos</h2>}
-            <div className="product-gallery__grid">
+            {activeTab === 'All' && <MotionHeading as="h2" className="gallery-page__section-title">Photos</MotionHeading>}
+            <div data-page-stagger className="product-gallery__grid">
               {photos.map((item, index) => (
-                <button
-                  key={activeCategory + '-' + item.id}
-                  type="button"
-                  className="media-card media-card--enter"
-                  style={{ '--card-index': index % 6 }}
-                  onClick={() => setPhotoSelection({ items: photos, index })}
-                  aria-label={'View photo: ' + item.title}
-                >
-                  <span className="media-card__image"><img src={item.image} alt={item.title} loading="lazy" width="1200" height="896" onError={event => { event.currentTarget.style.visibility = 'hidden'; }} /></span>
-                  <span className="media-card__footer">
-                    <span className="media-card__title">{item.title}</span>
-                    <span className="media-card__action" aria-hidden="true"><LuMaximize2 /></span>
-                  </span>
-                </button>
+                <div key={activeCategory + '-' + item.id} data-page-reveal="scale" className="h-full min-w-0">
+                  <button
+                    type="button"
+                    className="media-card h-full"
+                    onClick={() => setPhotoSelection({ items: photos, index })}
+                    aria-label={'View photo: ' + item.title}
+                  >
+                    <span className="media-card__image"><img src={item.image} alt={item.title} loading="lazy" width="1200" height="896" onError={event => { event.currentTarget.style.visibility = 'hidden'; }} /></span>
+                    <span className="media-card__footer">
+                      <span className="media-card__title">{item.title}</span>
+                      <span className="media-card__action" aria-hidden="true"><LuMaximize2 /></span>
+                    </span>
+                  </button>
+                </div>
               ))}
             </div>
-            {!photos.length && <p className="gallery-page__empty">No photos in this category.</p>}
+            {!photos.length && <p data-page-reveal="rise" className="gallery-page__empty">No photos in this category.</p>}
           </div>
         </section>
       )}
@@ -68,16 +69,18 @@ export default function GalleryPage() {
       {activeTab !== 'Photos' && (
         <section className="gallery-page__section" aria-label="Videos">
           <div className="product-gallery__container">
-            {activeTab === 'All' && <h2 className="gallery-page__section-title">Videos</h2>}
-            <div className="product-gallery__grid">
+            {activeTab === 'All' && <MotionHeading as="h2" className="gallery-page__section-title">Videos</MotionHeading>}
+            <div data-page-stagger className="product-gallery__grid">
               {videos.map((video, index) => (
-                <button key={video.id} type="button" className="media-card media-card--enter" style={{ '--card-index': index }} onClick={() => setVideoIndex(index)} aria-label={'Watch ' + video.title}>
-                  <span className="gallery-video__image">
-                    <video src={video.src} muted playsInline preload="metadata" aria-hidden="true" onLoadedMetadata={event => { const player = event.currentTarget; if (Number.isFinite(player.duration) && player.duration > 0) player.currentTime = Math.min(0.2, player.duration / 2); }} />
-                    <span className="gallery-video__play" aria-hidden="true"><LuPlay /></span>
-                  </span>
-                  <span className="media-card__footer"><span className="media-card__title">{video.title}</span><span className="gallery-video__duration">{video.duration}</span></span>
-                </button>
+                <div key={video.id} data-page-reveal="scale" className="h-full min-w-0">
+                  <button type="button" className="media-card h-full" onClick={() => setVideoIndex(index)} aria-label={'Watch ' + video.title}>
+                    <span className="gallery-video__image">
+                      <video src={video.src} muted playsInline preload="metadata" aria-hidden="true" onLoadedMetadata={event => { const player = event.currentTarget; if (Number.isFinite(player.duration) && player.duration > 0) player.currentTime = Math.min(0.2, player.duration / 2); }} />
+                      <span className="gallery-video__play" aria-hidden="true"><LuPlay /></span>
+                    </span>
+                    <span className="media-card__footer"><span className="media-card__title">{video.title}</span><span className="gallery-video__duration">{video.duration}</span></span>
+                  </button>
+                </div>
               ))}
             </div>
           </div>
@@ -86,6 +89,6 @@ export default function GalleryPage() {
 
       <GalleryModal isOpen={Boolean(photoSelection)} onClose={() => setPhotoSelection(null)} items={photoSelection?.items || []} currentIndex={photoSelection?.index || 0} onIndexChange={index => setPhotoSelection(current => current ? { ...current, index } : null)} />
       <VideoModal isOpen={videoIndex !== null} onClose={() => setVideoIndex(null)} videos={videos} currentIndex={videoIndex || 0} onIndexChange={setVideoIndex} />
-    </div>
+    </PageMotion>
   );
 }

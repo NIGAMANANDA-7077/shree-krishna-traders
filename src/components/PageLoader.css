@@ -1,0 +1,190 @@
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fffaf3;
+  color: #001134;
+  touch-action: none;
+  transform: translateY(0);
+  transition: transform 650ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.page-loader::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #ff571d;
+}
+
+.page-loader__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 17, 52, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 17, 52, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 8%, transparent 68%);
+  mask-image: radial-gradient(ellipse at center, #000 8%, transparent 68%);
+}
+
+.page-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px;
+  text-align: center;
+  transition: opacity 240ms ease, transform 450ms ease;
+}
+
+.page-loader__emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  animation: skt-loader-arrive 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.page-loader__outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-loader__outline-track { stroke: rgba(0, 17, 52, 0.1); stroke-width: 1; }
+
+.page-loader__outline-trace {
+  stroke: #ff571d;
+  stroke-width: 2;
+  stroke-dasharray: 24 76;
+  animation: skt-loader-trace 1600ms linear infinite;
+}
+
+.page-loader__logo { display: block; width: 76px; height: 76px; object-fit: contain; }
+.page-loader__brand { margin-top: 28px; }
+
+.page-loader__name,
+.page-loader__trade {
+  margin: 0;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+}
+
+.page-loader__name {
+  font-size: clamp(30px, 5.5vw, 46px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.035em;
+  animation: skt-loader-arrive 650ms 70ms both;
+}
+
+.page-loader__trade {
+  margin-top: 9px;
+  padding-left: 0.32em;
+  color: #ff571d;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.32em;
+  animation: skt-loader-arrive 650ms 140ms both;
+}
+
+.page-loader__activity {
+  width: 170px;
+  margin-top: 34px;
+  animation: skt-loader-arrive 650ms 200ms both;
+}
+
+.page-loader__rail {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(0, 17, 52, 0.1);
+}
+
+.page-loader__rail span {
+  position: absolute;
+  inset: 0;
+  background: #ff571d;
+  transform: translateX(-100%) scaleX(0.35);
+  animation: skt-loader-sweep 1300ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.page-loader__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: #7a756c;
+  font-family: 'Heebo', Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.page-loader__dots { display: flex; gap: 3px; }
+.page-loader__dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ff571d;
+  animation: skt-loader-dot 1050ms ease-in-out infinite;
+}
+.page-loader__dots i:nth-child(2) { animation-delay: 140ms; }
+.page-loader__dots i:nth-child(3) { animation-delay: 280ms; }
+
+.page-loader[data-page-loader='exit'] { pointer-events: none; transform: translateY(-100%); }
+.page-loader[data-page-loader='exit'] .page-loader__content { opacity: 0; transform: translateY(-24px); }
+
+@keyframes skt-loader-arrive {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes skt-loader-trace { to { stroke-dashoffset: -100; } }
+@keyframes skt-loader-sweep {
+  from { transform: translateX(-85%) scaleX(0.35); }
+  to { transform: translateX(85%) scaleX(0.35); }
+}
+@keyframes skt-loader-dot {
+  0%, 70%, 100% { opacity: 0.25; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-2px); }
+}
+
+@media (max-width: 480px) {
+  .page-loader__emblem { width: 104px; height: 104px; }
+  .page-loader__logo { width: 66px; height: 66px; }
+  .page-loader__brand { margin-top: 23px; }
+  .page-loader__name { font-size: clamp(24px, 7.5vw, 34px); }
+  .page-loader__trade { font-size: 14px; }
+  .page-loader__activity { margin-top: 28px; width: 144px; }
+}
+
+@media (max-height: 420px) {
+  .page-loader__content { padding: 16px; }
+  .page-loader__emblem { width: 80px; height: 80px; }
+  .page-loader__logo { width: 52px; height: 52px; }
+  .page-loader__brand { margin-top: 16px; }
+  .page-loader__name { font-size: 28px; }
+  .page-loader__trade { margin-top: 4px; font-size: 13px; }
+  .page-loader__activity { margin-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader,
+  .page-loader *,
+  .page-loader::after { animation: none !important; transition: none !important; }
+}

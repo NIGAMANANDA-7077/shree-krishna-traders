@@ -141,10 +141,35 @@
   85%, 100% { transform: translateX(150%); }
 }
 
-@media (max-width: 640px) {
-  .contact-dock { width: 174px; }
-  .contact-dock__actions { width: 122px; }
-  .contact-dock__action { min-height: 44px; padding: 0 12px; font-size: 12px; }
+@media (max-width: 1023px) {
+  .contact-dock {
+    top: auto;
+    right: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+    transform: none;
+  }
+  .contact-dock__toggle {
+    width: 48px;
+    border-right: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 14px;
+  }
+  .contact-dock__toggle-arrow { transform: rotate(90deg); }
+  .contact-dock--open .contact-dock__toggle-arrow { transform: rotate(270deg); }
+  .contact-dock__actions {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: 148px;
+    transform: none;
+  }
+  .contact-dock__action { min-height: 46px; padding: 0 14px; font-size: 12px; transform: translateY(12px) scale(0.96); }
+  .contact-dock--open .contact-dock__action,
+  .contact-dock--open .contact-dock__action:hover,
+  .contact-dock--open .contact-dock__action:focus-visible { transform: translateY(0) scale(1); }
+  .contact-dock--footer-visible,
+  .contact-dock--footer-visible .contact-dock__actions { visibility: hidden; pointer-events: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

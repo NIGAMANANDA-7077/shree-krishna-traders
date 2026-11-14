@@ -2,35 +2,78 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LuPhone, LuMail, LuMapPin, LuArrowUpRight, LuMessageSquare } from 'react-icons/lu';
 import { companyInfo, productCategories, services } from '../data/companyData';
+import './Footer.css';
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative z-20">
 
-      {/* Pre-Footer CTA Strip (Flame Orange #ff571d) */}
-      <div style={{background: '#ff571d'}} className="py-14">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div>
-            <p className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-white/80 mb-2">
-              READY TO PARTNER?
-            </p>
-            <h2 className="font-['Oswald'] font-bold text-3xl lg:text-4xl text-white uppercase leading-tight">
-              ODISHA'S MOST DEPENDABLE<br className="hidden lg:block" /> INDUSTRIAL SUPPLY PARTNER — CALL US TODAY.
-            </h2>
+      {/* Compact footer for phones; the full directory stays on larger screens. */}
+      <div className="md:hidden bg-[#001134] border-t border-white/10">
+        <div className="max-w-md mx-auto px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="flex items-center justify-between">
+            <Link
+              to="/"
+              aria-label="Shree Krishna Traders home"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff571d]"
+            >
+              <img
+                src="/images/logo/skt-monogram-emblem.png"
+                alt=""
+                width="36"
+                height="36"
+                className="h-9 w-9 object-contain"
+              />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 font-['Heebo'] text-xs font-medium text-[#cbd5e1] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff571d]"
+            >
+              Contact <LuArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <a
+              href={companyInfo.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp (opens in a new tab)"
+              className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg bg-[#ff571d] px-3 font-['Heebo'] text-sm font-semibold text-[#001134] transition-colors hover:bg-[#ff743f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <LuMessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp
+            </a>
+            <a
+              href={`tel:${companyInfo.primaryPhone.replace(/\s+/g, '')}`}
+              aria-label={`Call Shree Krishna Traders at ${companyInfo.primaryPhone}`}
+              className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-3 font-['Heebo'] text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff571d]"
+            >
+              <LuPhone className="h-4 w-4 shrink-0" aria-hidden="true" /> Call
+            </a>
+          </div>
+
+          <p className="mt-3 text-center font-['Heebo'] text-[11px] leading-4 text-[#94a3b8]">
+            © {year} Shree Krishna Traders
+          </p>
+        </div>
+      </div>
+
+      {/* Pre-Footer CTA Strip (Flame Orange #ff571d) */}
+      <div style={{background: '#ff571d'}} className="hidden md:block py-14">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-center">
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
               href={companyInfo.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-[#ff571d] px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#001134] hover:text-white transition-all shadow-md"
+              className="inline-flex items-center justify-center gap-2 bg-white text-[#ff571d] px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#001134] hover:text-white transition-all shadow-md"
             >
               <LuMessageSquare className="w-4 h-4" /> WhatsApp Us
             </a>
             <a
               href={`tel:${companyInfo.primaryPhone}`}
-              className="inline-flex items-center gap-2 border-2 border-white text-white px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-white hover:text-[#ff571d] transition-all"
+              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-white hover:text-[#ff571d] transition-all"
             >
               <LuPhone className="w-4 h-4" /> {companyInfo.primaryPhone}
             </a>
@@ -39,12 +82,12 @@ export default function Footer() {
       </div>
 
       {/* Main Dark Footer (Deep Industrial Midnight Navy #001134) */}
-      <div style={{background: '#001134'}}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div style={{background: '#001134'}} className="site-footer__desktop hidden md:block">
+        <div className="site-footer__grid max-w-7xl mx-auto px-6 lg:px-12 py-12 xl:py-14">
 
           {/* Brand Column */}
           <div className="space-y-5">
-            <Link to="/" className="flex items-center gap-3 group">
+            <Link to="/" className="flex min-h-12 items-center gap-3 group">
               <img
                 src="/images/logo/skt-monogram-emblem.png"
                 alt="Shree Krishna Traders Monogram Logo"
@@ -71,17 +114,16 @@ export default function Footer() {
 
           {/* Products */}
           <div>
-            <h4 className="font-['Oswald'] font-semibold text-sm text-white uppercase tracking-widest mb-5 pb-3 border-b border-white/10">
+            <h4 className="site-footer__heading font-['Oswald'] font-semibold text-sm text-white uppercase tracking-widest">
               Products
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="site-footer__links">
               {productCategories.slice(0, 7).map(c => (
                 <li key={c.id}>
                   <Link
                     to={`/products/${c.id}`}
-                    className="font-['Heebo'] text-sm text-[#94a3b8] hover:text-[#ff571d] transition-colors flex items-center gap-2 group"
+                    className="font-['Heebo'] text-sm text-[#94a3b8] hover:text-[#ff571d] transition-colors block leading-relaxed"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff571d] opacity-0 group-hover:opacity-100 transition-opacity" />
                     {c.title}
                   </Link>
                 </li>
@@ -99,17 +141,16 @@ export default function Footer() {
 
           {/* Company & Services */}
           <div>
-            <h4 className="font-['Oswald'] font-semibold text-sm text-white uppercase tracking-widest mb-5 pb-3 border-b border-white/10">
+            <h4 className="site-footer__heading font-['Oswald'] font-semibold text-sm text-white uppercase tracking-widest">
               Services &amp; Links
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="site-footer__links">
               {services.map(s => (
                 <li key={s.id}>
                   <Link
                     to="/services"
-                    className="font-['Heebo'] text-sm text-[#94a3b8] hover:text-[#ff571d] transition-colors flex items-center gap-2 group"
+                    className="font-['Heebo'] text-sm text-[#94a3b8] hover:text-[#ff571d] transition-colors block leading-relaxed"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff571d] opacity-0 group-hover:opacity-100 transition-opacity" />
                     {s.title}
                   </Link>
                 </li>
@@ -125,10 +166,10 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-['Oswald'] font-semibold text-sm text-white uppercase tracking-widest mb-5 pb-3 border-b border-white/10">
-              Cuttack Warehouse
+            <h4 className="site-footer__heading font-['Oswald'] font-semibold text-sm text-white uppercase tracking-widest">
+              Our Location
             </h4>
-            <div className="space-y-4">
+            <div className="site-footer__contact space-y-4">
               <a
                 href={companyInfo.googleMapsDirectLink}
                 target="_blank"
@@ -149,14 +190,16 @@ export default function Footer() {
                 <a key={p.number} href={`tel:${p.clean}`} className="flex items-center gap-3 group">
                   <LuPhone className="w-4 h-4 text-[#ff571d] shrink-0" />
                   <div>
-                    <div className="font-['Heebo'] text-[10px] text-[#64748b] uppercase tracking-wide">{p.label}</div>
+                    {p.label && (
+                      <div className="font-['Heebo'] text-[10px] text-[#64748b] uppercase tracking-wide">{p.label}</div>
+                    )}
                     <div className="font-['Heebo'] text-sm text-[#94a3b8] group-hover:text-[#ff571d] transition-colors font-mono">{p.number}</div>
                   </div>
                 </a>
               ))}
               <a href={`mailto:${companyInfo.email}`} className="flex items-center gap-3 group">
                 <LuMail className="w-4 h-4 text-[#ff571d] shrink-0" />
-                <div className="font-['Heebo'] text-sm text-[#94a3b8] group-hover:text-[#ff571d] transition-colors break-all">
+                <div className="site-footer__email font-['Heebo'] text-sm text-[#94a3b8] group-hover:text-[#ff571d] transition-colors">
                   {companyInfo.email}
                 </div>
               </a>
@@ -166,9 +209,9 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/5 py-6">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-['Heebo'] text-[#64748b]">
+          <div className="site-footer__bottom max-w-7xl mx-auto px-6 lg:px-12 text-xs font-['Heebo'] text-[#64748b]">
             <span>© {year} Shree Krishna Traders. All rights reserved. Madhupatna, Cuttack – 753010, Odisha, India.</span>
-            <span className="text-[#ff571d] font-medium">{companyInfo.timings}</span>
+            <span className="site-footer__hours text-[#ff571d] font-medium">{companyInfo.timings}</span>
           </div>
         </div>
       </div>

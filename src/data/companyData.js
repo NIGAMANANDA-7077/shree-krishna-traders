@@ -21,7 +21,7 @@ export const companyInfo = {
     coordinates: "20°26'59.8\"N 85°53'57.7\"E"
   },
   phones: [
-    { label: "Primary Order Desk", number: "+91 9437564007", clean: "+919437564007" },
+    { number: "+91 9437564007", clean: "+919437564007" },
     { label: "Project & Site Support", number: "+91 7008585258", clean: "+917008585258" }
   ],
   primaryPhone: "+91 9437564007",
@@ -287,10 +287,10 @@ export const services = [
     id: "industrial-material-supply",
     title: "Industrial Material Supply",
     serviceNumber: "01",
-    tagline: "End-to-End Site Consumables & Fasteners",
     shortDesc: "Bulk procurement and scheduled batch dispatch of certified fasteners, structural consumables, and maintenance hardware.",
     fullDesc: "We eliminate procurement bottlenecks for EPC contractors and manufacturing units by acting as a single-window source for genuine fasteners, consumables, and hardware. We coordinate stock availability, lot test certifications, and staggered site dispatches across Odisha.",
     image: "/images/products/Industrial fastener 1.jpeg",
+    imageAlt: "Industrial fasteners stocked for material supply",
     features: [
       "Consolidated multi-category billing & scheduled site drops",
       "Original manufacturer test certificates (MTC) on request",
@@ -303,10 +303,10 @@ export const services = [
     id: "construction-chemical-supply",
     title: "Construction Chemical Supply",
     serviceNumber: "02",
-    tagline: "Technical Admixtures & Structural Compounds",
     shortDesc: "Supply of high-grade concrete admixtures, non-shrink grouts, repair mortars, and surface treatments.",
     fullDesc: "We provide technical grade construction chemicals suited for critical civil infrastructure. Our team assists clients with batch sizing, dosage guidance, compatibility checks, and prompt deliveries directly to batching plants and project sites.",
     image: "/images/products/Construction Chemicals 1.jpeg",
+    imageAlt: "Construction chemical container available for project supply",
     features: [
       "Admixture batching support for RMC and on-site batching plants",
       "Micro-concrete and non-shrink grouts for machinery foundation bolting",
@@ -319,10 +319,11 @@ export const services = [
     id: "waterproofing-solutions",
     title: "Waterproofing Solutions",
     serviceNumber: "03",
-    tagline: "Comprehensive Moisture Protection Systems",
     shortDesc: "Complete material supply and application guidance for structural basements, terraces, water retention tanks, and joints.",
     fullDesc: "Water ingress causes severe structural deterioration. We supply integrated waterproofing systems including crystalline waterproofing, acrylic elastomeric terrace membranes, polymer cementitious coatings, and joint waterstops backed by verified technical application procedures.",
-    image: "/images/products/Waterproofing Solutions 1.jpeg",
+    image: "/images/services/waterproofing-application.jpg",
+    imageAlt: "Worker applying a waterproof coating to a concrete terrace",
+    imagePosition: "center 65%",
     features: [
       "Comprehensive surface preparation guidance & moisture barrier systems",
       "Terrace, podium, basement raft, and retaining wall protection",
@@ -333,12 +334,12 @@ export const services = [
   },
   {
     id: "bird-safety-net-installation",
-    title: "Bird Safety Net Supply & Installation",
+    title: "Bird Protection Netting Solutions",
     serviceNumber: "04",
-    tagline: "Specialized Garware Netting with Rigging Support",
     shortDesc: "High-density UV-stabilized bird netting supply and certified installation for factory sheds, warehouses, and balconies.",
     fullDesc: "Bird droppings and nesting pose serious hygiene, health, and corrosion hazards inside industrial factories, food processing facilities, and warehouses. We supply high-density, UV-stabilized Garware bird safety nets and provide professional installation services with SS wire rope rigging and heavy-duty corner fasteners.",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/services/bird-protection-netting.jpg",
+    imageAlt: "Bird protection netting secured beneath an industrial warehouse canopy",
     features: [
       "Authentic Garware high-density UV-stabilized nylon & HDPE netting",
       "Corrosion-resistant SS 304 wire rope framework and tension turnbuckles",
@@ -351,10 +352,10 @@ export const services = [
     id: "chemical-anchoring",
     title: "Chemical Anchoring Services & Material",
     serviceNumber: "05",
-    tagline: "Precision Rebar Dowelling & Structural Anchoring",
     shortDesc: "Supply of pure epoxy/vinylester chemical anchors, threaded studs, dispensing tools, and pull-out verification support.",
     fullDesc: "Heavy industrial loads demand unyielding anchoring security. We supply pure epoxy injection mortars, mechanical through-bolts, and threaded anchor rods from fischer and RAWLPLUG. We also assist contractors with rebar dowelling hole drilling diameters, embedment depth calculations, and on-site dispensing guidance.",
     image: "/images/products/Mechanical and chemical anchors Anchoring systems 2.jpeg",
+    imageAlt: "Chemical anchoring cartridge and injection equipment",
     features: [
       "Pure epoxy chemical anchors approved for cracked & uncracked concrete",
       "Heavy machinery base-plate anchoring and crane rail fixing",
@@ -367,10 +368,10 @@ export const services = [
     id: "project-based-supply",
     title: "Project-Based Supply Coordination",
     serviceNumber: "06",
-    tagline: "Dedicated Contractor & Site Fulfillment",
     shortDesc: "Dedicated material coordination, buffer stocks, and urgent site delivery for infrastructure and turnkey contracts.",
     fullDesc: "Managing multiple industrial vendors leads to site downtime and cost overruns. Shree Krishna Traders acts as an agile project supply coordinator for contractors operating across Odisha. We maintain buffer reserves for contracted bills of quantities (BOQ) and manage urgent dispatches directly to project sites.",
-    image: "/images/products/Project Material Supply 1.jpeg",
+    image: "/images/services/project-material-delivery.jpg",
+    imageAlt: "Site coordinator checking a delivery of fasteners and construction materials",
     features: [
       "Dedicated single point of contact for project purchase managers",
       "Milestone-based delivery schedules synchronized with site progress",

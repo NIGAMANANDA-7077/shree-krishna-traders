@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { LuShieldCheck, LuWrench, LuSparkles, LuPhone, LuMessageSquare, LuArrowUpRight, LuCircleCheck, LuMapPin } from 'react-icons/lu';
+import { LuPhone, LuMessageSquare, LuMapPin } from 'react-icons/lu';
 import { services, companyInfo } from '../data/companyData';
 import ServiceCard from '../components/ServiceCard';
-import { useInView } from '../hooks/useInView';
+import { PageMotion, MotionHeading } from '../components/PageMotion';
 
 export default function ServicesPage({ onOpenQuote }) {
-  const [heroRef, heroInView] = useInView({ threshold: 0.1 });
   const [activeFilter, setActiveFilter] = useState('all');
 
   const filterTabs = [
@@ -22,45 +21,38 @@ export default function ServicesPage({ onOpenQuote }) {
   });
 
   return (
-    <div className="s-section-cream min-h-screen">
+    <PageMotion className="s-section-cream min-h-screen" motionKey={activeFilter}>
       {/* ─── HERO SECTION WITH ANIMATED ACCENTS ─────────────────── */}
       <section className="relative pt-36 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8 s-section-cream overflow-hidden">
         {/* Ambient Glowing Background Accents */}
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-[#F45F02]/15 via-amber-200/25 to-transparent rounded-full blur-3xl pointer-events-none animate-glow-pulse" />
         <div className="absolute top-40 right-10 w-72 h-72 bg-[#F45F02]/10 rounded-full blur-2xl pointer-events-none animate-float" />
 
-        <div className="max-w-6xl mx-auto relative z-10" ref={heroRef}>
-          {/* Top Pill with live pulsing beacon */}
-          <div className={`s-pill mb-6 reveal d1 ${heroInView ? 'visible' : ''} bg-white/80 backdrop-blur-md shadow-sm border-[rgba(244,95,2,0.25)]`}>
-            <span className="w-2 h-2 rounded-full bg-[#F45F02] animate-ping" />
-            <span className="font-mono text-xs tracking-wider text-[#3D2C1E]">
-              SPECIALIZED INDUSTRIAL EXECUTION · CUTTACK, ODISHA
-            </span>
-          </div>
-
+        <div className="max-w-6xl mx-auto relative z-10">
           {/* Animated Vibrant Heading (Warm, not harsh black) */}
-          <div className={`mb-6 reveal d2 ${heroInView ? 'visible' : ''}`}>
-            <h1 className="s-heading text-5xl sm:text-7xl lg:text-8xl xl:text-9xl leading-[0.92] tracking-tight text-[#2E2216]">
+          <div className="mb-6">
+            <MotionHeading className="s-heading text-5xl sm:text-7xl lg:text-8xl xl:text-9xl leading-[0.92] tracking-tight text-[#2E2216]">
               INDUSTRIAL &amp; SITE <br />
-              <span className="inline-block bg-gradient-to-r from-[#F45F02] via-[#FF8533] to-[#E05200] bg-clip-text text-transparent animate-shimmer-text drop-shadow-[0_4px_30px_rgba(244,95,2,0.25)]">
+              <span className="inline-block motion-heading__accent drop-shadow-[0_4px_30px_rgba(244,95,2,0.25)]">
                 SERVICES.
               </span>
-            </h1>
+            </MotionHeading>
           </div>
 
           {/* Warm Subtitle & Intro */}
-          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-end reveal d3 ${heroInView ? 'visible' : ''}`}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              <p className="text-base sm:text-lg text-[#655444] leading-relaxed max-w-2xl">
-                Beyond supplying genuine hardware, Shree Krishna Traders provides turnkey execution support across Odisha. From specialized <strong className="text-[#F45F02] font-semibold">Garware bird safety net rigging</strong> to <strong className="text-[#F45F02] font-semibold">high-load chemical rebar anchoring</strong>, precision machine grouting, and project site material coordination.
+              <p className="font-['Arial'] text-sm sm:text-base font-normal text-[#655444] leading-relaxed max-w-2xl" data-page-reveal="rise" style={{ '--page-delay': '160ms' }}>
+                Shree Krishna Traders supports civil contractors, PEB fabricators and industries across Odisha with material supply and site work. Our services include bird safety net installation, chemical anchoring, waterproofing and grouting.
               </p>
             </div>
 
             {/* Quick Actions */}
-            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end" data-page-reveal="rise" style={{ '--page-delay': '230ms' }}>
               <button
                 onClick={() => onOpenQuote('General Service Enquiry')}
                 className="animated-button"
+                data-page-magnetic
               >
                 <span className="circle" />
                 <span className="text">Request Service Quote</span>
@@ -70,32 +62,6 @@ export default function ServicesPage({ onOpenQuote }) {
             </div>
           </div>
 
-          {/* Animated Highlights Row */}
-          <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-12 pt-8 border-t border-[rgba(30,22,21,0.08)] reveal d4 ${heroInView ? 'visible' : ''}`}>
-            <div className="s-card p-4 bg-white/90 backdrop-blur-sm border-[rgba(30,22,21,0.08)] hover:border-[#F45F02]/40 transition-colors">
-              <div className="text-[10px] font-mono text-[#9A8470] uppercase">Materials</div>
-              <div className="font-display font-black text-xl text-[#2E2216] mt-0.5">100% GENUINE</div>
-              <div className="text-[11px] text-[#655444] mt-1">Hilti, fischer &amp; Garware certified</div>
-            </div>
-
-            <div className="s-card p-4 bg-white/90 backdrop-blur-sm border-[rgba(30,22,21,0.08)] hover:border-[#F45F02]/40 transition-colors">
-              <div className="text-[10px] font-mono text-[#9A8470] uppercase">On-Site Work</div>
-              <div className="font-display font-black text-xl text-[#F45F02] mt-0.5">RIGGING &amp; ANCHORS</div>
-              <div className="text-[11px] text-[#655444] mt-1">Trained height &amp; core technicians</div>
-            </div>
-
-            <div className="s-card p-4 bg-white/90 backdrop-blur-sm border-[rgba(30,22,21,0.08)] hover:border-[#F45F02]/40 transition-colors">
-              <div className="text-[10px] font-mono text-[#9A8470] uppercase">Coverage</div>
-              <div className="font-display font-black text-xl text-[#2E2216] mt-0.5">ALL ODISHA</div>
-              <div className="text-[11px] text-[#655444] mt-1">Cuttack, BBSR, Paradeep &amp; Angul</div>
-            </div>
-
-            <div className="s-card p-4 bg-white/90 backdrop-blur-sm border-[rgba(30,22,21,0.08)] hover:border-[#F45F02]/40 transition-colors">
-              <div className="text-[10px] font-mono text-[#9A8470] uppercase">Compliance</div>
-              <div className="font-display font-black text-xl text-[#F45F02] mt-0.5">MTC &amp; GST</div>
-              <div className="text-[11px] text-[#655444] mt-1">Full documentation for audits</div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -103,7 +69,7 @@ export default function ServicesPage({ onOpenQuote }) {
       <section className="py-16 s-section-white border-t border-[rgba(30,22,21,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Interactive Filter Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-[rgba(30,22,21,0.07)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-[rgba(30,22,21,0.07)]" data-page-reveal="rise">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-mono text-[#9A8470] uppercase tracking-wider mr-2 hidden sm:inline">
                 Filter Capabilities:
@@ -134,26 +100,29 @@ export default function ServicesPage({ onOpenQuote }) {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredServices.map(service => (
-              <ServiceCard
-                key={service.id}
-                service={service}
-                onQuoteClick={t => onOpenQuote(t)}
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-page-stagger>
+            {filteredServices.map((service, index) => (
+              <div key={service.id} data-page-reveal="rise" style={{ '--page-delay': `${(index % 3) * 90}ms` }}>
+                <div className="h-full rounded-[1.5rem]" data-page-hover>
+                  <ServiceCard
+                    service={service}
+                    onQuoteClick={t => onOpenQuote(t)}
+                  />
+                </div>
+              </div>
             ))}
           </div>
 
           {/* Bottom Site Visit Callout */}
-          <div className="mt-16 s-card p-6 sm:p-10 bg-gradient-to-br from-[#FFF7EC] to-[#FBF1E2] border border-[#F45F02]/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+          <div className="mt-16 s-card p-6 sm:p-10 bg-gradient-to-br from-[#FFF7EC] to-[#FBF1E2] border border-[#F45F02]/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm" data-page-reveal="scale">
             <div className="space-y-2">
               <div className="s-pill text-[10px] bg-white">
                 <LuMapPin className="w-3 h-3 text-[#F45F02]" />
                 <span>ON-SITE SITE VISITS &amp; MEASUREMENT IN ODISHA</span>
               </div>
-              <h3 className="font-display font-black text-2xl sm:text-3xl text-[#2E2216]">
+              <MotionHeading as="h3" className="font-display font-black text-2xl sm:text-3xl text-[#2E2216]">
                 REQUIRE SITE INSPECTION OR TECHNICAL SIZING?
-              </h3>
+              </MotionHeading>
               <p className="text-xs sm:text-sm text-[#655444] max-w-2xl">
                 Our team assists with bird netting dimension surveys, rebar anchor hole sizing, and waterproofing material estimates directly at your Cuttack or Bhubaneswar project location.
               </p>
@@ -165,6 +134,7 @@ export default function ServicesPage({ onOpenQuote }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cssbuttons-io btn-sm text-xs"
+                data-page-magnetic
               >
                 <span>
                   <LuMessageSquare className="w-4 h-4 mr-1.5 fill-current" />
@@ -185,6 +155,6 @@ export default function ServicesPage({ onOpenQuote }) {
           </div>
         </div>
       </section>
-    </div>
+    </PageMotion>
   );
 }

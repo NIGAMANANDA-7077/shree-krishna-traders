@@ -45,7 +45,7 @@ export default function App() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#FFF7EC] text-[#1A1208] selection:bg-[#F45F02] selection:text-white w-full max-w-full relative">
-      {/* 1. Page Reload / Initial Entrance Curtain Animation */}
+      {/* 1. Brand Loading Screen */}
       <PageLoader />
 
       {/* 2. Top Scroll Progress Line */}

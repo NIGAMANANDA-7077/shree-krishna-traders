@@ -32,11 +32,11 @@ export default function VideoModal({ isOpen, onClose, videos, currentIndex, onIn
 
       {/* Modal Dialog */}
       <div
-        className="relative z-10 max-w-4xl w-full bg-[#0F1C2E] text-white rounded-3xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.65)] border border-white/10 flex flex-col"
+        className="relative z-10 max-w-4xl w-full max-h-[calc(100dvh-1.5rem)] bg-[#0F1C2E] text-white rounded-3xl overflow-y-auto overscroll-contain shadow-[0_25px_70px_rgba(0,0,0,0.65)] border border-white/10 flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Strip */}
-        <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0A1424]">
+        <div className="sticky top-0 z-20 shrink-0 flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0A1424]">
           <div className="flex items-center gap-3 min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#F45F02] animate-pulse shrink-0" />
             <div className="min-w-0">
@@ -62,7 +62,7 @@ export default function VideoModal({ isOpen, onClose, videos, currentIndex, onIn
             </span>
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F45F02] text-white flex items-center justify-center transition-all duration-200"
+              className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#F45F02] text-white flex items-center justify-center transition-all duration-200"
               title="Close (Esc)"
             >
               <LuX className="w-4 h-4 stroke-[2.5]" />

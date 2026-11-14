@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId, useRef } from 'react';
 import { LuX, LuSend, LuCircleCheck } from 'react-icons/lu';
 import { companyInfo, productCategories } from '../data/companyData';
 
@@ -7,6 +7,62 @@ export default function QuotationModal({ isOpen, onClose, defaultCategory, initi
   const [form, setForm] = useState({ name: '', phone: '', category: activeCat, message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const dialogRef = useRef(null);
+  const overlayRef = useRef(null);
+  const closeRef = useRef(null);
+  const formId = useId();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const viewport = window.visualViewport;
+    const syncViewport = () => {
+      overlayRef.current?.style.setProperty('--quote-viewport-height', `${viewport?.height || window.innerHeight}px`);
+      overlayRef.current?.style.setProperty('--quote-viewport-top', `${viewport?.offsetTop || 0}px`);
+    };
+    const onKeyDown = event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const dialog = dialogRef.current;
+      const controls = dialog?.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]');
+      if (!controls?.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    syncViewport();
+    const focusFrame = requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', syncViewport);
+    viewport?.addEventListener('resize', syncViewport);
+    viewport?.addEventListener('scroll', syncViewport);
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', syncViewport);
+      viewport?.removeEventListener('resize', syncViewport);
+      viewport?.removeEventListener('scroll', syncViewport);
+      if (previouslyFocused?.isConnected) previouslyFocused.focus({ preventScroll: true });
+    };
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (isOpen) {
@@ -33,23 +89,25 @@ export default function QuotationModal({ isOpen, onClose, defaultCategory, initi
   };
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center px-4" onClick={onClose}>
-      <div className="absolute inset-0 bg-[#1A1208]/70 backdrop-blur-lg" />
-      <div className="relative z-10 w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-[rgba(30,22,21,0.1)] overflow-hidden"
+    <div ref={overlayRef} className="fixed inset-x-0 top-0 z-[200] flex items-center justify-center p-3 sm:p-4" style={{ height: 'var(--quote-viewport-height, 100vh)', top: 'var(--quote-viewport-top, 0px)' }} onClick={onClose}>
+      <div className="absolute inset-0 bg-[#1A1208]/70 backdrop-blur-lg" aria-hidden="true" />
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`${formId}-title`} tabIndex={-1}
+        className="relative z-10 flex min-h-0 w-full max-w-lg flex-col bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-[rgba(30,22,21,0.1)] overflow-hidden"
+        style={{ maxHeight: 'calc(var(--quote-viewport-height, 100vh) - 2rem)' }}
         onClick={e => e.stopPropagation()}>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-7 py-5 border-b border-[rgba(30,22,21,0.08)] bg-[#FFF7EC]">
-          <div>
+        <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-4 sm:px-7 sm:py-5 border-b border-[rgba(30,22,21,0.08)] bg-[#FFF7EC]">
+          <div className="min-w-0">
             <div className="s-pill-orange text-[9px] mb-1">QUOTATION DESK</div>
-            <h2 className="font-display font-black text-lg text-[#1A1208] uppercase">Request a Quotation</h2>
+            <h2 id={`${formId}-title`} className="font-display font-black text-base sm:text-lg text-[#1A1208] uppercase">Request a Quotation</h2>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full bg-white border border-[rgba(30,22,21,0.1)] flex items-center justify-center hover:bg-[#F45F02] hover:text-white transition-colors">
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="Close quotation form" className="w-11 h-11 shrink-0 rounded-full bg-white border border-[rgba(30,22,21,0.1)] flex items-center justify-center hover:bg-[#F45F02] hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F45F02]">
             <LuX className="w-4 h-4 stroke-[2.5]" />
           </button>
         </div>
 
-        <div className="p-7">
+        <div className="min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-7">
           {submitted ? (
             <div className="flex flex-col items-center text-center gap-5 py-8">
               <div className="w-14 h-14 rounded-full bg-[#F45F02]/10 flex items-center justify-center">
@@ -66,29 +124,29 @@ export default function QuotationModal({ isOpen, onClose, defaultCategory, initi
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Name *</label>
-                <input name="name" required value={form.name} onChange={handleChange} placeholder="Your name"
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-sm placeholder-[#C4B49A] focus:outline-none focus:border-[#F45F02] transition-colors" />
+                <label htmlFor={`${formId}-name`} className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Name *</label>
+                <input id={`${formId}-name`} name="name" autoComplete="name" required value={form.name} onChange={handleChange} placeholder="Your name"
+                  className="min-w-0 w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-base lg:text-sm placeholder-[#C4B49A] focus:outline-none focus:border-[#F45F02] transition-colors" />
               </div>
               <div>
-                <label className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Phone *</label>
-                <input name="phone" type="tel" required value={form.phone} onChange={handleChange} placeholder="+91 XXXXX XXXXX"
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-sm placeholder-[#C4B49A] focus:outline-none focus:border-[#F45F02] transition-colors" />
+                <label htmlFor={`${formId}-phone`} className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Phone *</label>
+                <input id={`${formId}-phone`} name="phone" type="tel" autoComplete="tel" required value={form.phone} onChange={handleChange} placeholder="+91 XXXXX XXXXX"
+                  className="min-w-0 w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-base lg:text-sm placeholder-[#C4B49A] focus:outline-none focus:border-[#F45F02] transition-colors" />
               </div>
               <div>
-                <label className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Category</label>
-                <select name="category" value={form.category} onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-sm focus:outline-none focus:border-[#F45F02] transition-colors">
+                <label htmlFor={`${formId}-category`} className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Category</label>
+                <select id={`${formId}-category`} name="category" value={form.category} onChange={handleChange}
+                  className="min-w-0 w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-base lg:text-sm focus:outline-none focus:border-[#F45F02] transition-colors">
                   <option value="">Select category…</option>
                   {productCategories.map(c => <option key={c.id} value={c.title}>{c.title}</option>)}
                   <option value="General Enquiry">General Enquiry</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Details *</label>
-                <textarea name="message" required rows={3} value={form.message} onChange={handleChange}
+                <label htmlFor={`${formId}-message`} className="block text-[10px] font-mono font-bold text-[#9A8470] uppercase tracking-wider mb-1.5">Details *</label>
+                <textarea id={`${formId}-message`} name="message" required rows={3} value={form.message} onChange={handleChange}
                   placeholder="Products, quantities, delivery location..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-sm placeholder-[#C4B49A] focus:outline-none focus:border-[#F45F02] transition-colors resize-none" />
+                  className="min-w-0 w-full px-4 py-3 rounded-xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.12)] text-[#1A1208] text-base lg:text-sm placeholder-[#C4B49A] focus:outline-none focus:border-[#F45F02] transition-colors resize-y" />
               </div>
               <button type="submit" disabled={loading} className="w-full btn-bubbles py-3.5 text-sm font-bold disabled:opacity-60 justify-center">
                 <span /><span /><span /><span /><span />

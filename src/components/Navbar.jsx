@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LuArrowUpRight, LuMenu, LuX, LuPhone, LuMail, LuMapPin, LuClock } from 'react-icons/lu';
 import { companyInfo } from '../data/companyData';
@@ -8,6 +8,7 @@ export default function Navbar({ onOpenQuote }) {
   const [scrolled, setScrolled] = useState(false);
   const loc = useLocation();
   const isHome = loc.pathname === '/';
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 18);
@@ -19,12 +20,27 @@ export default function Navbar({ onOpenQuote }) {
 
   useEffect(() => {
     if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
   }, [open]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
 
   const links = [
     { name: 'Home',     path: '/' },
@@ -40,7 +56,7 @@ export default function Navbar({ onOpenQuote }) {
   return (
     <>
       {/* ── Top Utility Bar (desktop only) ─────────────────────────── */}
-      {!isHome && <div className="hidden lg:flex items-center justify-between bg-[#001134] py-2 px-8 w-full z-50">
+      {!isHome && <div className="hidden xl:flex items-center justify-between bg-[#001134] py-2 px-8 w-full z-50">
         {/* Left: Phone numbers */}
         <div className="flex items-center gap-5">
           <a
@@ -49,7 +65,6 @@ export default function Navbar({ onOpenQuote }) {
           >
             <LuPhone className="w-3 h-3 text-[#ff571d] shrink-0" />
             +91 9437564007
-            <span className="text-[#64748b] ml-1">Primary Order Desk</span>
           </a>
           <span className="text-[#334155] select-none">|</span>
           <a
@@ -87,12 +102,12 @@ export default function Navbar({ onOpenQuote }) {
       {/* ── Main Navbar ─────────────────────────────────────────────── */}
       <header className={isHome
         ? `home-header ${scrolled || open ? 'home-header--solid' : ''}`
-        : `sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] transition-shadow duration-300 ${scrolled ? 'shadow-[0_2px_16px_rgba(0,17,52,0.08)]' : ''}`
+        : `site-header sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] transition-shadow duration-300 ${scrolled ? 'shadow-[0_2px_16px_rgba(0,17,52,0.08)]' : ''}`
       }>
-        <div className={isHome ? 'home-header__inner' : 'flex items-center justify-between py-3 px-6 lg:px-12'}>
+        <div className={isHome ? 'home-header__inner' : 'site-header__inner flex items-center justify-between py-3 px-6 lg:px-12'}>
 
           {/* Logo */}
-          <Link to="/" className={`site-brand group ${isHome ? 'site-brand--home' : ''}`} aria-label="Shree Krishna Traders home">
+          <Link to="/" onClick={() => setOpen(false)} className={`site-brand group ${isHome ? 'site-brand--home' : ''}`} aria-label="Shree Krishna Traders home">
             <img
               src={companyInfo.emblem}
               alt="Shree Krishna monogram"
@@ -103,14 +118,11 @@ export default function Navbar({ onOpenQuote }) {
             <span className="site-brand__text">
               <span className="site-brand__name">{companyInfo.name}</span>
               <span className="site-brand__tagline">{companyInfo.tagline}</span>
-              <span className="site-brand__address">
-                {companyInfo.address.line1}, {companyInfo.address.city} – {companyInfo.address.pincode}
-              </span>
             </span>
           </Link>
 
           {/* Desktop nav links */}
-          <nav className={`hidden lg:flex items-center ${isHome ? 'home-header__nav' : 'gap-4 xl:gap-5'}`} aria-label="Main navigation">
+          <nav className={`hidden xl:flex items-center ${isHome ? 'home-header__nav' : 'gap-4 xl:gap-5'}`} aria-label="Main navigation">
             {links.map(l => (
               <Link
                 key={l.name}
@@ -139,14 +151,15 @@ export default function Navbar({ onOpenQuote }) {
               </a>
             ) : <button
               onClick={onOpenQuote}
-              className="hidden lg:inline-flex items-center gap-2 bg-[#ff571d] text-white px-6 py-2.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#e04a15] transition-all rounded-sm"
+              className="hidden xl:inline-flex items-center gap-2 bg-[#ff571d] text-white px-6 py-2.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#e04a15] transition-all rounded-sm"
             >
               Get a Quote
               <LuArrowUpRight className="w-4 h-4" />
             </button>}
             <button
+              ref={toggleRef}
               onClick={() => setOpen(!open)}
-              className={`lg:hidden p-2 hover:text-[#ff571d] transition-colors shrink-0 ${isHome ? 'text-white' : 'text-[#001134]'}`}
+              className={`mobile-nav-toggle xl:hidden hover:text-[#ff571d] transition-colors shrink-0 ${isHome ? 'text-white' : 'text-[#001134]'}`}
               aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={open}
               aria-controls="mobile-navigation"
@@ -158,11 +171,12 @@ export default function Navbar({ onOpenQuote }) {
 
         {/* Mobile drawer */}
         {open && (
-          <nav id="mobile-navigation" aria-label="Mobile navigation" className={`lg:hidden border-t shadow-lg px-6 pb-6 pt-4 space-y-3 ${isHome ? 'home-header__drawer' : 'bg-white border-[#E2E8F0]'}`}>
+          <nav id="mobile-navigation" aria-label="Mobile navigation" className={`mobile-navigation xl:hidden border-t shadow-lg px-6 pb-6 pt-4 space-y-3 ${isHome ? 'home-header__drawer' : 'bg-white border-[#E2E8F0]'}`}>
             {links.map(l => (
               <Link
                 key={l.name}
                 to={l.path}
+                onClick={() => setOpen(false)}
                 aria-current={isActive(l.path) ? 'page' : undefined}
                 className={`block px-4 py-2.5 text-sm font-['Heebo'] font-semibold uppercase tracking-wide transition-all ${
                   isActive(l.path)

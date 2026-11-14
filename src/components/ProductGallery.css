@@ -253,22 +253,39 @@
   .product-gallery__container { width: calc(100% - 40px); }
   .gallery-preview { padding: 56px 0 38px; }
   .product-gallery__header { gap: 22px; margin-bottom: 28px; }
-  .product-gallery__header-actions { width: 100%; justify-content: space-between; gap: 16px; }
+  .product-gallery__header-actions { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .product-gallery__controls button { width: 44px; height: 44px; }
+  .product-gallery__pagination button { width: 44px; height: 44px; }
   .product-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .media-card { border-radius: 12px; }
   .media-card__image { height: 175px; padding: 12px; }
-  .media-card__footer { min-height: 74px; gap: 8px; padding: 12px; }
-  .media-card__title { font-size: 13px; }
+  .media-card__footer { min-width: 0; min-height: 74px; gap: 8px; padding: 12px; }
+  .media-card__title { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
   .media-card__action { width: 27px; height: 27px; }
   .media-card__action svg { width: 15px; height: 15px; }
   .gallery-page__hero { padding: 40px 0 32px; }
-  .gallery-page__tabs button { min-width: 65px; padding: 9px 12px; }
+  .gallery-page__toolbar { align-items: stretch; gap: 16px; }
+  .gallery-page__tabs { width: 100%; }
+  .gallery-page__tabs button { flex: 1; min-width: 0; min-height: 44px; padding: 9px 12px; }
+  .gallery-page__filter { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; }
   .gallery-page__section { padding-top: 32px; }
   .gallery-video__play { width: 40px; height: 40px; }
+  .gallery-video__duration { flex-shrink: 0; white-space: nowrap; }
+  .gallery-lightbox { padding: 12px; }
+  .gallery-lightbox__dialog { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .gallery-lightbox__header h2 { min-width: 0; overflow-wrap: anywhere; }
+  .gallery-lightbox button { width: 44px; height: 44px; }
+}
+
+@media (max-width: 479px) {
+  .product-gallery__grid { grid-template-columns: minmax(0, 1fr); }
+  .media-card__image { height: 210px; padding: 16px; }
+  .media-card__footer { min-height: 64px; padding: 14px 16px; }
+  .media-card__title { font-size: 14px; }
 }
 
 @media (max-width: 359px) {
-  .media-card__image { height: 145px; padding: 10px; }
+  .media-card__image { height: 190px; padding: 14px; }
   .media-card__footer { align-items: flex-start; }
   .media-card__action { width: 24px; height: 24px; }
 }

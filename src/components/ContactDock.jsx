@@ -6,6 +6,7 @@ import './ContactDock.css';
 
 export default function ContactDock({ onEnquire, hidden = false }) {
   const [open, setOpen] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
   const dockRef = useRef(null);
   const toggleRef = useRef(null);
   const actionsId = useId();
@@ -13,6 +14,17 @@ export default function ContactDock({ onEnquire, hidden = false }) {
   useEffect(() => {
     if (hidden) setOpen(false);
   }, [hidden]);
+
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setFooterVisible(entry.isIntersecting);
+      if (entry.isIntersecting && window.matchMedia('(max-width: 1023px)').matches) setOpen(false);
+    });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open || hidden) return;
@@ -38,7 +50,7 @@ export default function ContactDock({ onEnquire, hidden = false }) {
   if (hidden) return null;
 
   return (
-    <aside ref={dockRef} className={`contact-dock${open ? ' contact-dock--open' : ''}`} aria-label="Contact Shree Krishna Traders">
+    <aside ref={dockRef} className={`contact-dock${open ? ' contact-dock--open' : ''}${footerVisible ? ' contact-dock--footer-visible' : ''}`} aria-label="Contact Shree Krishna Traders">
       <button
         ref={toggleRef}
         type="button"
