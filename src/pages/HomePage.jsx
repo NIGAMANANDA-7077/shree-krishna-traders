@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   LuArrowUpRight,
   LuArrowRight,
-  LuShieldCheck,
   LuPhone,
   LuMessageSquare,
   LuMapPin,
@@ -16,6 +15,8 @@ import {
   LuExternalLink
 } from 'react-icons/lu';
 import { companyInfo, productCategories, brands } from '../data/companyData';
+import HomeHero from '../components/HomeHero';
+import CompanyIntroduction from '../components/CompanyIntroduction';
 import FeaturesSection from '../components/FeaturesSection';
 import IndustriesSection from '../components/IndustriesSection';
 import ProductMarqueeGallery from '../components/ProductMarqueeGallery';
@@ -24,55 +25,13 @@ import CategoryCard from '../components/CategoryCard';
 import QuotationForm from '../components/QuotationForm';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { useInView } from '../hooks/useInView';
+import { useHomeMotion } from '../hooks/useHomeMotion';
+import '../components/HomeMotion.css';
 
 export default function HomePage({ onOpenQuote }) {
+  const motionRef = useHomeMotion();
   const [mapExpanded, setMapExpanded] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
-
-  // Dynamic 2-Second Ambient Image Crossfade Carousel
-  const heroBackgroundImages = [
-    {
-      topRight: '/images/products/foundation-fabrication.jpg',
-      bottomLeft: '/images/products/anchoring-products.jpg',
-      centerRight: '/images/products/welding-cutting.jpg',
-      centerLeft: '/images/products/tapes-sealants.jpg'
-    },
-    {
-      topRight: '/images/products/Mechanical and chemical anchors Anchoring systems 1.jpeg',
-      bottomLeft: '/images/products/Construction Chemicals 1.jpeg',
-      centerRight: '/images/products/Power tools 1.jpeg',
-      centerLeft: '/images/products/Waterproofing Solutions 1.jpeg'
-    },
-    {
-      topRight: '/images/products/Industrial fastener 1.jpeg',
-      bottomLeft: '/images/products/Welding & Cutting 1.jpeg',
-      centerRight: '/images/products/construction-waterproofing.jpg',
-      centerLeft: '/images/products/Power tools 3.jpeg'
-    },
-    {
-      topRight: '/images/products/Mechanical and chemical anchors Anchoring systems 2.jpeg',
-      bottomLeft: '/images/products/Power tools 6.jpeg',
-      centerRight: '/images/products/Industrial fastener 2.jpeg',
-      centerLeft: '/images/products/Waterproofing Solutions 2.jpeg'
-    },
-    {
-      topRight: '/images/products/Construction Chemicals 4.jpeg',
-      bottomLeft: '/images/products/Mechanical and chemical anchors Anchoring systems 3.jpeg',
-      centerRight: '/images/products/Painting & Blasting 1.jpeg',
-      centerLeft: '/images/products/power-tools.jpg'
-    }
-  ];
-
-  const [bgIndex, setBgIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setBgIndex((prev) => (prev + 1) % heroBackgroundImages.length);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, [heroBackgroundImages.length]);
-
-  const currentBg = heroBackgroundImages[bgIndex];
 
   const handleCopyAddress = (e) => {
     e.stopPropagation();
@@ -81,7 +40,6 @@ export default function HomePage({ onOpenQuote }) {
     setTimeout(() => setCopiedAddress(false), 2200);
   };
 
-  const [heroRef, heroInView] = useInView({ threshold: 0.1 });
   const [mapRef, mapInView] = useInView({ threshold: 0.1 });
   const [aboutRef, aboutInView] = useInView({ threshold: 0.1 });
   const [productsRef, productsInView] = useInView({ threshold: 0.08 });
@@ -89,156 +47,29 @@ export default function HomePage({ onOpenQuote }) {
   const [marqueeRef, marqueeInView] = useInView({ threshold: 0.2 });
 
   return (
-    <div className="s-section-cream min-h-screen">
+    <div ref={motionRef} className="home-page min-h-screen">
+      <div className="home-scroll-track" aria-hidden="true"><span /></div>
 
       {/* ─── 1. HERO (Full Viewport Height Screen 1) ───────────────── */}
-      <section className="relative min-h-[100dvh] sm:min-h-screen pt-28 sm:pt-36 lg:pt-40 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-8 s-section-cream overflow-hidden w-full max-w-full flex flex-col justify-between">
-        
-        {/* Ambient Industrial Atmospheric Background Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-          {/* Subtle blueprint grid overlay */}
-          <div 
-            className="absolute inset-0 opacity-[0.035]"
-            style={{
-              backgroundImage: 'radial-gradient(#1A1208 1.2px, transparent 1.2px)',
-              backgroundSize: '28px 28px'
-            }}
-          />
-
-          {/* Warm Industrial Glowing Auras */}
-          <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-gradient-to-tr from-[#F45F02]/14 via-amber-200/20 to-transparent rounded-full blur-3xl animate-glow-pulse" />
-          <div className="absolute top-28 -right-20 w-[420px] h-[420px] bg-[#F45F02]/10 rounded-full blur-[100px] animate-float" />
-          <div className="absolute top-64 -left-20 w-[380px] h-[380px] bg-amber-400/10 rounded-full blur-[90px]" />
-
-          {/* 4-Corner Dynamic Multi-Directional Continuous Crossfade Carousel */}
-          
-          {/* Top-Right Quadrant Stack */}
-          <div className="absolute -top-12 right-0 sm:right-6 lg:right-12 w-64 sm:w-80 lg:w-[440px] h-64 sm:h-80 lg:h-[440px] rounded-full overflow-hidden blur-[1.5px] rotate-6 pointer-events-none">
-            {heroBackgroundImages.map((bg, idx) => (
-              <img 
-                key={`tr-${idx}`}
-                src={bg.topRight} 
-                alt=""
-                className={`absolute inset-0 w-full h-full object-cover scale-110 filter saturate-150 contrast-125 mix-blend-multiply transition-opacity duration-1000 ease-in-out ${
-                  idx === bgIndex ? 'opacity-[0.12] lg:opacity-[0.16]' : 'opacity-0'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Bottom-Left Quadrant Stack */}
-          <div className="absolute top-80 -left-16 sm:left-4 lg:left-10 w-64 sm:w-80 lg:w-[400px] h-64 sm:h-80 lg:h-[400px] rounded-3xl overflow-hidden blur-[2px] -rotate-12 pointer-events-none">
-            {heroBackgroundImages.map((bg, idx) => (
-              <img 
-                key={`bl-${idx}`}
-                src={bg.bottomLeft} 
-                alt=""
-                className={`absolute inset-0 w-full h-full object-cover scale-125 filter contrast-125 mix-blend-multiply transition-opacity duration-1000 ease-in-out ${
-                  idx === bgIndex ? 'opacity-[0.09] lg:opacity-[0.13]' : 'opacity-0'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Center-Right Floating Disc Stack */}
-          <div className="absolute top-1/2 -translate-y-1/2 -right-16 lg:right-4 w-52 sm:w-72 lg:w-[340px] h-52 sm:h-72 lg:h-[340px] rounded-full overflow-hidden blur-[2px] rotate-45 pointer-events-none hidden sm:block">
-            {heroBackgroundImages.map((bg, idx) => (
-              <img 
-                key={`cr-${idx}`}
-                src={bg.centerRight} 
-                alt=""
-                className={`absolute inset-0 w-full h-full object-cover scale-110 filter contrast-125 mix-blend-multiply transition-opacity duration-1000 ease-in-out ${
-                  idx === bgIndex ? 'opacity-[0.08] lg:opacity-[0.11]' : 'opacity-0'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Center-Left Upper Subtle Accent Stack */}
-          <div className="absolute top-20 -left-12 sm:left-16 lg:left-24 w-48 sm:w-60 lg:w-[300px] h-48 sm:h-60 lg:h-[300px] rounded-full overflow-hidden blur-[2.5px] -rotate-6 pointer-events-none hidden sm:block">
-            {heroBackgroundImages.map((bg, idx) => (
-              <img 
-                key={`cl-${idx}`}
-                src={bg.centerLeft} 
-                alt=""
-                className={`absolute inset-0 w-full h-full object-cover scale-115 filter contrast-125 mix-blend-multiply transition-opacity duration-1000 ease-in-out ${
-                  idx === bgIndex ? 'opacity-[0.07] lg:opacity-[0.10]' : 'opacity-0'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Giant Faint Industrial Technical Watermark Monogram */}
-          <div className="absolute top-20 right-1/4 select-none opacity-[0.03] text-[260px] font-black font-display tracking-tighter text-[#1A1208] leading-none pointer-events-none">
-            SKT
-          </div>
-        </div>
-
-        {/* Hero Content (Clean & centered above the fold) */}
-        <div ref={heroRef} className="max-w-6xl mx-auto w-full my-auto space-y-6 sm:space-y-8 lg:space-y-10 relative z-10">
-
-          {/* Headline */}
-          <div className={`space-y-3 sm:space-y-4 reveal d1 ${heroInView ? 'visible' : ''}`}>
-            <h1 className="s-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[90px] text-[#2D241C] leading-[1.04]">
-              ENGINEERED TO DELIVER.<br />
-              <span className="text-[#F45F02]">BUILT TO SUSTAIN.</span>
-            </h1>
-            <p className="s-heading text-lg sm:text-2xl md:text-3xl text-[#9A8470] tracking-wide">
-              WHERE WE ARE FOR YOU EVERYTHING.
-            </p>
-          </div>
-
-          {/* Subtitle & CTAs */}
-          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end pt-2 reveal d2 ${heroInView ? 'visible' : ''}`}>
-            <div className="lg:col-span-7">
-              <p className="text-sm sm:text-base lg:text-lg text-[#5C4D3E] leading-relaxed max-w-2xl">
-                Authorised stockists &amp; project suppliers of genuine industrial fasteners, chemical anchors, HP Landmark self-drilling screws, power tools, and construction chemicals. Direct dispatches from our Madhupatna, Cuttack godown to project sites across Odisha.
-              </p>
-            </div>
-            <div className="lg:col-span-5 flex flex-wrap items-center gap-3 sm:gap-3.5 justify-start lg:justify-end">
-              <Link to="/products" className="animated-button group">
-                <span className="circle" />
-                <span className="text">Explore Products</span>
-                <svg className="arr-1" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-                <svg className="arr-2" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </Link>
-              <button onClick={() => onOpenQuote()} className="cssbuttons-io">
-                <span>
-                  <LuArrowUpRight className="w-4 h-4 mr-1.5 stroke-[2.5]" />
-                  Request Quotation
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Subtle Scroll Indicator */}
-        <div className="relative z-10 flex flex-col items-center justify-center pt-4 pb-1 text-[#9A8470] animate-bounce pointer-events-none select-none">
-          <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#9A8470]/80">
-            Scroll to view location &amp; inventory ↓
-          </span>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* ─── 1B. INTERACTIVE GOOGLE MAP LOCATION SHOWCASE ─────────────── */}
-      <section ref={mapRef} className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 s-section-sand border-t border-[rgba(30,22,21,0.08)] overflow-hidden w-full max-w-full relative">
+      <section ref={mapRef} className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#F4F6F9] border-t border-[#E2E8F0] overflow-hidden w-full max-w-full relative">
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#F45F02]/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#ff571d]/5 rounded-full blur-3xl pointer-events-none" />
         </div>
 
         <div className="max-w-6xl mx-auto relative z-10 space-y-6 sm:space-y-8">
           {/* Section Header */}
           <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal d1 ${mapInView ? 'visible' : ''}`}>
             <div>
-              <div className="s-pill mb-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02] animate-pulse shrink-0" />
-                <span className="text-[11px] sm:text-xs">REACH OUT TO US WHERE WE ARE</span>
+              <div className="flex items-center gap-3 mb-3">
+                <span className="block w-8 h-[3px] bg-[#ff571d]" />
+                <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">
+                  REACH OUT TO US WHERE WE ARE
+                </span>
               </div>
-              <h2 className="s-heading text-3xl sm:text-5xl lg:text-6xl text-[#2D241C]">
+              <h2 className="font-['Oswald'] font-bold uppercase text-3xl sm:text-5xl lg:text-6xl text-[#001134] leading-[0.95]">
                 JUST VISIT YOUR DESTINATION WITH YOUR PERCEPTION.
               </h2>
             </div>
@@ -248,7 +79,7 @@ export default function HomePage({ onOpenQuote }) {
                 href={companyInfo.googleMapsDirectLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono font-bold text-[#F45F02] hover:underline flex items-center space-x-1.5 bg-[#FFF7EC] px-3.5 py-2 rounded-xl border border-[#F45F02]/20 hover:border-[#F45F02]/40 transition-colors shadow-sm"
+                className="text-xs font-['Oswald'] font-semibold uppercase tracking-wider text-[#ff571d] hover:underline flex items-center space-x-1.5 bg-white px-4 py-2.5 rounded-sm border border-[#E2E8F0] hover:border-[#ff571d] transition-colors shadow-sm"
               >
                 <span>Open in Google Maps</span>
                 <LuExternalLink className="w-3.5 h-3.5" />
@@ -325,46 +156,6 @@ export default function HomePage({ onOpenQuote }) {
                   )}
                 </button>
               </div>
-
-              {/* Compact Mode Overlay Cards */}
-              {!mapExpanded && (
-                <>
-                  <div
-                    onClick={() => setMapExpanded(true)}
-                    className="absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md p-5 rounded-2xl bg-white/95 backdrop-blur-xl border border-[rgba(30,22,21,0.1)] shadow-xl cursor-pointer hover:border-[#F45F02]/40 hover:shadow-2xl transition-all duration-300 group/card"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center space-x-2">
-                        <LuMapPin className="w-4 h-4 text-[#F45F02]" />
-                        <span className="text-[11px] font-mono uppercase text-[#F45F02] font-bold tracking-wider">
-                          CENTRAL WAREHOUSE &amp; GODOWN
-                        </span>
-                      </div>
-                      <span className="text-[9px] font-mono text-[#9A8470]">GST: {companyInfo.gstin}</span>
-                    </div>
-                    <p className="text-sm font-semibold text-[#2D241C] mb-1">
-                      {companyInfo.address.line1}, {companyInfo.address.city}
-                    </p>
-                    <p className="text-xs text-[#5C4D3E] leading-relaxed mb-3">
-                      Ready stock for HP Landmark fasteners, Fischer anchors, Sika grouts &amp; industrial supplies.
-                    </p>
-                    <div className="flex items-center space-x-2 text-[11px] font-bold text-[#F45F02] group-hover/card:translate-x-1 transition-transform">
-                      <span>Click to enlarge map &amp; get directions</span>
-                      <LuArrowUpRight className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
-
-                  <div className="hidden lg:flex items-center space-x-3 absolute bottom-6 right-6 p-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-[rgba(30,22,21,0.1)] shadow-xl">
-                    <div className="w-10 h-10 rounded-full bg-[#F45F02]/10 flex items-center justify-center text-[#F45F02]">
-                      <LuShieldCheck className="w-5 h-5 stroke-[2]" />
-                    </div>
-                    <div className="text-xs">
-                      <div className="font-bold text-[#2D241C]">Direct Godown Dispatches</div>
-                      <div className="text-[#9A8470]">Daily delivery across Odisha</div>
-                    </div>
-                  </div>
-                </>
-              )}
 
               {/* Expanded Mode: High-Tech Full HUD Dock at bottom */}
               {mapExpanded && (
@@ -448,31 +239,38 @@ export default function HomePage({ onOpenQuote }) {
       </section>
 
       {/* ─── 2. BRAND MARQUEE ────────────────────────────────────── */}
-      <section ref={marqueeRef} className="py-10 border-y border-[rgba(30,22,21,0.08)] s-section-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex items-center justify-between">
-          <div className={`s-pill text-[10px] reveal d1 ${marqueeInView ? 'visible' : ''}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02]" />
-            <span>AUTHORIZED &amp; PARTNER BRANDS</span>
+      <section ref={marqueeRef} className="py-12 border-y border-[#E2E8F0] bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div className={`flex items-center gap-3 reveal d1 ${marqueeInView ? 'visible' : ''}`}>
+            <span className="block w-6 h-[2px] bg-[#ff571d]" />
+            <span className="font-['Arial'] font-semibold text-sm text-[#001134]">
+              Brands We Supply
+            </span>
           </div>
-          <Link to="/brands" className={`text-xs font-mono text-[#F45F02] hover:underline flex items-center space-x-1 reveal d2 ${marqueeInView ? 'visible' : ''}`}>
-            <span>View All Partner Brands</span>
+          <Link to="/brands" className={`font-['Arial'] text-sm text-[#ff571d] hover:text-[#001134] flex items-center space-x-1 reveal d2 ${marqueeInView ? 'visible' : ''}`}>
+            <span>View All Brands</span>
             <LuArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
           </Link>
         </div>
-        <div className="relative w-full overflow-hidden">
+        <div className="home-brand-window relative w-full overflow-hidden">
           <div className="marquee-track gap-5">
             {[...brands, ...brands].map((brand, idx) => (
-              <Link 
+              <a
                 key={idx} 
-                to="/brands"
-                className="s-card px-6 py-4 min-w-[220px] sm:min-w-[260px] h-[115px] sm:h-[125px] flex items-center justify-center text-center shrink-0 group bg-white hover:border-[#F45F02] hover:shadow-[0_12px_32px_-8px_rgba(244,95,2,0.2)] transition-all"
-                title={brand.name}
+                href={brand.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white border border-[#E2E8F0] rounded-sm px-6 py-4 min-w-[220px] sm:min-w-[260px] h-[115px] sm:h-[125px] flex items-center justify-center text-center shrink-0 group hover:border-[#ff571d] hover:shadow-[0_12px_32px_-8px_rgba(0,17,52,0.15)] transition-all"
+                title={brand.name + ' official website'}
+                aria-label={'Visit ' + brand.name + ' official website (opens in a new tab)'}
+                aria-hidden={idx >= brands.length ? true : undefined}
+                tabIndex={idx >= brands.length ? -1 : undefined}
               >
                 {brand.logo ? (
                   <img 
                     src={brand.logo} 
-                    alt={brand.name} 
-                    className="max-h-14 sm:max-h-16 max-w-[180px] sm:max-w-[210px] object-contain group-hover:scale-105 transition-transform duration-300"
+                    alt={brand.name + ' logo'}
+                    className="h-[76px] sm:h-[84px] w-[180px] sm:w-[210px] object-contain group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"
                     onError={(e) => {
                       e.target.style.display = 'none';
@@ -481,67 +279,88 @@ export default function HomePage({ onOpenQuote }) {
                   />
                 ) : null}
                 <span 
-                  className={`font-display font-black text-2xl text-[#2D241C] group-hover:text-[#F45F02] transition-colors uppercase tracking-tight ${brand.logo ? 'hidden' : 'block'}`}
+                  className={`font-['Arial'] font-semibold text-lg text-[#001134] ${brand.logo ? 'hidden' : 'block'}`}
                 >
                   {brand.name}
                 </span>
-              </Link>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── 3. ABOUT / STATS ────────────────────────────────────── */}
-      <section className="py-28 s-section-cream border-b border-[rgba(30,22,21,0.07)]" id="about">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div ref={aboutRef} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-            {/* Left narrative */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className={`s-pill reveal d1 ${aboutInView ? 'visible' : ''}`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02]" />
-                <span>ABOUT US</span>
+      {/* ─── STATS COUNTER BAR ─────────────────────────────── */}
+      <section style={{background: '#001134'}} className="home-stats py-16 border-y border-white/5">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-white/10">
+            {[
+              { target: 25, suffix: '+', label: 'Years Serving Odisha', sub: 'Trusted Since Day One' },
+              { target: 500, suffix: '+', label: 'Active Project Clients', sub: 'Contractors & Plants' },
+              { target: 10000, suffix: '+', label: 'SKUs In Stock', sub: 'Fasteners, Anchors & More' },
+              { target: 24, suffix: 'H', label: 'Site Dispatch', sub: 'Across Cuttack, BBSR & Odisha' },
+            ].map((stat, i) => (
+              <div key={i} data-motion-reveal="rise" style={{ '--motion-delay': `${i * 80}ms` }} className="flex flex-col items-center lg:items-start text-center lg:text-left lg:px-10">
+                <div className="font-['Oswald'] font-bold text-5xl lg:text-6xl text-[#ff571d] leading-none">
+                  <AnimatedCounter target={stat.target} suffix={stat.suffix} />
+                </div>
+                <div className="font-['Heebo'] font-semibold text-sm text-white uppercase tracking-wider mt-3">{stat.label}</div>
+                <div className="font-['Heebo'] text-xs text-[#64748b] mt-1">{stat.sub}</div>
               </div>
-              <h2 className={`s-heading text-4xl sm:text-6xl text-[#2D241C] reveal d2 ${aboutInView ? 'visible' : ''}`}>
-                LOCAL STOCK. DIRECT PRICING. FAST SITE DISPATCH.
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── ABOUT ─────────────────────────────────────────── */}
+      <section className="py-20 lg:py-28" style={{background: '#F4F6F9'}} id="about">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div ref={aboutRef} className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+            {/* Left: Image with floating badge */}
+            <div className={`relative reveal-left ${aboutInView ? 'visible' : ''}`}>
+              <div className="relative">
+                <div className="home-motion__image-frame"><img
+                  src="/images/products/foundation-fabrication.jpg"
+                  alt="Shree Krishna Traders Warehouse & Supply Operations"
+                  className="w-full h-[420px] lg:h-[520px] object-cover"
+                  style={{filter: 'contrast(1.05) saturate(1.1)'}}
+                  data-motion-parallax="44"
+                /></div>
+                {/* Floating experience badge */}
+                <div className="home-about-badge absolute -bottom-6 -right-6 bg-[#ff571d] text-white p-6 shadow-2xl" style={{minWidth: '140px'}}>
+                  <div className="font-['Oswald'] font-bold text-5xl leading-none">25<span className="text-3xl">+</span></div>
+                  <div className="font-['Heebo'] text-xs uppercase tracking-widest mt-1">Years of Industrial Supply</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Content */}
+            <div className={`space-y-6 reveal-right ${aboutInView ? 'visible' : ''}`}>
+              {/* Eyebrow */}
+              <div className="flex items-center gap-3">
+                <span className="block w-8 h-[3px] bg-[#ff571d]" />
+                <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">ABOUT SHREE KRISHNA TRADERS</span>
+              </div>
+
+              <h2 className="font-['Oswald'] font-bold uppercase text-4xl lg:text-5xl xl:text-6xl text-[#001134] leading-[0.95]">
+                {companyInfo.headline}
               </h2>
-              <p className={`text-base text-[#5C4D3E] leading-relaxed reveal d3 ${aboutInView ? 'visible' : ''}`}>
-                Located in Rajendra Nagar, Madhupatna, Cuttack, <strong>Shree Krishna Traders</strong> supplies contractors, PEB fabricators, and manufacturing units across Odisha. We maintain active buffer stocks of high-tensile bolts, chemical anchors, HP Landmark self-drilling screws, and construction chemicals so your site work never halts waiting for supplies.
-              </p>
-              <p className={`text-sm text-[#5C4D3E] leading-relaxed reveal d4 ${aboutInView ? 'visible' : ''}`}>
-                Every consignment comes with authentic Manufacturer Test Certificates (MTC), GST tax invoices, and clear wholesale contractor pricing. Whether you need urgent delivery of 20 boxes of SDHP screws or 500 custom M24 foundation bolts, our Cuttack team dispatches quickly to your job site.
-              </p>
-              <div className={`pt-2 flex flex-wrap items-center gap-4 text-xs font-mono reveal d5 ${aboutInView ? 'visible' : ''}`}>
-                <div className="px-4 py-2.5 rounded-2xl bg-white border border-[rgba(30,22,21,0.1)] shadow-sm">
-                  <span className="text-[#9A8470]">GSTIN: </span>
-                  <span className="text-[#2D241C] font-bold">{companyInfo.gstin}</span>
-                </div>
-                <div className="px-4 py-2.5 rounded-2xl bg-white border border-[rgba(30,22,21,0.1)] shadow-sm">
-                  <span className="text-[#9A8470]">UDYAM: </span>
-                  <span className="text-[#2D241C] font-bold">{companyInfo.udyam}</span>
-                </div>
+
+              <div className="space-y-4 font-['Heebo'] text-sm sm:text-base text-[#475569] leading-relaxed">
+                <CompanyIntroduction />
+              </div>
+
+              {/* CTA */}
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link to="/about" data-motion-magnetic className="inline-flex items-center gap-2 bg-[#001134] text-white px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#ff571d] transition-all">
+                  Our Story <LuArrowRight className="w-4 h-4" />
+                </Link>
+                <a href="tel:+919437564007" className="inline-flex items-center gap-2 border-2 border-[#001134] text-[#001134] px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#001134] hover:text-white transition-all">
+                  <LuPhone className="w-4 h-4" /> +91 9437564007
+                </a>
               </div>
             </div>
 
-            {/* Right: Stat counters */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              {[
-                { target: 6, suffix: '', label: 'Core Product Lines', sub: 'Anchors, Chemicals, Foundation, Tapes, Welding, Tools' },
-                { target: 8, suffix: '+', label: 'Authorized Brands', sub: 'fischer, RAWLPLUG, Bosch, Sika, Landmark' },
-                { target: 100, suffix: '%', label: 'Genuine Products', sub: 'Factory sealed with lab test certificates' },
-                { target: 24, suffix: 'H', label: 'Rapid Site Dispatch', sub: 'Across Cuttack, BBSR & Odisha' },
-              ].map((stat, i) => (
-                <div key={i} className={`s-card p-6 sm:p-8 flex flex-col justify-between reveal-scale d${i + 1} ${aboutInView ? 'visible' : ''}`}>
-                  <div className="font-display text-5xl sm:text-6xl text-[#F45F02]">
-                    <AnimatedCounter target={stat.target} suffix={stat.suffix} />
-                  </div>
-                  <div className="mt-4">
-                    <div className="font-bold text-[#2D241C] text-sm">{stat.label}</div>
-                    <div className="text-xs text-[#9A8470] mt-0.5">{stat.sub}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -550,37 +369,38 @@ export default function HomePage({ onOpenQuote }) {
       <FeaturesSection />
 
       {/* ─── 5. PRODUCTS ─────────────────────────────────────────── */}
-      <section className="py-24 s-section-white border-t border-[rgba(30,22,21,0.07)]" id="products">
+      <section className="py-24 bg-white border-t border-[#E2E8F0]" id="products">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={productsRef} className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div className="space-y-4">
-              <div className={`s-pill reveal d1 ${productsInView ? 'visible' : ''}`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02]" />
-                <span>CORE CATALOGUE</span>
+              <div className={`flex items-center gap-3 reveal d1 ${productsInView ? 'visible' : ''}`}>
+                <span className="block w-8 h-[3px] bg-[#ff571d]" />
+                <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">
+                  6 Product Divisions
+                </span>
               </div>
-              <h2 className={`s-heading text-4xl sm:text-6xl text-[#2D241C] reveal d2 ${productsInView ? 'visible' : ''}`}>
-                6 CORE PRODUCT DIVISIONS
+              <h2 className={`font-['Oswald'] font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-[#001134] max-w-4xl leading-[1.2] reveal d2 ${productsInView ? 'visible' : ''}`}>
+                {productCategories.map(category => category.title).join(', ')}
               </h2>
-              <p className={`text-sm sm:text-base text-[#9A8470] max-w-xl reveal d3 ${productsInView ? 'visible' : ''}`}>
-                Comprehensive supplies for civil infrastructure, structural steel, PEB roofing, mechanical assemblies, and plant maintenance.
+              <p className={`font-['Heebo'] text-sm sm:text-base text-[#64748b] max-w-xl reveal d3 ${productsInView ? 'visible' : ''}`}>
+                Essential supplies for construction, fabrication and industrial sites.
               </p>
             </div>
-            <Link to="/products" className={`animated-button shrink-0 reveal d4 ${productsInView ? 'visible' : ''}`}>
-              <span className="circle" />
-              <span className="text">View All 6 Divisions</span>
-              <svg className="arr-1" viewBox="0 0 24 24">
-                <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <svg className="arr-2" viewBox="0 0 24 24">
-                <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <Link
+              to="/products"
+              className={`inline-flex items-center gap-2 border-2 border-[#001134] text-[#001134] px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#001134] hover:text-white transition-all shrink-0 reveal d4 ${productsInView ? 'visible' : ''}`}
+            >
+              <span>View All 6 Divisions</span>
+              <LuArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {productCategories.map((category, i) => (
               <div key={category.id} className={`reveal d${Math.min(i % 3 + 1, 6)} ${productsInView ? 'visible' : ''}`}>
-                <CategoryCard category={category} onQuoteClick={(t) => onOpenQuote(t)} />
+                <div className="home-product-tilt" data-motion-tilt>
+                  <CategoryCard category={category} onQuoteClick={(t) => onOpenQuote(t)} />
+                </div>
               </div>
             ))}
           </div>
@@ -597,67 +417,69 @@ export default function HomePage({ onOpenQuote }) {
       <FaqSection />
 
       {/* ─── 11. QUOTATION ───────────────────────────────────────── */}
-      <section className="py-24 s-section-white border-t border-[rgba(30,22,21,0.07)]" id="quote">
+      <section className="py-24 bg-white border-t border-[#E2E8F0]" id="quote">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={quoteRef} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
             {/* Left prompt */}
             <div className="lg:col-span-5 space-y-6">
-              <div className={`s-pill reveal d1 ${quoteInView ? 'visible' : ''}`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02]" />
-                <span>PROJECT PROCUREMENT DESK</span>
+              <div className={`flex items-center gap-3 reveal d1 ${quoteInView ? 'visible' : ''}`}>
+                <span className="block w-8 h-[3px] bg-[#ff571d]" />
+                <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">
+                  PROJECT PROCUREMENT DESK
+                </span>
               </div>
-              <h2 className={`s-heading text-4xl sm:text-5xl text-[#2D241C] reveal d2 ${quoteInView ? 'visible' : ''}`}>
+              <h2 className={`font-['Oswald'] font-bold uppercase text-4xl sm:text-5xl text-[#001134] leading-[0.95] reveal d2 ${quoteInView ? 'visible' : ''}`}>
                 HAVE AN INDUSTRIAL OR PROJECT REQUIREMENT?
               </h2>
-              <p className={`text-base text-[#5C4D3E] leading-relaxed reveal d3 ${quoteInView ? 'visible' : ''}`}>
+              <p className={`font-['Heebo'] text-base text-[#475569] leading-relaxed reveal d3 ${quoteInView ? 'visible' : ''}`}>
                 Share your product requirements, quantities, and project details with Shree Krishna Traders.
                 Our Cuttack technical desk will evaluate your specifications and provide a competitive, itemized quotation.
               </p>
 
               <div className={`space-y-3 pt-2 reveal d4 ${quoteInView ? 'visible' : ''}`}>
                 <a href={`tel:${companyInfo.primaryPhone}`}
-                  className="s-card p-5 flex items-center space-x-4 group block">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.08)] flex items-center justify-center text-[#F45F02] group-hover:scale-105 transition-transform shrink-0">
+                  className="bg-white border border-[#E2E8F0] rounded-sm p-5 flex items-center space-x-4 group block hover:border-[#ff571d] hover:shadow-md transition-all">
+                  <div className="w-12 h-12 rounded-sm bg-[#F4F6F9] border border-[#E2E8F0] flex items-center justify-center text-[#ff571d] group-hover:scale-105 transition-transform shrink-0">
                     <LuPhone className="w-5 h-5 stroke-[2]" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono uppercase text-[#9A8470]">Direct Call Support</div>
-                    <div className="text-base font-bold text-[#2D241C] group-hover:text-[#F45F02] font-mono">{companyInfo.primaryPhone}</div>
+                    <div className="text-[10px] font-['Heebo'] uppercase tracking-wider text-[#64748b]">Direct Call Support</div>
+                    <div className="text-base font-bold text-[#001134] group-hover:text-[#ff571d] font-mono">{companyInfo.primaryPhone}</div>
                   </div>
                 </a>
 
                 <a href={companyInfo.whatsappLink} target="_blank" rel="noopener noreferrer"
-                  className="s-card p-5 flex items-center space-x-4 group block">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FFF7EC] border border-[rgba(30,22,21,0.08)] flex items-center justify-center text-emerald-500 group-hover:scale-105 transition-transform shrink-0">
+                  className="bg-white border border-[#E2E8F0] rounded-sm p-5 flex items-center space-x-4 group block hover:border-[#ff571d] hover:shadow-md transition-all">
+                  <div className="w-12 h-12 rounded-sm bg-[#F4F6F9] border border-[#E2E8F0] flex items-center justify-center text-emerald-500 group-hover:scale-105 transition-transform shrink-0">
                     <LuMessageSquare className="w-5 h-5 fill-current" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono uppercase text-[#9A8470]">WhatsApp Desk (Fastest)</div>
-                    <div className="text-base font-bold text-[#2D241C] group-hover:text-emerald-500 font-mono">+91 9437564007</div>
+                    <div className="text-[10px] font-['Heebo'] uppercase tracking-wider text-[#64748b]">WhatsApp Desk (Fastest)</div>
+                    <div className="text-base font-bold text-[#001134] group-hover:text-emerald-500 font-mono">+91 9437564007</div>
                   </div>
                 </a>
 
-                <div className="s-card p-5 text-xs space-y-2">
+                <div className="bg-white border border-[#E2E8F0] rounded-sm p-5 text-xs space-y-2">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center text-[#2D241C] font-semibold">
-                      <LuMapPin className="w-3.5 h-3.5 text-[#F45F02] mr-1.5" />
+                    <div className="flex items-center text-[#001134] font-semibold">
+                      <LuMapPin className="w-3.5 h-3.5 text-[#ff571d] mr-1.5" />
                       <span>Office &amp; Warehouse (Cuttack):</span>
                     </div>
                     <a
                       href={companyInfo.googleMapsDirectLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[10px] font-mono text-[#F45F02] hover:underline flex items-center gap-0.5"
+                      className="text-[10px] font-mono text-[#ff571d] hover:underline flex items-center gap-0.5"
                     >
                       <span>Directions</span>
                       <LuArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
-                  <p className="text-[11px] text-[#5C4D3E] leading-relaxed">{companyInfo.address.full}</p>
+                  <p className="text-[11px] text-[#475569] leading-relaxed">{companyInfo.address.full}</p>
 
                   {/* Compact Map Preview */}
-                  <div className="relative w-full h-36 rounded-xl overflow-hidden border border-[rgba(30,22,21,0.08)] mt-2">
+                  <div className="relative w-full h-36 rounded-sm overflow-hidden border border-[#E2E8F0] mt-2">
                     <iframe
                       src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3738.3711554761926!2d85.8967780752409!3d20.449943481058515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDI2JzU5LjgiTiA4NcKwNTMnNTcuNyJF!5e0!3m2!1sen!2sin!4v1792602735098!5m2!1sen!2sin"
                       width="100%"
@@ -671,7 +493,7 @@ export default function HomePage({ onOpenQuote }) {
                     />
                   </div>
 
-                  <div className="pt-2 text-[10px] font-mono text-[#9A8470] flex justify-between">
+                  <div className="pt-2 text-[10px] font-mono text-[#64748b] flex justify-between">
                     <span>GSTIN: {companyInfo.gstin}</span>
                     <span>UDYAM: {companyInfo.udyam}</span>
                   </div>

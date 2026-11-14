@@ -2,10 +2,12 @@ export const companyInfo = {
   name: "Shree Krishna Traders",
   legalName: "Shree Krishna Traders",
   shortName: "SKT Industrial",
+  logo: "/images/logo/skt-monogram-full.png",
+  emblem: "/images/logo/skt-monogram-emblem.png",
   proprietor: "Sarada Prasad Das",
   eyebrow: "INDUSTRIAL SUPPLY & PROJECT SOLUTIONS",
-  headline: "Reliable Products. Competitive Pricing. Trusted Brands.",
-  tagline: "We value your business and aim to provide the best service. One-stop solution for industrial tools and supplies.",
+  headline: "Reasonable, Reliable and Speed Dispatch",
+  tagline: "We are here to serve you there",
   description:
     "Shree Krishna Traders is a premier industrial supply, trading, and contract solutions company based in Madhupatna, Cuttack, Odisha. We supply contractors, infrastructure developers, fabrication workshops, and industrial plants with authentic fasteners, chemical anchors, waterproofing chemicals, welding consumables, power tools, and bird safety net installations.",
   address: {
@@ -49,21 +51,28 @@ export const companyInfo = {
     "Taparia",
     "Freemans",
     "Celo",
-    "Fischer"
+    "fischer",
+    "DOWSIL",
+    "3M",
+    "KARAM",
+    "HP Landmark",
+    "SDHP",
+    "Makita",
+    "Balaji Industries"
   ],
   cardHardware: ["Clamps", "GI Wire", "Nails"]
 };
 
 export const productCategories = [
   {
-    id: "anchoring-products",
-    title: "Anchoring Products",
-    categoryNumber: "01",
-    shortDesc: "Certified mechanical through-bolts, drop-in anchors, and high-load chemical injection mortar systems with full pull-out test datasheets.",
-    fullDesc: "Shree Krishna Traders provides heavy-duty mechanical and chemical anchoring systems engineered for critical civil connections, seismic anchoring, structural steel column erection, and machinery foundation tie-downs. We supply authentic HILTI HVU2 capsules, fischer, and RAWLPLUG bonded chemical anchor cartridges alongside zinc-plated and stainless steel mechanical wedge anchors. All anchoring hardware is backed by comprehensive manufacturer technical datasheets (TDS) and embedment sizing guidance.",
-    image: "/images/products/Mechanical and chemical anchors Anchoring systems 2.jpeg",
-    badge: "Heavy Structural",
-    items: [
+    "id": "anchoring-products",
+    "title": "Anchor Fasteners",
+    "categoryNumber": "01",
+    "shortDesc": "Anchor fasteners for fixing materials to concrete and steel.",
+    "fullDesc": "Shree Krishna Traders provides heavy-duty mechanical and chemical anchoring systems engineered for critical civil connections, seismic anchoring, structural steel column erection, and machinery foundation tie-downs. We supply authentic HILTI HVU2 capsules, fischer, and RAWLPLUG bonded chemical anchor cartridges alongside zinc-plated and stainless steel mechanical wedge anchors. All anchoring hardware is backed by comprehensive manufacturer technical datasheets (TDS) and embedment sizing guidance.",
+    "image": "/images/products/Mechanical and chemical anchors Anchoring systems 2.jpeg",
+    "badge": "Heavy Structural",
+    "items": [
       "Mechanical Wedge & Through-Anchor Bolts (MS & SS)",
       "Drop-In Internal-Threaded Concrete Anchors",
       "High-Load Pure Epoxy Chemical Injection Cartridges",
@@ -71,18 +80,22 @@ export const productCategories = [
       "Graded Threaded Anchor Stud Rods with Nuts & Washers",
       "Dispensing Tools, Cleaning Brushes & Blow-Out Pumps"
     ],
-    brandsAssociated: ["fischer", "RAWLPLUG", "Hilti"],
-    applications: "Structural steel base plates, crane gantry rails, curtain wall facade brackets, elevator shaft brackets, heavy machinery mounting, and post-installed rebar connections."
+    "brandsAssociated": [
+      "fischer",
+      "RAWLPLUG",
+      "HILTI"
+    ],
+    "applications": "Structural steel base plates, crane gantry rails, curtain wall facade brackets, elevator shaft brackets, heavy machinery mounting, and post-installed rebar connections."
   },
   {
-    id: "construction-waterproofing",
-    title: "Construction & Waterproofing",
-    categoryNumber: "02",
-    shortDesc: "Technical waterproofing membranes, crystalline slurries, non-shrink structural grouts, concrete repair mortars, and joint treatment solutions.",
-    fullDesc: "Comprehensive building protection and structural remediation solutions formulated to defend concrete assets against hydrostatic water pressure, carbonation, and chemical degradation. We supply leading Sika and technical brand formulations covering basement raft waterproofing, elastomeric terrace roof coatings, hydrophilic joint waterstops, non-shrink high-strength grouts for machinery beds, and polymer-modified concrete repair mortars.",
-    image: "/images/products/Construction Chemicals 1.jpeg",
-    badge: "Engineered Protection",
-    items: [
+    "id": "construction-waterproofing",
+    "title": "Waterproofing Chemicals",
+    "categoryNumber": "02",
+    "shortDesc": "Chemicals and sealants to prevent water leakage in roofs, walls and basements.",
+    "fullDesc": "Comprehensive building protection and structural remediation solutions formulated to defend concrete assets against hydrostatic water pressure, carbonation, and chemical degradation. We supply leading Sika and technical brand formulations covering basement raft waterproofing, elastomeric terrace roof coatings, hydrophilic joint waterstops, non-shrink high-strength grouts for machinery beds, and polymer-modified concrete repair mortars.",
+    "image": "/images/products/Construction Chemicals 1.jpeg",
+    "badge": "Engineered Protection",
+    "items": [
       "Integral Liquid Waterproofing & Concrete Admixtures",
       "Elastomeric Acrylic & Cementitious Waterproofing Membranes",
       "Crystalline Capillary Slurry Systems for Basements & Tanks",
@@ -91,18 +104,21 @@ export const productCategories = [
       "PVC Waterstops & Swellable Hydrophilic Joint Waterbars",
       "Structural Epoxy & Acrylic Bonding Agents (ASTM C881)"
     ],
-    brandsAssociated: ["Sika", "fischer"],
-    applications: "Basement retaining walls, commercial terraces, water retention tanks, bridge deck waterproofing, machine foundation grouting, and structural spall repair."
+    "brandsAssociated": [
+      "Sika",
+      "FOSROC"
+    ],
+    "applications": "Basement retaining walls, commercial terraces, water retention tanks, bridge deck waterproofing, machine foundation grouting, and structural spall repair."
   },
   {
-    id: "foundation-fabrication",
-    title: "Foundation & Fabrication Products",
-    categoryNumber: "03",
-    shortDesc: "Custom-fabricated foundation bolts, L-type and J-type anchor assemblies, tie-rods, and heavy structural hardware tailored to exact project BOQs.",
-    fullDesc: "Shree Krishna Traders supplies precision-manufactured foundation bolts and heavy fabrication hardware built to exact engineering drawings and project specifications. Sourced in diverse configurations including 90° L-bend, J-hook, plate-welded, and sleeve assemblies with customizable diameters from M12 up to M72+. Available in structural grades (IS 2062 Grade A/E250, EN8, High-Tensile Grade 8.8/10.9, and SS 304/316) complete with matching heavy hex nuts, flat washers, and spring washers.",
-    image: "/images/products/Industrial fastener 1.jpeg",
-    badge: "Custom Engineered",
-    items: [
+    "id": "foundation-fabrication",
+    "title": "Foundation Bolts",
+    "categoryNumber": "03",
+    "shortDesc": "Foundation bolts, nuts and washers for buildings and machinery.",
+    "fullDesc": "Shree Krishna Traders supplies precision-manufactured foundation bolts and heavy fabrication hardware built to exact engineering drawings and project specifications. Sourced in diverse configurations including 90° L-bend, J-hook, plate-welded, and sleeve assemblies with customizable diameters from M12 up to M72+. Available in structural grades (IS 2062 Grade A/E250, EN8, High-Tensile Grade 8.8/10.9, and SS 304/316) complete with matching heavy hex nuts, flat washers, and spring washers.",
+    "image": "/images/products/Industrial fastener 1.jpeg",
+    "badge": "Custom Engineered",
+    "items": [
       "Custom L-Type Foundation Anchor Bolts (M12 to M72+)",
       "J-Type Hook Foundation Bolts for Civil Foundations",
       "Plate-Welded Heavy Foundation Anchor Assemblies",
@@ -110,37 +126,57 @@ export const productCategories = [
       "Mild Steel (IS 2062) & EN8 Custom Threaded Tie-Rods",
       "Matching Heavy Hex Nuts, Plate Washers & Spring Washers"
     ],
-    brandsAssociated: ["Balaji Industries", "Landmark"],
-    applications: "Pre-engineered steel buildings (PEB), high-mast lighting towers, bridge piers, heavy machinery base foundations, transmission towers, and industrial shed columns."
+    "brandsAssociated": [],
+    "applications": "Pre-engineered steel buildings (PEB), high-mast lighting towers, bridge piers, heavy machinery base foundations, transmission towers, and industrial shed columns."
   },
   {
-    id: "tapes-sealants",
-    title: "Tapes & Sealants",
-    categoryNumber: "04",
-    shortDesc: "High-tack butyl tapes, aluminium foil flashing tapes, neutral weatherproofing silicone, polyurethane sealants, and FIRSTSEAL thread seal tapes.",
-    fullDesc: "Industrial-grade weatherproofing, joint sealing, and leak prevention tapes designed for pre-engineered metal buildings, HVAC ducts, architectural facades, and piping systems. Our inventory includes high-adhesion single- and double-sided butyl tapes for roof overlap sealing, pure aluminium foil flashing tapes, neutral-cure silicone sealants for expansion joints and glazing, heavy polyurethane joint sealants, and genuine FIRSTSEAL PTFE thread seal tapes for leakproof industrial plumbing.",
-    image: "/images/products/Waterproofing Solutions 1.jpeg",
-    badge: "All-Weather Sealing",
-    items: [
-      "Double-Sided & Single-Sided Butyl Sealing Tapes",
-      "Self-Adhesive Aluminium Foil Flashing Tapes",
-      "Neutral Cure Weatherproofing Silicone Sealants",
-      "Structural Glazing & Façade Silicone Compounds",
-      "Single-Component Polyurethane (PU) Joint Sealants",
-      "FIRSTSEAL Industrial PTFE Thread Seal Tapes"
+    "id": "measuring-instruments",
+    "title": "Measuring Instruments",
+    "categoryNumber": "04",
+    "shortDesc": "Measuring tapes, levels and other tools for site and workshop measurements.",
+    "fullDesc": "Measuring instruments for dimensional checks, levelling and marking in civil works and fabrication. Share the required measuring range and application with our Cuttack desk to check product availability and request a quotation.",
+    "image": "/images/products/power-tools.jpg",
+    "badge": "Site Measurement",
+    "items": [
+      "Measuring Tapes & Steel Rules",
+      "Spirit Levels & Levelling Tools",
+      "Vernier & Digital Calipers",
+      "Laser Distance Meters",
+      "Marking & Layout Accessories"
     ],
-    brandsAssociated: ["FIRSTSEAL", "Landmark", "Sika"],
-    applications: "PEB metal roof ridge & overlap sealing, curtain wall facade joints, HVAC ductwork, cleanroom partitions, window perimeter sealing, and industrial piping."
+    "brandsAssociated": [
+      "Freemans",
+      "Bosch"
+    ],
+    "applications": "Site layout, dimensional checks, levelling, fabrication marking and workshop measurements.",
+    "specificationParameters": [
+      {
+        "label": "Instrument Type:",
+        "value": "Tape / Level / Caliper / Meter"
+      },
+      {
+        "label": "Range & Accuracy:",
+        "value": "As Required for the Application"
+      },
+      {
+        "label": "Quantity Required:",
+        "value": "Individual & Bulk Orders"
+      },
+      {
+        "label": "Delivery Location:",
+        "value": "Project Sites Across Odisha"
+      }
+    ]
   },
   {
-    id: "welding-cutting",
-    title: "Welding & Cutting Products",
-    categoryNumber: "05",
-    shortDesc: "Copper-coated solid MIG wires (AWS ER70S-6), shielded arc electrodes, gas cutting nozzles (ANM/PNM), flashback arrestors, and regulators.",
-    fullDesc: "Certified welding consumables and thermal gas cutting apparatus supplying heavy fabrication workshops, pressure vessel fabricators, and ship repair yards. We maintain stock of AWS A5.18 ER70S-6 copper-coated solid MIG wires ensuring clean arc transfer, low spatter, and radiographic weld quality. In thermal cutting, we supply precision-machined oxygen-acetylene (ANM) and oxygen-LPG (PNM) nozzles, high-flow gas regulators, and safety flashback arrestors.",
-    image: "/images/products/Welding & Cutting 1.jpeg",
-    badge: "Fabrication Ready",
-    items: [
+    "id": "welding-cutting",
+    "title": "Welding Accessories",
+    "categoryNumber": "05",
+    "shortDesc": "Welding rods, wires, nozzles and other welding accessories.",
+    "fullDesc": "Certified welding consumables and thermal gas cutting apparatus supplying heavy fabrication workshops, pressure vessel fabricators, and ship repair yards. We maintain stock of AWS A5.18 ER70S-6 copper-coated solid MIG wires ensuring clean arc transfer, low spatter, and radiographic weld quality. In thermal cutting, we supply precision-machined oxygen-acetylene (ANM) and oxygen-LPG (PNM) nozzles, high-flow gas regulators, and safety flashback arrestors.",
+    "image": "/images/products/Welding & Cutting 1.jpeg",
+    "badge": "Fabrication Ready",
+    "items": [
       "Copper-Coated Solid MIG Welding Wires (AWS A5.18 ER70S-6)",
       "Mild Steel & Low-Hydrogen Structural Arc Electrodes (E6013, E7018)",
       "Stainless Steel Welding Electrodes (SS 308L & SS 316L)",
@@ -148,18 +184,88 @@ export const productCategories = [
       "Regulator-End & Torch-End Safety Flashback Arrestors",
       "Dual-Gauge Industrial Gas Regulators & Heavy Cutting Torches"
     ],
-    brandsAssociated: ["L&T-SuFIN", "Balaji Industries"],
-    applications: "Structural steel fabrication, PEB beam welding, pressure piping, railway wagon workshops, heavy earthmoving equipment repair, and shipyard maintenance."
+    "brandsAssociated": [
+      "ESAB",
+      "Ador Welding",
+      "D&H Sécheron"
+    ],
+    "applications": "Structural steel fabrication, PEB beam welding, pressure piping, railway wagon workshops, heavy earthmoving equipment repair, and shipyard maintenance."
   },
   {
-    id: "power-tools-hand-tools",
-    title: "Power Tools & Hand Tools",
-    categoryNumber: "06",
-    shortDesc: "Heavy-duty rotary hammer drills, angle grinders, demolition breakers, impact drivers, drop-forged spanners, pipe wrenches, and precision torque tools.",
-    fullDesc: "High-end industrial power tools and drop-forged workshop hand tools engineered for continuous site duty cycles, mechanical safety, and rigorous plant maintenance. From Bosch rotary hammer drills with SDS-Plus / SDS-Max chucks and heavy 4\" to 9\" angle grinders to drop-forged Chrome Vanadium spanner sets, heavy cast-steel pipe wrenches (up to 48\"), insulated pliers, and calibrated click-type torque wrenches, we supply verified tools that minimize operator fatigue and maximize site output.",
-    image: "/images/products/Power tools 1.jpeg",
-    badge: "Continuous Duty",
-    items: [
+    "id": "safety-equipment",
+    "title": "Safety Equipment",
+    "categoryNumber": "06",
+    "shortDesc": "Safety helmets, gloves, shoes and other protective equipment for workers.",
+    "fullDesc": "Personal protective equipment and site safety supplies for contractors, fabrication teams and industrial workers. Contact our team with the job requirements, sizes and quantities to check suitable products and availability.",
+    "image": "/images/products/Safety Products 1.jpeg",
+    "badge": "Site Safety",
+    "items": [
+      "Industrial Safety Helmets",
+      "Protective Work Gloves",
+      "Safety Footwear",
+      "Reflective Safety Jackets",
+      "Safety Harnesses & Lanyards",
+      "Eye, Face & Hearing Protection"
+    ],
+    "brandsAssociated": [
+      "KARAM",
+      "UDYOGI"
+    ],
+    "applications": "Construction sites, fabrication workshops, plant maintenance, material handling and work at height.",
+    "specificationParameters": [
+      {
+        "label": "Equipment Type:",
+        "value": "PPE & Site Safety Equipment"
+      },
+      {
+        "label": "Size & Application:",
+        "value": "Specify Required Fit & Task"
+      },
+      {
+        "label": "Quantity Required:",
+        "value": "Individual & Bulk Orders"
+      },
+      {
+        "label": "Delivery Location:",
+        "value": "Project Sites Across Odisha"
+      }
+    ]
+  }
+];
+
+// Retain existing detail pages for previously listed product ranges.
+export const additionalProductCategories = [
+  {
+    "id": "tapes-sealants",
+    "title": "Tapes & Sealants",
+    "categoryNumber": "04",
+    "shortDesc": "High-tack butyl tapes, aluminium foil flashing tapes, neutral weatherproofing silicone, polyurethane sealants, and FIRSTSEAL thread seal tapes.",
+    "fullDesc": "Industrial-grade weatherproofing, joint sealing, and leak prevention tapes designed for pre-engineered metal buildings, HVAC ducts, architectural facades, and piping systems. Our inventory includes high-adhesion single- and double-sided butyl tapes for roof overlap sealing, pure aluminium foil flashing tapes, neutral-cure silicone sealants for expansion joints and glazing, heavy polyurethane joint sealants, and genuine FIRSTSEAL PTFE thread seal tapes for leakproof industrial plumbing.",
+    "image": "/images/products/Waterproofing Solutions 1.jpeg",
+    "badge": "All-Weather Sealing",
+    "items": [
+      "Double-Sided & Single-Sided Butyl Sealing Tapes",
+      "Self-Adhesive Aluminium Foil Flashing Tapes",
+      "Neutral Cure Weatherproofing Silicone Sealants",
+      "Structural Glazing & Façade Silicone Compounds",
+      "Single-Component Polyurethane (PU) Joint Sealants",
+      "FIRSTSEAL Industrial PTFE Thread Seal Tapes"
+    ],
+    "brandsAssociated": [
+      "FIRSTSEAL",
+      "Sika"
+    ],
+    "applications": "PEB metal roof ridge & overlap sealing, curtain wall facade joints, HVAC ductwork, cleanroom partitions, window perimeter sealing, and industrial piping."
+  },
+  {
+    "id": "power-tools-hand-tools",
+    "title": "Power Tools & Hand Tools",
+    "categoryNumber": "06",
+    "shortDesc": "Heavy-duty rotary hammer drills, angle grinders, demolition breakers, impact drivers, drop-forged spanners, pipe wrenches, and precision torque tools.",
+    "fullDesc": "High-end industrial power tools and drop-forged workshop hand tools engineered for continuous site duty cycles, mechanical safety, and rigorous plant maintenance. From Bosch rotary hammer drills with SDS-Plus / SDS-Max chucks and heavy 4\" to 9\" angle grinders to drop-forged Chrome Vanadium spanner sets, heavy cast-steel pipe wrenches (up to 48\"), insulated pliers, and calibrated click-type torque wrenches, we supply verified tools that minimize operator fatigue and maximize site output.",
+    "image": "/images/products/Power tools 1.jpeg",
+    "badge": "Continuous Duty",
+    "items": [
       "Heavy-Duty Rotary & Demolition Hammer Drills (SDS-Plus / SDS-Max)",
       "Industrial Angle Grinders (4\", 5\", 7\", 9\") with Safety Clutch",
       "Cordless High-Torque Impact Wrenches & Power Screwdrivers",
@@ -167,8 +273,12 @@ export const productCategories = [
       "Heavy-Duty Cast Steel Pipe Wrenches (10\" to 48\")",
       "Calibrated Click-Type Torque Wrenches & Precision Measuring Tools"
     ],
-    brandsAssociated: ["Bosch", "L&T-SuFIN", "Balaji Industries"],
-    applications: "Industrial plant maintenance, concrete anchor drilling, steel fabrication grinding, mechanical piping assembly, electrical panels, and on-site construction assembly."
+    "brandsAssociated": [
+      "Bosch",
+      "Makita",
+      "Ralli Wolf"
+    ],
+    "applications": "Industrial plant maintenance, concrete anchor drilling, steel fabrication grinding, mechanical piping assembly, electrical panels, and on-site construction assembly."
   }
 ];
 
@@ -273,262 +383,483 @@ export const services = [
 
 export const brands = [
   {
-    name: "HP Landmark",
-    origin: "India",
-    role: "High-Performance Self-Drilling Screws & Roofing Fasteners",
-    description: "Industry-standard self-drilling screws (SDHP) with bonded EPDM washers engineered for rapid penetration into heavy structural steel and PEB roof sheeting.",
-    specialties: ["HP Landmark Screws", "Roofing Tek Screws", "EPDM Bonded Washers", "Cladding Fasteners"],
-    logo: "/images/brands/Company_Logos/HP_Landmark.svg"
+    "name": "HP Landmark",
+    "origin": "India",
+    "role": "Roofing Fasteners",
+    "description": "Self-drilling screws, roofing screws and blind rivets.",
+    "specialties": [
+      "Self-drilling Screws",
+      "Roofing Screws",
+      "Blind Rivets"
+    ],
+    "logo": "/images/brands/official/hp-landmark-mark.png",
+    "website": "https://www.landmarkcrafts.in/",
+    "categories": [
+      "fasteners"
+    ]
   },
   {
-    name: "SDHP",
-    origin: "India",
-    role: "Precision High-Speed Self-Drilling Screws",
-    description: "Cold-rolled hardened carbon steel self-drilling screws with Ruspert anti-corrosion coating for pre-engineered buildings and metal roofs.",
-    specialties: ["SDHP Metal Screws", "Hex Washer Head Screws", "Corrosion Resistant Fasteners"],
-    logo: "/images/brands/Company_Logos/SDHP.svg"
+    "name": "SDHP",
+    "origin": "India",
+    "role": "Self-drilling Screws",
+    "description": "Self-drilling screws and roofing fasteners.",
+    "specialties": [
+      "Self-drilling Screws",
+      "Roofing Fasteners"
+    ],
+    "logo": "/images/brands/official/sdhp-mark.png",
+    "website": "https://www.sohanlalgupta.com/",
+    "categories": [
+      "fasteners"
+    ]
   },
   {
-    name: "Bosch",
-    origin: "Germany",
-    role: "Heavy-Duty Professional Industrial Power Tools",
-    description: "Continuous-duty rotary hammer drills (SDS-Plus / SDS-Max), heavy 4\" to 9\" angle grinders, cut-off saws, and concrete demolition equipment.",
-    specialties: ["Rotary Hammer Drills", "Heavy Angle Grinders", "Demolition Breakers", "Carbide Core Cutters"],
-    logo: "/images/brands/Company_Logos/Bosch.svg"
+    "name": "Bosch",
+    "origin": "Germany",
+    "role": "Power Tools",
+    "description": "Drills, grinders, demolition tools and measuring tools.",
+    "specialties": [
+      "Drills",
+      "Grinders",
+      "Measuring Tools"
+    ],
+    "logo": "/images/brands/official/bosch.svg",
+    "website": "https://www.bosch-pt.co.in/in/en/",
+    "categories": [
+      "powertools",
+      "handtools"
+    ]
   },
   {
-    name: "fischer",
-    origin: "Germany",
-    role: "Global Leader in Fixing Systems & Chemical Anchors",
-    description: "Structural chemical injection mortars (FIS EM Plus, FIS V), heavy-duty mechanical through-bolts, and nylon frame fixings with ETA approvals.",
-    specialties: ["Pure Epoxy Chemical Anchors", "Through Bolts (FAZ II)", "Nylon Frame Plugs", "Rebar Dowelling"],
-    logo: "/images/brands/Company_Logos/fischer.svg"
+    "name": "fischer",
+    "origin": "Germany",
+    "role": "Fixings & Anchors",
+    "description": "Mechanical anchors, chemical fixings and wall plugs.",
+    "specialties": [
+      "Mechanical Anchors",
+      "Chemical Fixings",
+      "Wall Plugs"
+    ],
+    "logo": "/images/brands/official/fischer.png",
+    "website": "https://www.fischer.in/en-in",
+    "categories": [
+      "fasteners"
+    ]
   },
   {
-    name: "HILTI",
-    origin: "Liechtenstein",
-    role: "Direct Fastening & Heavy Anchoring Systems",
-    description: "Premium chemical capsules (HVU2), heavy-duty concrete anchor rods, diamond coring bits, and high-load mechanical fasteners.",
-    specialties: ["Hilti HVU2 Capsules", "Threaded Anchor Studs", "Direct Fasteners", "Concrete Drilling"],
-    logo: "/images/brands/Company_Logos/HILTI.jpeg"
+    "name": "HILTI",
+    "origin": "Liechtenstein",
+    "role": "Tools & Fastenings",
+    "description": "Power tools, anchors and fastening systems.",
+    "specialties": [
+      "Power Tools",
+      "Anchors",
+      "Fastening Systems"
+    ],
+    "logo": "/images/brands/official/hilti.svg",
+    "website": "https://www.hilti.in/",
+    "categories": [
+      "fasteners",
+      "powertools"
+    ]
   },
   {
-    name: "FOSROC",
-    origin: "UK / India",
-    role: "Constructive Solutions & High-Strength Grouts",
-    description: "Conbextra non-shrink precision grouts, Nitobond bonding agents, concrete repair mortars, and industrial floor hardeners.",
-    specialties: ["Conbextra GP / HF Grouts", "Nitobond Epoxy Agents", "Repair Mortars", "Floor Hardeners"],
-    logo: "/images/brands/Company_Logos/Fosroc.jpeg"
+    "name": "FOSROC",
+    "origin": "UK / India",
+    "role": "Construction Chemicals",
+    "description": "Waterproofing products, grouts and concrete repair materials.",
+    "specialties": [
+      "Waterproofing",
+      "Grouts",
+      "Concrete Repair"
+    ],
+    "logo": "/images/brands/official/fosroc.svg",
+    "website": "https://www.fosroc.com/",
+    "categories": [
+      "chemicals"
+    ]
   },
   {
-    name: "Sika",
-    origin: "Switzerland",
-    role: "Waterproofing Systems & Polyurethane Sealants",
-    description: "Global standard specialty chemicals for structural basement waterproofing, Sikaflex polyurethane joint sealants, and concrete repair systems.",
-    specialties: ["SikaGrout Machine Grouts", "Sikaflex PU Sealants", "Waterproofing Membranes", "Concrete Admixtures"],
-    logo: "/images/brands/Company_Logos/Sika.svg"
+    "name": "Sika",
+    "origin": "Switzerland",
+    "role": "Construction Chemicals",
+    "description": "Waterproofing products, sealants, grouts and concrete admixtures.",
+    "specialties": [
+      "Waterproofing",
+      "Sealants",
+      "Grouts"
+    ],
+    "logo": "/images/brands/official/sika-mark.svg",
+    "website": "https://ind.sika.com/",
+    "categories": [
+      "chemicals"
+    ]
   },
   {
-    name: "DOWSIL",
-    origin: "USA",
-    role: "Silicone Sealants & Architectural Weatherproofing",
-    description: "High-performance neutral cure silicone sealants, structural glazing adhesives, and weatherproofing sealants for facade and window perimeters.",
-    specialties: ["Neutral Weatherproof Silicone", "Structural Glazing Sealant", "Curtain Wall Joints"],
-    logo: "/images/brands/Company_Logos/DOWSIL.jpeg"
+    "name": "DOWSIL",
+    "origin": "USA",
+    "role": "Silicone Sealants",
+    "description": "Silicone sealants for sealing, glazing and weatherproofing.",
+    "specialties": [
+      "Silicone Sealants",
+      "Glazing",
+      "Weatherproofing"
+    ],
+    "logo": "/images/brands/official/dowsil.jpg",
+    "website": "https://www.dow.com/en-us/pdp.dowsil-general-purpose-silicone-sealant.04123481h.html",
+    "categories": [
+      "chemicals"
+    ]
   },
   {
-    name: "ESAB",
-    origin: "Sweden / India",
-    role: "Global Welding Consumables & Cutting Equipment",
-    description: "Certified solid MIG wires (AWS ER70S-6), shielded metal arc welding electrodes, industrial gas cutting torches, and safety accessories.",
-    specialties: ["MIG Solid Welding Wire", "Arc Electrodes (E6013 / E7018)", "Cutting Blowpipes", "Gas Regulators"],
-    logo: "/images/brands/Company_Logos/ESAB.jpeg"
+    "name": "ESAB",
+    "origin": "Sweden / India",
+    "role": "Welding & Cutting",
+    "description": "Welding machines, wires, electrodes and cutting equipment.",
+    "specialties": [
+      "Welding Machines",
+      "Welding Wires",
+      "Electrodes"
+    ],
+    "logo": "/images/brands/official/esab.jpg",
+    "website": "https://esab.com/in/ind_en/",
+    "categories": [
+      "welding"
+    ]
   },
   {
-    name: "Stanley",
-    origin: "USA",
-    role: "Industrial Hand Tools & Professional Hardware",
-    description: "Durable drop-forged mechanics tools, spanners, heavy pipe wrenches, torque measuring equipment, and industrial measuring tapes.",
-    specialties: ["Chrome Vanadium Spanners", "Heavy Pipe Wrenches", "Socket Sets", "Measuring Tapes"],
-    logo: "/images/brands/Company_Logos/STANLEY.jpeg"
+    "name": "Stanley",
+    "origin": "USA",
+    "role": "Hand & Measuring Tools",
+    "description": "Hand tools, measuring tools and tool storage.",
+    "specialties": [
+      "Hand Tools",
+      "Measuring Tools",
+      "Tool Storage"
+    ],
+    "logo": "/images/brands/official/stanley.png",
+    "website": "https://www.stanleytools.com/en-us",
+    "categories": [
+      "handtools"
+    ]
   },
   {
-    name: "Makita",
-    origin: "Japan",
-    role: "Professional Cordless & Industrial Machinery",
-    description: "Heavy metal fabrication tools, cordless impact drivers, high-speed angle grinders, and concrete cut-off saws.",
-    specialties: ["Angle Grinders", "Impact Wrenches", "Cut-Off Saws", "Cordless Systems"],
-    logo: "/images/brands/Company_Logos/Makita.jpeg"
+    "name": "Makita",
+    "origin": "Japan",
+    "role": "Power Tools",
+    "description": "Power tools, cordless tools and accessories.",
+    "specialties": [
+      "Power Tools",
+      "Cordless Tools",
+      "Accessories"
+    ],
+    "logo": "/images/brands/official/makita.jpg",
+    "website": "https://makita.in/",
+    "categories": [
+      "powertools"
+    ]
   },
   {
-    name: "Taparia",
-    origin: "India",
-    role: "Drop-Forged Workshop Hand Tools",
-    description: "India's premier hand tool manufacturer supplying drop-forged spanner sets, combination pliers, pipe wrenches, and machinist hammers.",
-    specialties: ["Double Open End Spanners", "Combination Pliers", "Machinist Hammers", "Heavy Wrenches"],
-    logo: "/images/brands/Company_Logos/TAPARIA.jpeg"
+    "name": "Taparia",
+    "origin": "India",
+    "role": "Hand Tools",
+    "description": "Spanners, pliers, screwdrivers and other hand tools.",
+    "specialties": [
+      "Spanners",
+      "Pliers",
+      "Screwdrivers"
+    ],
+    "logo": "/images/brands/official/taparia.jpg",
+    "website": "https://www.tapariatools.com/",
+    "categories": [
+      "handtools"
+    ]
   },
   {
-    name: "KARAM",
-    origin: "India",
-    role: "Personal Protective Equipment & Height Safety",
-    description: "IS-certified full body safety harnesses, shock-absorbing lanyards, industrial safety helmets, and eye protection for construction sites.",
-    specialties: ["Fall Arrest Safety Harnesses", "Safety Helmets (Ratchet)", "Safety Eyewear", "Anchor Straps"],
-    logo: "/images/brands/Company_Logos/KARAM_Logo.jpeg"
+    "name": "KARAM",
+    "origin": "India",
+    "role": "Safety Equipment",
+    "description": "Safety harnesses, helmets, footwear and protective equipment.",
+    "specialties": [
+      "Safety Harnesses",
+      "Helmets",
+      "Protective Equipment"
+    ],
+    "logo": "/images/brands/official/karam-mark.png",
+    "website": "https://www.karam.in/",
+    "categories": [
+      "safety"
+    ]
   },
   {
-    name: "Garware",
-    origin: "India",
-    role: "UV-Stabilized Bird Safety & Industrial Netting",
-    description: "High-density polyethylene (HDPE) and nylon bird safety netting engineered for factory rafters, warehouses, and balconies with rigging wire ropes.",
-    specialties: ["Garware Bird Safety Nets", "SS Wire Rope Framework", "Turnbuckles & Rigging", "UV Stabilized Netting"],
-    logo: "/images/brands/Company_Logos/Garware_Technical_Fibres.jpeg"
+    "name": "Garware",
+    "origin": "India",
+    "role": "Nets & Ropes",
+    "description": "Safety nets, industrial netting and ropes.",
+    "specialties": [
+      "Safety Nets",
+      "Industrial Netting",
+      "Ropes"
+    ],
+    "logo": "/images/brands/official/garware.jpg",
+    "website": "https://www.garwarefibres.com/",
+    "categories": [
+      "safety"
+    ]
   },
   {
-    name: "Balaji Industries",
-    origin: "India",
-    role: "Foundation Bolts, Fasteners & Industrial Safety Wear",
-    description: "Custom foundation J/L bolts, threaded tie-rods M12 to M72, Grade 8.8/10.9 high-tensile hardware, and protective safety gloves.",
-    specialties: ["Custom Foundation Bolts", "High-Tensile Studs", "Industrial Safety Wears", "Hex Nuts & Washers"],
-    logo: "/images/brands/Company_Logos/Balaji_Industries.jpeg"
+    "name": "Balaji Industries",
+    "origin": "India",
+    "role": "Safety Clothing",
+    "description": "Protective clothing, safety gloves and fire-safety wear.",
+    "specialties": [
+      "Protective Clothing",
+      "Safety Gloves",
+      "Fire-safety Wear"
+    ],
+    "logo": "/images/brands/official/balaji-industries.png",
+    "website": "https://balajiindustries.in/",
+    "categories": [
+      "safety"
+    ]
   },
   {
-    name: "ador welding",
-    origin: "India",
-    role: "Welding Electrodes, Fluxes & Wires",
-    description: "India's trusted welding consumables manufacturer for low-hydrogen electrodes, stainless steel welding rods, and MIG wire spools.",
-    specialties: ["Low-Hydrogen Electrodes (E7018)", "MIG Welding Spools", "Stainless Steel Rods", "Welding Fluxes"],
-    logo: "/images/brands/Company_Logos/ador.jpeg"
+    "name": "Ador Welding",
+    "origin": "India",
+    "role": "Welding Products",
+    "description": "Welding electrodes, wires, machines and accessories.",
+    "specialties": [
+      "Electrodes",
+      "Welding Wires",
+      "Welding Machines"
+    ],
+    "logo": "/images/brands/official/ador-welding.svg",
+    "website": "https://adorwelding.com/",
+    "categories": [
+      "welding"
+    ]
   },
   {
-    name: "D&H Sécheron",
-    origin: "India",
-    role: "Complete Welding Support & Technical Consumables",
-    description: "Established in 1966, providing specialized welding consumables, hardfacing electrodes, and sub-arc wires for structural fabrication.",
-    specialties: ["Structural Electrodes", "Hardfacing Consumables", "Submerged Arc Wires", "TIG Fillers"],
-    logo: "/images/brands/Company_Logos/D_H_Secheron.jpeg"
+    "name": "D&H Sécheron",
+    "origin": "India",
+    "role": "Welding Consumables",
+    "description": "Welding electrodes, wires and hardfacing materials.",
+    "specialties": [
+      "Electrodes",
+      "Welding Wires",
+      "Hardfacing Materials"
+    ],
+    "logo": "/images/brands/official/d-h-s-cheron.png",
+    "website": "https://www.dnhsecheron.com/",
+    "categories": [
+      "welding"
+    ]
   },
   {
-    name: "UDYOGI",
-    origin: "India",
-    role: "Workplace Safety Wear & PPE Solutions",
-    description: "Comprehensive site safety products including ISI-marked industrial helmets, high-visibility reflective vests, safety shoes, and gloves.",
-    specialties: ["Industrial Safety Helmets", "Reflective Safety Jackets", "Nitrile Gloves", "Steel-Toe Footwear"],
-    logo: "/images/brands/Company_Logos/UDYOGI.jpeg"
+    "name": "UDYOGI",
+    "origin": "India",
+    "role": "Safety Equipment",
+    "description": "Safety helmets, gloves, footwear and protective equipment.",
+    "specialties": [
+      "Helmets",
+      "Gloves",
+      "Protective Equipment"
+    ],
+    "logo": "/images/brands/official/udyogi.svg",
+    "website": "https://udyogisafety.com/",
+    "categories": [
+      "safety"
+    ]
   },
   {
-    name: "BroachCutter",
-    origin: "International",
-    role: "Magnetic Drilling Machines & Annular Cutters",
-    description: "Heavy structural steel magnetic drilling machines, rail drilling rigs, and high-speed steel (HSS) annular broach cutters.",
-    specialties: ["Magnetic Base Drills", "Annular Core Cutters", "Rail Drilling Rigs", "TCT Cutters"],
-    logo: "/images/brands/Company_Logos/BroachCutter.jpeg"
+    "name": "BroachCutter",
+    "origin": "India",
+    "role": "Drilling Tools",
+    "description": "Magnetic drilling machines, rail drills and annular cutters.",
+    "specialties": [
+      "Magnetic Drills",
+      "Rail Drills",
+      "Annular Cutters"
+    ],
+    "logo": "/images/brands/official/broachcutter.svg",
+    "website": "https://broachcutter.net/",
+    "categories": [
+      "powertools"
+    ]
   },
   {
-    name: "STIHL",
-    origin: "Germany",
-    role: "Specialized Cut-Off Saws & Heavy Equipment",
-    description: "Heavy-duty petrol and electric concrete/metal cut-off machines built for on-site pipe laying, masonry cutting, and track work.",
-    specialties: ["Cut-Off Saws", "Diamond Cutting Wheels", "Heavy Machinery", "Concrete Cutters"],
-    logo: "/images/brands/Company_Logos/STIHL.jpeg"
+    "name": "STIHL",
+    "origin": "Germany",
+    "role": "Outdoor & Cutting Tools",
+    "description": "Chainsaws, brushcutters and cut-off machines.",
+    "specialties": [
+      "Chainsaws",
+      "Brushcutters",
+      "Cut-off Machines"
+    ],
+    "logo": "/images/brands/official/stihl.svg",
+    "website": "https://www.stihl.in/en",
+    "categories": [
+      "powertools"
+    ]
   },
   {
-    name: "Promotech",
-    origin: "Poland / International",
-    role: "Welding & Drilling Automation Systems",
-    description: "Plate and pipe beveling machines, portable magnetic core drills, and welding automation carriages for fabrication yards.",
-    specialties: ["Plate Beveling Machines", "Welding Carriages", "Pipe Bevelers", "Heavy Magnetic Drills"],
-    logo: "/images/brands/Company_Logos/PROMOTECH.jpeg"
+    "name": "Promotech",
+    "origin": "Poland / International",
+    "role": "Drilling & Welding Tools",
+    "description": "Magnetic drills, bevelling machines and welding automation equipment.",
+    "specialties": [
+      "Magnetic Drills",
+      "Bevelling Machines",
+      "Welding Automation"
+    ],
+    "logo": "/images/brands/official/promotech.webp",
+    "website": "https://www.promotech.eu/",
+    "categories": [
+      "powertools",
+      "welding"
+    ]
   },
   {
-    name: "Ralli Wolf",
-    origin: "India",
-    role: "Heavy-Duty Industrial Power Tools",
-    description: "Rugged workshop machinery including magnetic drill stands, heavy electric drills, valve seat cutters, and flexible shaft grinders.",
-    specialties: ["Heavy Drills", "Magnetic Stands", "Industrial Grinders", "Workshop Machinery"],
-    logo: "/images/brands/Company_Logos/Rawl_Wolf.jpeg"
+    "name": "Ralli Wolf",
+    "origin": "India",
+    "role": "Power Tools",
+    "description": "Drills, grinders, workshop tools and welding machines.",
+    "specialties": [
+      "Drills",
+      "Grinders",
+      "Welding Machines"
+    ],
+    "logo": "/images/brands/official/ralli-wolf.png",
+    "website": "https://ralliwolf.com/",
+    "categories": [
+      "powertools",
+      "welding"
+    ]
   },
   {
-    name: "Hifler",
-    origin: "Germany",
-    role: "Precision Cutting Wheels, Core Bits & Power Tool Accessories",
-    description: "German-engineered abrasive cut-off wheels, diamond blades, and carbide core cutting technology for metal and masonry.",
-    specialties: ["Abrasive Cutting Wheels", "Diamond Blades", "Carbide Core Bits", "Grinding Discs"],
-    logo: "/images/brands/Company_Logos/HIFLER_Company.jpeg"
+    "name": "Schifler",
+    "origin": "Germany",
+    "role": "Drilling Tools",
+    "description": "Magnetic drilling machines, core drills and hole cutters.",
+    "specialties": [
+      "Magnetic Drills",
+      "Core Drills",
+      "Hole Cutters"
+    ],
+    "logo": "/images/brands/official/schifler.png",
+    "website": "https://www.schifler.de/",
+    "categories": [
+      "powertools"
+    ]
   },
   {
-    name: "Freemans",
-    origin: "India",
-    role: "Precision Measuring Tapes & Industrial Rules",
-    description: "India's pioneer in precision measuring tapes, steel rules, spirit levels, and surveying instruments for construction and engineering.",
-    specialties: ["Steel Measuring Tapes", "Fiberglass Long Tapes", "Spirit Levels", "Surveying Rulers"],
-    logo: "/images/brands/Company_Logos/Freemans.svg"
+    "name": "Freemans",
+    "origin": "India",
+    "role": "Measuring Tools",
+    "description": "Measuring tapes, spirit levels, measuring wheels and precision tools.",
+    "specialties": [
+      "Measuring Tapes",
+      "Spirit Levels",
+      "Precision Tools"
+    ],
+    "logo": "/images/brands/official/freemans.jpg",
+    "website": "https://www.freemansgroup.com/",
+    "categories": [
+      "handtools"
+    ]
   },
   {
-    name: "JK Files & Tools",
-    origin: "India",
-    role: "Industrial Files, Drills & Cutting Accessories",
-    description: "The world's largest manufacturer of engineering files, high-speed steel (HSS) drill bits, and power tool cutting wheels.",
-    specialties: ["Engineering Files", "HSS Drill Bits", "Cutting Discs", "Hand Tools"],
-    logo: "/images/brands/Company_Logos/JK_Files.svg"
+    "name": "JK Files & Tools",
+    "origin": "India",
+    "role": "Files & Tools",
+    "description": "Engineering files, drill bits, hand tools and tool accessories.",
+    "specialties": [
+      "Engineering Files",
+      "Drill Bits",
+      "Hand Tools"
+    ],
+    "logo": "/images/brands/official/jk-files-tools.png",
+    "website": "https://jksuperdrive.com/",
+    "categories": [
+      "handtools",
+      "powertools"
+    ]
   },
   {
-    name: "Celo",
-    origin: "Germany / Spain",
-    role: "Specialist High-Load Technical Screws & Fixing Tech",
-    description: "High-precision structural screws, direct fixing systems, multi-purpose wall plugs, and metal framing anchors.",
-    specialties: ["Wood & Metal Screws", "Frame Plugs", "Facade Anchors", "Direct Fixing"],
-    logo: "/images/brands/Company_Logos/Celo.svg"
+    "name": "Celo",
+    "origin": "Germany / Spain",
+    "role": "Screws & Fixings",
+    "description": "Screws, wall plugs, anchors and fixing accessories.",
+    "specialties": [
+      "Screws",
+      "Wall Plugs",
+      "Anchors"
+    ],
+    "logo": "/images/brands/official/celo.jpg",
+    "website": "https://www.celofixings.com/",
+    "categories": [
+      "fasteners"
+    ]
   },
   {
-    name: "Polymak",
-    origin: "India",
-    role: "Power Tool Accessories, TCT Blades & Diamond Wheels",
-    description: "Heavy-duty TCT circular saw blades, diamond cutting wheels, flap discs, and abrasive cutting accessories.",
-    specialties: ["TCT Saw Blades", "Diamond Cutting Wheels", "Flap Discs", "Core Bits"],
-    logo: "/images/brands/Company_Logos/Polymak.jpeg"
+    "name": "Polymak",
+    "origin": "India",
+    "role": "Cutting & Grinding Accessories",
+    "description": "Cutting wheels, grinding discs, flap discs and tool accessories.",
+    "specialties": [
+      "Cutting Wheels",
+      "Grinding Discs",
+      "Flap Discs"
+    ],
+    "logo": "/images/brands/official/polymak.png",
+    "website": "https://www.polymak.co.in/",
+    "categories": [
+      "welding",
+      "powertools"
+    ]
   }
 ];
 
 export const industriesServed = [
-  { name: "Manufacturing", desc: "Fasteners, chemical anchors, power tools, and maintenance supplies for factory plant floors." },
-  { name: "Construction", desc: "Non-shrink grouts, waterproofing membranes, rebar dowelling, and civil site consumables." },
-  { name: "Infrastructure", desc: "Heavy foundation bolts, highway bridge bearing chemicals, and high-tensile structural fixings." },
-  { name: "Steel Plants", desc: "Heat-resistant consumables, heavy bolting, welding consumables, and safety equipment." },
-  { name: "Cement Plants", desc: "Heavy machinery anchoring, wear-resistant grouts, and industrial workshop hand tools." },
-  { name: "Mining Operations", desc: "Corrosion-resistant hardware, structural fasteners, PPE gear, and high-torque power tools." },
-  { name: "Power Generation", desc: "Turbine foundation anchoring, structural welding consumables, and industrial sealants." },
-  { name: "Warehousing & Logistics", desc: "Garware bird safety net installations, PEB roof fasteners, and expansion joint fillers." },
-  { name: "Engineering & Fabrication", desc: "MIG welding wires, cutting nozzles, POP rivets, high-tensile hex bolts, and grinders." },
-  { name: "Industrial Maintenance", desc: "Replacement fasteners, spanner sets, pipe wrenches, anti-corrosion paints, and sealants." },
-  { name: "Project Contractors", desc: "Turnkey consumable bundles, scheduled dispatches, and consolidated GST billing." },
-  { name: "Pre-Engineered Buildings (PEB)", desc: "HP Landmark self-drilling screws, butyl tapes, silicone sealants, and bracing rods." }
+  { name: "Manufacturing", desc: "Fasteners, tools and basic supplies for factory work and maintenance." },
+  { name: "Construction", desc: "Waterproofing materials, fixing products and basic supplies for building sites." },
+  { name: "Infrastructure", desc: "Foundation bolts and fasteners for roads, bridges and other construction projects." },
+  { name: "Steel Plants", desc: "Bolts, welding materials, tools and safety equipment for steel plants." },
+  { name: "Cement Plants", desc: "Bolts, fixing materials and hand tools for cement plant equipment and repairs." },
+  { name: "Mining Operations", desc: "Fasteners, tools and safety equipment for mining sites." },
+  { name: "Power Generation", desc: "Foundation bolts, welding materials and sealants for power plants." },
+  { name: "Warehousing & Logistics", desc: "Bird nets, roofing fasteners and sealing materials for warehouses." },
+  { name: "Engineering & Fabrication", desc: "Welding rods, wires, rivets, bolts and grinders for workshop jobs." },
+  { name: "Industrial Maintenance", desc: "Replacement fasteners, hand tools, paints and sealants for repairs and maintenance." },
+  { name: "Project Contractors", desc: "Project supplies with planned delivery and GST bills." },
+  { name: "Pre-Engineered Buildings (PEB)", desc: "Roofing screws, sealing tapes, sealants and bracing rods for steel buildings." }
 ];
 
 export const companyValues = [
   {
-    title: "Genuine & Branded Products",
-    description: "We supply only authentic products from verified manufacturers like fischer, RAWLPLUG, Bosch, Sika, and Landmark, guaranteeing original manufacturer quality."
+    title: "Genuine Products",
+    description: "We supply branded tools, fasteners and industrial materials."
   },
   {
-    title: "Industrial-Grade Quality",
-    description: "Every item in our catalogue meets rigorous structural, mechanical, and chemical durability standards needed for heavy industrial and infrastructure use."
+    title: "Quality Materials",
+    description: "Materials for construction sites, workshops and industrial work."
   },
   {
-    title: "Competitive Wholesale Pricing",
-    description: "Direct tie-ups and volume trade relationships allow us to offer transparent, highly competitive pricing for bulk procurement and ongoing site supply."
+    title: "Reasonable Prices",
+    description: "Clear pricing for regular and bulk orders."
   },
   {
-    title: "Timely Site Supply",
-    description: "We understand that site delays are expensive. Our strategic location in Cuttack enables rapid dispatch across Odisha's major industrial hubs."
+    title: "Timely Dispatch",
+    description: "Supplies dispatched from Cuttack to project sites across Odisha."
   },
   {
-    title: "Technical & Application Support",
-    description: "Beyond selling products, we provide technical guidance on chemical anchor drill depths, waterproofing methods, and fastener grade selections."
+    title: "Order Support",
+    description: "Help with product selection, quantities and order requirements."
   },
   {
-    title: "Safety Standard Compliance",
-    description: "All safety equipment, chemical formulations, and rigging installations comply with Indian Standards (IS) and workplace safety regulations."
+    title: "Safety Supplies",
+    description: "Helmets, gloves, shoes and other safety equipment for site work."
   }
 ];
 

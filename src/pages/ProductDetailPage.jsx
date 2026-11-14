@@ -10,13 +10,13 @@ import {
   LuLayers, 
   LuSettings2 
 } from 'react-icons/lu';
-import { productCategories, companyInfo } from '../data/companyData';
+import { productCategories, additionalProductCategories, companyInfo } from '../data/companyData';
 import { useInView } from '../hooks/useInView';
 
 export default function ProductDetailPage({ onOpenQuote }) {
   const params = useParams();
   const categoryId = params.id || params.categoryId;
-  const category = productCategories.find(c => c.id === categoryId);
+  const category = [...productCategories, ...additionalProductCategories].find(c => c.id === categoryId);
 
   const [heroRef, heroInView] = useInView({ threshold: 0.1 });
   const [detailRef, detailInView] = useInView({ threshold: 0.1 });
@@ -229,22 +229,17 @@ export default function ProductDetailPage({ onOpenQuote }) {
                 </p>
 
                 <ul className="space-y-2 text-xs font-mono text-[#52432E]">
-                  <li className="flex items-center justify-between p-2 rounded-lg bg-[#FFF7EC]">
-                    <span>Dimension / Size:</span>
-                    <span className="font-bold text-[#1A1208]">Standard &amp; Custom Sizing</span>
-                  </li>
-                  <li className="flex items-center justify-between p-2 rounded-lg bg-[#FFF7EC]">
-                    <span>Material Grade:</span>
-                    <span className="font-bold text-[#1A1208]">MS / EN8 / High-Tensile / SS</span>
-                  </li>
-                  <li className="flex items-center justify-between p-2 rounded-lg bg-[#FFF7EC]">
-                    <span>Quantity Required:</span>
-                    <span className="font-bold text-[#1A1208]">Batch &amp; Bulk Supply</span>
-                  </li>
-                  <li className="flex items-center justify-between p-2 rounded-lg bg-[#FFF7EC]">
-                    <span>Delivery Location:</span>
-                    <span className="font-bold text-[#1A1208]">Direct Site Drop Across Odisha</span>
-                  </li>
+                  {(category.specificationParameters || [
+                    { label: 'Dimension / Size:', value: 'Standard & Custom Sizing' },
+                    { label: 'Material Grade:', value: 'MS / EN8 / High-Tensile / SS' },
+                    { label: 'Quantity Required:', value: 'Batch & Bulk Supply' },
+                    { label: 'Delivery Location:', value: 'Direct Site Drop Across Odisha' },
+                  ]).map((parameter) => (
+                    <li key={parameter.label} className="flex items-start justify-between gap-4 p-2 rounded-lg bg-[#FFF7EC]">
+                      <span>{parameter.label}</span>
+                      <span className="font-bold text-[#1A1208] text-right">{parameter.value}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
 

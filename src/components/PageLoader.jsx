@@ -1,45 +1,80 @@
 import React, { useEffect, useState } from 'react';
 
 export default function PageLoader() {
-  const [phase, setPhase] = useState('initial'); // 'initial' | 'entering' | 'pulsing' | 'exit' | 'gone'
+  const [phase, setPhase] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ? 'gone'
+      : 'initial'
+  ));
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Stage 1: Logo awakens & pops in with spin
-    const tEnter = setTimeout(() => {
-      setPhase('entering');
-    }, 60);
+    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const timers = new Set();
+    let frame = null;
+    let cancelled = false;
+    let ready = false;
 
-    // Stage 2: Progress ticker starts
+    const notifyReady = () => {
+      if (ready || cancelled) return;
+      ready = true;
+      window.dispatchEvent(new Event('skt:page-ready'));
+    };
+    const clearAnimation = () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      timers.forEach(clearTimeout);
+      timers.clear();
+    };
+    const schedule = (callback, delay) => {
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        if (!cancelled) callback();
+      }, delay);
+      timers.add(timer);
+    };
+    const skipAnimation = () => {
+      clearAnimation();
+      setProgress(100);
+      setPhase('gone');
+      notifyReady();
+    };
+    const onMotionChange = () => {
+      if (motion.matches) skipAnimation();
+    };
+
+    motion?.addEventListener('change', onMotionChange);
     const t0 = performance.now();
     const duration = 1500;
-
     const tick = (now) => {
+      if (cancelled) return;
       const elapsed = Math.min((now - t0) / duration, 1);
-      // Custom smooth easing: starts gentle, accelerates, then finishes
       const eased = Math.floor((1 - Math.pow(1 - elapsed, 2.8)) * 100);
       setProgress(eased);
 
       if (elapsed < 1) {
-        requestAnimationFrame(tick);
+        frame = requestAnimationFrame(tick);
       } else {
+        frame = null;
         setProgress(100);
-        // Stage 3: Logo reaches full charge, brief pause to appreciate the completed circle
-        setTimeout(() => {
+        schedule(() => {
           setPhase('exit');
-          // Stage 4: Completely remove component from DOM after gentle, slower zoom transition
-          setTimeout(() => {
-            setPhase('gone');
-          }, 1450);
+          notifyReady();
+          schedule(() => setPhase('gone'), 1450);
         }, 280);
       }
     };
 
-    const animFrame = requestAnimationFrame(tick);
+    if (motion?.matches) {
+      skipAnimation();
+    } else {
+      schedule(() => setPhase('entering'), 60);
+      frame = requestAnimationFrame(tick);
+    }
 
     return () => {
-      clearTimeout(tEnter);
-      cancelAnimationFrame(animFrame);
+      cancelled = true;
+      clearAnimation();
+      motion?.removeEventListener('change', onMotionChange);
     };
   }, []);
 
@@ -49,6 +84,8 @@ export default function PageLoader() {
 
   return (
     <div
+      data-page-loader={phase}
+      aria-hidden="true"
       className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden pointer-events-none transition-all duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)] ${
         isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
@@ -127,8 +164,8 @@ export default function PageLoader() {
           {/* The SKT Emblem - Centered precisely inside the animated ring */}
           <div className="absolute inset-0 flex items-center justify-center z-20">
             <img
-              src="/images/logo/skt-emblem.png"
-              alt="Shree Krishna Traders Emblem"
+              src="/images/logo/skt-monogram-emblem.png"
+              alt="Shree Krishna Traders Monogram Emblem"
               className={`w-20 h-20 sm:w-24 sm:h-24 object-contain transition-transform duration-500 ${
                 progress === 100 ? 'scale-110 drop-shadow-[0_8px_25px_rgba(244,95,2,0.5)]' : 'scale-100 drop-shadow-[0_4px_16px_rgba(244,95,2,0.25)]'
               }`}
@@ -153,9 +190,13 @@ export default function PageLoader() {
             </span>
           </div>
 
-          <h1 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#1A1208] uppercase leading-none">
-            SHREE KRISHNA <span className="text-[#F45F02]">TRADERS</span>
+          <h1 className="font-['Oswald'] font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#001134] uppercase leading-none">
+            SHREE KRISHNA <span className="text-[#ff571d]">TRADERS</span>
           </h1>
+
+          <p className="font-['Raleway'] text-[11px] sm:text-xs text-[#ff571d] font-bold tracking-widest uppercase">
+            WE ARE HERE TO SERVE YOU THERE
+          </p>
 
           {/* Percentage & Loading Microtext */}
           <div className="flex items-center justify-center gap-3 pt-1">

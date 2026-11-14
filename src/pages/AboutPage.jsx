@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LuArrowUpRight, LuShieldCheck } from 'react-icons/lu';
 import { companyInfo, companyValues } from '../data/companyData';
+import CompanyIntroduction from '../components/CompanyIntroduction';
 import { useInView } from '../hooks/useInView';
 
 export default function AboutPage() {
@@ -28,67 +29,38 @@ export default function AboutPage() {
 
         <div className="relative z-10 max-w-6xl mx-auto" ref={heroRef}>
           
-          {/* Top Pill & Main Heading - Pure White Text */}
-          <div className="max-w-3xl mb-8">
-            <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-mono tracking-wider text-amber-300 font-semibold mb-4 reveal d1 ${heroInView ? 'visible' : ''}`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02] animate-pulse" />
-              <span>ABOUT US · OFFICIAL TRADE PROFILE</span>
+          <div className="max-w-4xl mb-8">
+            <div className={`font-['Arial'] text-sm font-medium text-[#ff925f] mb-4 reveal d1 ${heroInView ? 'visible' : ''}`}>
+              About Shree Krishna Traders
             </div>
             
             <h1
               style={{ color: '#FFFFFF' }}
-              className={`s-heading !text-white text-5xl sm:text-7xl lg:text-8xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)] leading-tight reveal d2 ${heroInView ? 'visible' : ''}`}
+              className={`s-heading !text-white text-4xl sm:text-5xl lg:text-6xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.4)] !leading-[1.1] reveal d2 ${heroInView ? 'visible' : ''}`}
             >
-              WHO WE ARE.
+              {companyInfo.headline}
             </h1>
           </div>
 
-          {/* Official Tagline / Mission quote from Business Card */}
-          <div className={`p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-md border border-white/40 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.35)] mb-10 reveal d2 ${heroInView ? 'visible' : ''}`}>
-            <div className="flex items-center justify-between gap-4 flex-wrap pb-3 mb-3 border-b border-[rgba(30,22,21,0.08)]">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#F45F02] font-bold">
-                Official Business Profile · Cuttack, Odisha
-              </span>
-              <span className="text-xs font-mono text-[#7A6754]">
-                Proprietor: <strong className="text-[#1A1208] font-bold">{companyInfo.proprietor}</strong>
-              </span>
-            </div>
-            <p className="text-lg sm:text-2xl text-[#1A1208] font-display font-medium leading-relaxed italic">
-              "{companyInfo.tagline}"
-            </p>
-          </div>
-
-          {/* Balanced 2-Column Narrative Story Card */}
-          <div className={`p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-md border border-white/40 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.35)] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-10 reveal d3 ${heroInView ? 'visible' : ''}`}>
-            <div className="space-y-4">
-              <p className="text-base sm:text-lg text-[#1A1208] font-semibold leading-relaxed">
-                Headquartered at <span className="text-[#F45F02]">Rajendranagar, Madhupatna, Cuttack</span>, Shree Krishna Traders is a premier industrial supply and contract trading firm catering to major infrastructure projects across Odisha.
-              </p>
-              <p className="text-sm sm:text-base text-[#5C4D3E] leading-relaxed">
-                We work directly with civil infrastructure contractors, PEB steel fabricators, industrial manufacturing plants, and site engineers. Our core mission is simple: keeping site operations running smoothly without procurement delays or supply bottlenecks.
-              </p>
+          <div className={`p-6 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-md border border-white/40 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.35)] mb-10 reveal d3 ${heroInView ? 'visible' : ''}`}>
+            <div className="space-y-4 font-['Arial'] text-sm sm:text-base font-normal text-[#475569] leading-relaxed">
+              <CompanyIntroduction />
             </div>
 
-            <div className="space-y-5 flex flex-col justify-between">
-              <p className="text-sm sm:text-base text-[#5C4D3E] leading-relaxed">
-                Every consignment is backed by compliant GST tax invoices (GSTIN: {companyInfo.gstin}) and Manufacturer Test Certificates (MTC). We deliver directly to job sites across Cuttack, Bhubaneswar, Paradeep, Angul, Jajpur, Jharsuguda, and Rourkela.
-              </p>
-              
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-wrap gap-3 pt-6">
                 <Link to="/products" className="animated-button text-sm">
                   <span className="circle" />
-                  <span className="text">Explore Core Products</span>
+                  <span className="text">View Products</span>
                   <svg className="arr-1" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   <svg className="arr-2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </Link>
                 <Link to="/contact" className="animated-button-ghost text-sm">
                   <span className="circle" />
-                  <span className="text">Contact Our Desk</span>
+                  <span className="text">Contact Us</span>
                   <svg className="arr-1" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   <svg className="arr-2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </Link>
               </div>
-            </div>
           </div>
 
           {/* 3-Column Structured Breakdown from Official Business Card */}
@@ -127,12 +99,10 @@ export default function AboutPage() {
                 </h3>
               </div>
               <div className="flex flex-wrap gap-2">
-                {(companyInfo.cardBrands || [
-                  "Bosch", "Polymak", "Ralli Wolf", "JK", "Taparia", "Freemans", "Celo", "Fischer"
-                ]).map((brand, idx) => (
+                {companyInfo.cardBrands.map(brand => (
                   <span
-                    key={idx}
-                    className="px-3 py-1.5 rounded-lg bg-[rgba(30,22,21,0.03)] border border-[rgba(30,22,21,0.1)] text-xs font-bold text-[#3E3125] hover:border-[#F45F02] hover:text-[#F45F02] transition-colors"
+                    key={brand}
+                    className="px-3 py-1.5 rounded-lg bg-[rgba(30,22,21,0.03)] border border-[rgba(30,22,21,0.1)] font-['Arial'] text-xs font-normal text-[#3E3125] hover:border-[#F45F02] hover:text-[#F45F02] transition-colors"
                   >
                     {brand}
                   </span>
@@ -213,13 +183,9 @@ export default function AboutPage() {
       {/* ─── 3. COMPANY VALUES ─── */}
       <section className="relative z-20 py-24 bg-[#FDFBF7] border-t border-[rgba(30,22,21,0.07)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={valuesRef}>
-          <div className="mb-14">
-            <div className={`s-pill mb-4 reveal d1 ${valuesInView ? 'visible' : ''}`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02]" />
-              <span>OUR CORE VALUES</span>
-            </div>
-            <h2 className={`s-heading text-4xl sm:text-6xl text-[#1A1208] reveal d2 ${valuesInView ? 'visible' : ''}`}>
-              WHAT DEFINES <span className="text-[#F45F02]">US.</span>
+          <div className="mb-10">
+            <h2 className={`font-['Arial'] font-semibold text-3xl sm:text-4xl text-[#001134] reveal d2 ${valuesInView ? 'visible' : ''}`}>
+              What Defines Us
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -228,10 +194,10 @@ export default function AboutPage() {
                 <div className="w-11 h-11 rounded-xl bg-[#F45F02]/10 flex items-center justify-center text-[#F45F02] mb-4 group-hover:bg-[#F45F02] group-hover:text-white transition-all shadow-xs">
                   <LuShieldCheck className="w-5 h-5 stroke-[1.8]" />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#1A1208] group-hover:text-[#F45F02] transition-colors mb-2.5">
+                <h3 className="font-['Arial'] text-base font-semibold text-[#1A1208] group-hover:text-[#F45F02] transition-colors mb-2.5">
                   {val.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5C4D3E] leading-relaxed">
+                <p className="font-['Arial'] text-sm font-normal text-[#5C4D3E] leading-relaxed">
                   {val.description}
                 </p>
               </div>

@@ -3,7 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import QuotationModal from './components/QuotationModal';
-import WhatsAppFloat from './components/WhatsAppFloat';
+import ContactDock from './components/ContactDock';
 import PageLoader from './components/PageLoader';
 import ScrollProgress from './components/ScrollProgress';
 
@@ -75,8 +75,11 @@ export default function App() {
       {/* 5. Giant Brand Footer */}
       <Footer onOpenQuote={() => handleOpenQuote()} />
 
-      {/* 6. Floating Communication Widget */}
-      <WhatsAppFloat />
+      {/* 6. Right-side Contact Actions */}
+      <ContactDock
+        onEnquire={() => handleOpenQuote('General Enquiry')}
+        hidden={isQuoteOpen}
+      />
 
       {/* 7. Universal Quotation Modal */}
       <QuotationModal

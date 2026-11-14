@@ -1,0 +1,178 @@
+.industry-hero__atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 46% 50%, rgba(19, 57, 92, 0.2), transparent 58%);
+}
+
+.industry-hero__atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+}
+
+.industry-hero__orbit {
+  position: absolute;
+  top: 3%;
+  left: 58%;
+  width: min(54vw, 900px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 87, 29, 0.5);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: hero-orbit-turn 52s linear infinite;
+}
+
+.industry-hero__orbit::after {
+  content: '';
+  position: absolute;
+  top: 14.4%;
+  right: 14.4%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff925f;
+  box-shadow: 0 0 18px rgba(255, 87, 29, 0.5);
+}
+
+.industry-hero__light {
+  position: absolute;
+  top: 12%;
+  left: 45%;
+  width: min(50vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 87, 29, 0.09), transparent 65%);
+  animation: hero-light-drift 18s ease-in-out infinite alternate;
+}
+
+.industry-hero__title .industry-hero__title-line {
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.industry-hero__line-text { transform-origin: left center; }
+
+.industry-hero[data-hero-ready='false'] .industry-hero__line-text { transform: translate3d(0, 112%, 0) rotate(2deg); }
+.industry-hero[data-hero-ready='false'] .industry-hero__description,
+.industry-hero[data-hero-ready='false'] .industry-hero__button,
+.industry-hero[data-hero-ready='false'] .industry-hero__visual-enter,
+.industry-hero[data-hero-ready='false'] .industry-hero__scroll-cue { opacity: 0; }
+
+.industry-hero[data-hero-ready='true'] .industry-hero__line-text {
+  animation: hero-line-enter 1050ms cubic-bezier(0.16, 1, 0.3, 1) 70ms backwards;
+}
+
+.industry-hero[data-hero-ready='true'] strong .industry-hero__line-text { animation-delay: 200ms; }
+.industry-hero[data-hero-ready='true'] .industry-hero__description { animation: hero-copy-enter 850ms ease 350ms backwards; }
+.industry-hero[data-hero-ready='true'] .industry-hero__button { animation: hero-copy-enter 850ms ease 470ms backwards; }
+.industry-hero[data-hero-ready='true'] .industry-hero__visual-enter { animation: hero-visual-enter 1450ms cubic-bezier(0.16, 1, 0.3, 1) 100ms backwards; }
+.industry-hero[data-hero-ready='true'] .industry-hero__scroll-cue { animation: hero-copy-enter 900ms ease 800ms backwards; }
+
+.industry-hero__visual-enter,
+.industry-hero__visual-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.industry-hero__image img { animation: hero-photo-drift 18s ease-in-out infinite alternate; }
+
+.industry-hero__button {
+  position: relative;
+  gap: 14px;
+  padding-inline: 24px;
+  overflow: hidden;
+}
+
+.industry-hero__button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.25) 50%, transparent 75%);
+  transform: translateX(-140%);
+  transition: transform 650ms ease;
+}
+
+.industry-hero__button:hover::before { transform: translateX(140%); }
+.industry-hero__button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; transition: transform 250ms ease; }
+.industry-hero__button:hover svg { transform: translateX(4px); }
+
+.industry-hero__scroll-cue {
+  position: absolute;
+  z-index: 3;
+  bottom: 30px;
+  left: 10.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(3, 18, 48, 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 250ms ease, background 250ms ease;
+}
+
+.industry-hero__scroll-cue svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; animation: hero-scroll-hint 2.8s ease-in-out infinite; }
+.industry-hero__scroll-cue:hover { border-color: #ff925f; background: #ff571d; }
+.industry-hero__scroll-cue:focus-visible { outline: 2px solid #ff925f; outline-offset: 5px; }
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .industry-hero__copy { transform: translate3d(0, calc(var(--hero-scroll, 0) * -32px), 0); }
+  .industry-hero__visual-motion { transform: translate3d(calc(var(--hero-scroll, 0) * 14px), calc(var(--hero-scroll, 0) * 56px), 0) rotate(calc(var(--hero-scroll, 0) * 1.2deg)); }
+}
+
+@media (max-width: 1023px) {
+  .industry-hero__scroll-cue { left: 24px; bottom: 20px; }
+  .industry-hero__orbit { top: 35%; left: 45%; width: 90vw; }
+  .industry-hero__light { top: 25%; left: 15%; width: 90vw; }
+  .industry-hero__atmosphere::before { background-size: 72px 72px; opacity: 0.6; }
+}
+
+@keyframes hero-line-enter {
+  from { transform: translate3d(0, 112%, 0) rotate(2deg); }
+  to { transform: translate3d(0, 0, 0) rotate(0); }
+}
+
+@keyframes hero-copy-enter {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-visual-enter {
+  from { opacity: 0; clip-path: inset(0 0 0 100%); transform: translate3d(6%, 0, 0) scale(1.05); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes hero-photo-drift {
+  from { transform: scale(1.045) translate3d(-0.5%, 0, 0); }
+  to { transform: scale(1.09) translate3d(0.5%, -0.5%, 0); }
+}
+
+@keyframes hero-orbit-turn { to { transform: rotate(360deg); } }
+@keyframes hero-light-drift { to { transform: translate3d(5%, 7%, 0); } }
+@keyframes hero-scroll-hint { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-hero *,
+  .industry-hero *::before,
+  .industry-hero *::after { animation: none !important; transition: none !important; }
+  .industry-hero__line-text,
+  .industry-hero__description,
+  .industry-hero__button,
+  .industry-hero__visual-enter,
+  .industry-hero__scroll-cue { opacity: 1 !important; transform: none !important; }
+  .industry-hero__visual-enter { clip-path: none !important; }
+  .industry-hero__image img { transform: none; }
+}

@@ -6,9 +6,23 @@ import { useInView } from '../hooks/useInView';
 export default function CategoryCard({ category, onQuoteClick }) {
   const [ref, inView] = useInView({ threshold: 0.15 });
   return (
-    <div ref={ref} className={`s-card overflow-hidden flex flex-col h-full group reveal-scale ${inView ? 'visible' : ''}`}>
-      {/* Image */}
-      <div className="relative h-48 overflow-hidden bg-[#F5EDD8] rounded-t-[1.5rem]">
+    <div
+      ref={ref}
+      className={`group overflow-hidden flex flex-col h-full reveal-scale ${inView ? 'visible' : ''} bg-white border border-[#E2E8F0] rounded-sm transition-all duration-300`}
+      style={{}}
+      onMouseEnter={e => {
+        e.currentTarget.style.borderColor = '#ff571d';
+        e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,17,52,0.12)';
+        e.currentTarget.style.transform = 'translateY(-4px)';
+      }}
+      onMouseLeave={e => {
+        e.currentTarget.style.borderColor = '#E2E8F0';
+        e.currentTarget.style.boxShadow = 'none';
+        e.currentTarget.style.transform = 'translateY(0)';
+      }}
+    >
+      {/* Image — navy strip header with product image, navy overlay on hover */}
+      <div className="relative h-48 overflow-hidden bg-[#001134]">
         <img
           src={category.image}
           alt={category.title}
@@ -19,22 +33,24 @@ export default function CategoryCard({ category, onQuoteClick }) {
             e.target.src = '/images/products/Industrial fastener 1.jpeg';
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+        {/* Navy overlay on hover */}
+        <div className="absolute inset-0 bg-[#001134]/0 group-hover:bg-[#001134]/40 transition-all duration-500 pointer-events-none" />
+        {/* Badge */}
         <div className="absolute top-3 left-3 z-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[rgba(30,22,21,0.12)] shadow-[0_4px_14px_rgba(0,0,0,0.16)]">
-            <span className="text-[#F45F02] font-mono font-black text-xs">{category.categoryNumber}</span>
-            <span className="w-1 h-1 rounded-full bg-[#1A1208]/30" />
-            <span className="font-mono font-extrabold text-[10px] uppercase tracking-wider text-[#1A1208]">{category.badge}</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#E2E8F0]">
+            <span className="text-[#ff571d] font-['Oswald'] font-bold text-xs">{category.categoryNumber}</span>
+            <span className="w-1 h-1 rounded-full bg-[#001134]/30" />
+            <span className="font-['Raleway'] font-bold text-[10px] uppercase tracking-wider text-[#001134]">{category.badge}</span>
           </div>
         </div>
       </div>
 
       {/* Content */}
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="text-base sm:text-[17px] font-bold text-[#1A1208] group-hover:text-[#F45F02] transition-colors mb-2 leading-snug">
+        <h3 className="font-['Oswald'] font-bold uppercase text-xl text-[#001134] mb-2 leading-snug">
           {category.title}
         </h3>
-        <p className="text-xs text-[#3E342B] font-medium leading-relaxed flex-1 mb-4">
+        <p className="font-['Arial'] font-normal normal-case tracking-normal text-sm text-[#64748b] leading-relaxed flex-1 mb-4">
           {category.shortDesc}
         </p>
 
@@ -42,7 +58,7 @@ export default function CategoryCard({ category, onQuoteClick }) {
         {category.brandsAssociated?.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-4">
             {category.brandsAssociated.map(b => (
-              <span key={b} className="text-[9px] font-mono font-bold uppercase px-2.5 py-1 rounded-full bg-[#F5EDD8] text-[#1A1208] border border-[rgba(30,22,21,0.1)]">
+              <span key={b} className="text-[9px] font-['Heebo'] font-bold uppercase px-2.5 py-1 bg-[#F4F6F9] text-[#334155] border border-[#E2E8F0]">
                 {b}
               </span>
             ))}
@@ -50,28 +66,20 @@ export default function CategoryCard({ category, onQuoteClick }) {
         )}
 
         {/* Actions */}
-        <div className="flex items-center gap-2 mt-auto">
+        <div className="flex items-center gap-2 mt-auto pt-4 border-t border-[#E2E8F0]">
           <Link
             to={`/products/${category.id}`}
-            className="animated-button-ghost btn-sm flex-1 justify-center"
+            className="font-['Oswald'] font-semibold text-sm uppercase text-[#ff571d] hover:text-[#001134] flex items-center gap-1 transition-colors flex-1"
           >
-            <span className="circle" />
-            <span className="text">Explore</span>
-            <svg className="arr-1" viewBox="0 0 24 24">
-              <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <svg className="arr-2" viewBox="0 0 24 24">
-              <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            Explore
+            <LuArrowUpRight className="w-4 h-4" />
           </Link>
           <button
             onClick={() => onQuoteClick(category.title)}
-            className="cssbuttons-io btn-sm flex-1 justify-center"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#001134] text-white font-['Oswald'] font-semibold text-sm uppercase tracking-wide hover:bg-[#ff571d] transition-colors"
           >
-            <span>
-              <LuMessageSquare className="w-3.5 h-3.5 mr-1" />
-              Enquire
-            </span>
+            <LuMessageSquare className="w-3.5 h-3.5" />
+            Enquire
           </button>
         </div>
       </div>

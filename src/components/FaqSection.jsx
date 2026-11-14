@@ -33,14 +33,17 @@ export default function FaqSection() {
   const [open, setOpen] = useState(null);
   const [ref, inView] = useInView({ threshold: 0.08 });
   return (
-    <section className="py-24 s-section-cream border-t border-[rgba(30,22,21,0.07)]">
+    <section className="py-24 bg-[#F4F6F9] border-t border-[#E2E8F0]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         <div className="mb-14 text-center">
-          <div className={`s-pill mb-4 inline-flex reveal d1 ${inView ? 'visible' : ''}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F45F02]" />
-            <span>FREQUENTLY ASKED</span>
+          <div className={`flex items-center gap-3 mb-4 justify-center reveal d1 ${inView ? 'visible' : ''}`}>
+            <span className="block w-8 h-[3px] bg-[#ff571d]" />
+            <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">
+              FREQUENTLY ASKED
+            </span>
+            <span className="block w-8 h-[3px] bg-[#ff571d]" />
           </div>
-          <h2 className={`s-heading text-4xl sm:text-6xl text-[#2D241C] reveal d2 ${inView ? 'visible' : ''}`}>
+          <h2 className={`font-['Oswald'] font-bold uppercase text-4xl sm:text-6xl text-[#001134] leading-[0.95] reveal d2 ${inView ? 'visible' : ''}`}>
             COMMON QUESTIONS.
           </h2>
         </div>
@@ -49,22 +52,29 @@ export default function FaqSection() {
           {faqs.map((faq, i) => (
             <div
               key={i}
-              className={`s-card overflow-hidden reveal d${Math.min(i + 1, 6)} ${inView ? 'visible' : ''}`}
+              className={`home-faq-item bg-white border border-[#E2E8F0] rounded-sm overflow-hidden hover:border-[#ff571d] transition-all duration-300 reveal d${Math.min(i + 1, 6)} ${inView ? 'visible' : ''}`}
             >
               <button
+                type="button"
+                aria-expanded={open === i}
+                aria-controls={`home-faq-answer-${i}`}
                 onClick={() => setOpen(open === i ? null : i)}
                 className="w-full flex items-center justify-between p-6 text-left gap-4"
               >
-                <span className="font-bold text-sm text-[#2D241C]">{faq.q}</span>
-                <span className="w-7 h-7 rounded-full bg-[#F5EDD8] flex items-center justify-center text-[#F45F02] shrink-0">
+                <span className="font-['Oswald'] font-semibold text-base text-[#001134] uppercase tracking-wide">
+                  {faq.q}
+                </span>
+                <span className={`home-faq-icon w-8 h-8 rounded-sm bg-[#F4F6F9] border border-[#E2E8F0] flex items-center justify-center text-[#ff571d] shrink-0 ${open === i ? 'is-open' : ''}`} aria-hidden="true">
                   {open === i ? <LuMinus className="w-4 h-4 stroke-[2.5]" /> : <LuPlus className="w-4 h-4 stroke-[2.5]" />}
                 </span>
               </button>
-              {open === i && (
-                <div className="px-6 pb-6 text-sm text-[#5C4D3E] leading-relaxed border-t border-[rgba(30,22,21,0.07)] pt-4">
-                  {faq.a}
+              <div id={`home-faq-answer-${i}`} className={`home-faq-answer ${open === i ? 'is-open' : ''}`} aria-hidden={open !== i}>
+                <div className="overflow-hidden">
+                  <div className="px-6 pb-6 pt-4 text-sm font-['Heebo'] text-[#475569] leading-relaxed border-t border-[#E2E8F0]/60">
+                    {faq.a}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </div>

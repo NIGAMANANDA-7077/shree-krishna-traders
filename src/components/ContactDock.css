@@ -1,0 +1,161 @@
+.contact-dock {
+  position: fixed;
+  z-index: 80;
+  top: 50%;
+  right: 0;
+  width: 184px;
+  height: 48px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.contact-dock__toggle,
+.contact-dock__action {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: linear-gradient(115deg, rgba(46, 62, 85, 0.78), rgba(14, 30, 54, 0.76));
+  color: #fff;
+  box-shadow: -4px 6px 22px rgba(3, 18, 48, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.contact-dock__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  justify-content: center;
+  width: 44px;
+  height: 48px;
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  pointer-events: auto;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.contact-dock__toggle-arrow {
+  display: flex;
+  transition: transform 320ms ease;
+}
+
+.contact-dock__toggle-arrow svg { width: 24px; height: 24px; }
+.contact-dock--open .contact-dock__toggle-arrow { transform: rotate(180deg); }
+
+.contact-dock__actions {
+  position: absolute;
+  top: 50%;
+  right: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 132px;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: visibility 0s 360ms;
+}
+
+.contact-dock--open .contact-dock__actions {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.contact-dock__action {
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(34px) scale(0.94);
+  transition: opacity 220ms ease var(--reveal-delay, 0ms), transform 360ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.contact-dock--open .contact-dock__action {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.contact-dock--open .contact-dock__action:nth-child(2) { --reveal-delay: 70ms; }
+.contact-dock--open .contact-dock__action:nth-child(3) { --reveal-delay: 140ms; }
+
+.contact-dock__action::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+  transform: translateX(-150%);
+  pointer-events: none;
+}
+
+.contact-dock--open .contact-dock__action::before { animation: contact-dock-shine 8s ease-in-out 600ms infinite; }
+.contact-dock--open .contact-dock__action:nth-child(2)::before { animation-delay: 850ms; }
+.contact-dock--open .contact-dock__action:nth-child(3)::before { animation-delay: 1100ms; }
+
+.contact-dock__icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  transition: transform 220ms ease;
+}
+
+.contact-dock__action--whatsapp .contact-dock__icon { color: #8cf0b8; }
+.contact-dock__action--call .contact-dock__icon { color: #ffb58e; }
+
+.contact-dock__toggle:hover,
+.contact-dock__toggle:focus-visible,
+.contact-dock__action:hover,
+.contact-dock__action:focus-visible {
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: -6px 8px 26px rgba(3, 18, 48, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.contact-dock--open .contact-dock__action:hover,
+.contact-dock--open .contact-dock__action:focus-visible {
+  --reveal-delay: 0ms;
+  transform: translateX(-4px);
+}
+
+.contact-dock__action:hover .contact-dock__icon { transform: rotate(-8deg) scale(1.1); }
+.contact-dock__toggle:focus-visible,
+.contact-dock__action:focus-visible { outline: 2px solid #ff925f; outline-offset: 3px; }
+
+@keyframes contact-dock-shine {
+  0%, 65% { transform: translateX(-150%); }
+  85%, 100% { transform: translateX(150%); }
+}
+
+@media (max-width: 640px) {
+  .contact-dock { width: 174px; }
+  .contact-dock__actions { width: 122px; }
+  .contact-dock__action { min-height: 44px; padding: 0 12px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-dock__actions,
+  .contact-dock__action,
+  .contact-dock__action::before,
+  .contact-dock__toggle,
+  .contact-dock__toggle-arrow,
+  .contact-dock__icon { animation: none !important; transition: none; }
+  .contact-dock__action,
+  .contact-dock--open .contact-dock__action:hover,
+  .contact-dock--open .contact-dock__action:focus-visible,
+  .contact-dock__action:hover .contact-dock__icon { transform: none; }
+}

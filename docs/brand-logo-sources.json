@@ -1,0 +1,231 @@
+{
+  "verifiedOn": "2026-11-14",
+  "notes": "Company artwork is displayed in its original colours and proportions. Source records distinguish downloaded official assets from existing authentic assets verified against manufacturer publications. No AI-generated or recreated logos are used.",
+  "brands": [
+    {
+      "name": "HP Landmark",
+      "file": "/images/brands/official/hp-landmark-mark.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.landmarkcrafts.in/",
+      "sourceImage": "https://www.landmarkcrafts.in/images/logo-mark.png",
+      "processing": "Cropped the official header image to the screw-and-Landmark mark shown in the user reference.",
+      "sha256": "4315b35fd44d02a4f3c35712e7e1fb77a2810b9f8fc7e4fb73edb26fa3a8d310"
+    },
+    {
+      "name": "SDHP",
+      "file": "/images/brands/official/sdhp-mark.png",
+      "sourceKind": "user-reference-verified",
+      "sourcePage": "https://www.sohanlalgupta.com/",
+      "sourceImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKKChXDlAzPEsjQH3qadQ8dSrBuHW0AiJT5KLCGeQW9z12Ubu7R4d4zI_F&s=10",
+      "verificationPage": "https://www.sohanlalgupta.com/",
+      "processing": "Cropped empty margins from the user-confirmed SDHP logo.",
+      "sha256": "ea4b1d89f8d793c29b889ccb057987aa9a86d0ff15f6bfeb55683ae822f53806"
+    },
+    {
+      "name": "Bosch",
+      "file": "/images/brands/official/bosch.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.bosch-pt.co.in/in/en/",
+      "sourceImage": "https://media.bosch-pt.co.in/media/professional/central_assets/bosch_logo/bosch.svg",
+      "sha256": "49ccf04c93bfe88ccce3738e1bf8527fd6b0ec50857f75e7b37845daf7be7534"
+    },
+    {
+      "name": "fischer",
+      "file": "/images/brands/official/fischer.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.fischer.in/en-in",
+      "sourceImage": "https://media.fischer.group/v7/_media-prod_/national/samples/logos/fischer-logo-s-pos-rgb.png",
+      "sha256": "e2b8f10a7c861399c6a4c07334849234560e7780f3527756aee65397025e4880"
+    },
+    {
+      "name": "HILTI",
+      "file": "/images/brands/official/hilti.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.hilti.in/",
+      "sourceImage": "https://www.hilti.in/static/ui/assets/images/hilti-logo.svg",
+      "sha256": "d1941afaedbe52497d62d08501806e3b2d9dbe32bf7ffaaa2a959614d292ec41"
+    },
+    {
+      "name": "FOSROC",
+      "file": "/images/brands/official/fosroc.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.fosroc.com/",
+      "sourceImage": "https://www.fosroc.com/_resources/themes/fosroc/assets/img/header-logo.svg",
+      "sha256": "267809f2d3a5c34f10d1aa046defc2aa5ae248ae920800ed375e2508404b7993"
+    },
+    {
+      "name": "Sika",
+      "file": "/images/brands/official/sika-mark.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://ind.sika.com/",
+      "sourceImage": "https://sika.scene7.com/is/content/sika/Sika_ClaimU_pos_rgb",
+      "processing": "Trimmed empty SVG canvas margins; original vector artwork unchanged.",
+      "sha256": "5663fe3414bcda802e9c7e3ddaeb76198d93be7557cafb8e31137d98d3afecd6"
+    },
+    {
+      "name": "DOWSIL",
+      "file": "/images/brands/official/dowsil.jpg",
+      "sourceKind": "existing-authentic-logo-verified",
+      "sourcePage": "https://www.dow.com/en-us/pdp.dowsil-general-purpose-silicone-sealant.04123481h.html",
+      "verificationPage": "https://www.dow.com/documents/24/24-391-01-coatings-and-inks-additive-selection-guide.pdf",
+      "processing": "Original existing DOWSIL wordmark retained after visual verification against manufacturer publication.",
+      "sha256": "772f7f902dd31dd6a6ee7e76b7513e66f54603a48459c70de6b3d3ec84f864b7"
+    },
+    {
+      "name": "ESAB",
+      "file": "/images/brands/official/esab.jpg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://esab.com/in/ind_en/",
+      "sourceImage": "https://esab.com/themes/EsabDefault/images/esab_logo.jpg",
+      "sha256": "1f5efa15a1d8e21fbb73efac6cfb88634623d9b44c90aadfb19894c22c8942d5"
+    },
+    {
+      "name": "Stanley",
+      "file": "/images/brands/official/stanley.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.stanleytools.com/en-us",
+      "sourceImage": "https://bynder.sbdinc.com/transform/614fac0a-dc13-4a58-b577-7ac7711c1499/ST_B-ON-Y-PRIMARY_LMB1?io=transform%3Afit%2Cwidth%3A600&format=png",
+      "sha256": "1232aaf2151a6a76c5724c56d4efd243b3a657e8bc38ca576db568a210ebdb0a"
+    },
+    {
+      "name": "Makita",
+      "file": "/images/brands/official/makita.jpg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://makita.in/",
+      "sourceImage": "https://makita.in/wp-content/themes/Makita/img/logo.jpg",
+      "sha256": "f0dc9bdac9aa582fc5077039b6538805dd5c97fddbd6f3fbcbe88d128bb96c0c"
+    },
+    {
+      "name": "Taparia",
+      "file": "/images/brands/official/taparia.jpg",
+      "sourceKind": "existing-authentic-logo-verified",
+      "sourcePage": "https://www.tapariatools.com/",
+      "sourceImage": "https://www.tapariatools.com/images/logo_demo.png",
+      "verificationPage": "https://tapariatools.tapariatools.com/public/Taparia_Tools_Price_List_2025.pdf",
+      "processing": "Original red Taparia logo retained; the official header variant uses white artwork that is unsuitable for white cards.",
+      "sha256": "9aed153df9455465426d8959f6fc7ab3f379c371f9d169e828a5d6b7cb1ac40a"
+    },
+    {
+      "name": "KARAM",
+      "file": "/images/brands/official/karam-mark.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.karam.in/",
+      "sourceImage": "https://karam.in/themes/karam_india/images/karam-logo.jpg",
+      "processing": "Cropped the official image to its original symbol and wordmark without changing the artwork.",
+      "sha256": "65a4ec1b8460e30594cb33356431072897e2ec1001c52cc8ba80b0a840b7f5f1"
+    },
+    {
+      "name": "Garware",
+      "file": "/images/brands/official/garware.jpg",
+      "sourceKind": "existing-authentic-logo-verified",
+      "sourcePage": "https://www.garwarefibres.com/",
+      "verificationPage": "https://www.garwarefibres.com/sites/default/files/documents/reports/NewspaperSEUpload22082023FinalAGM2023.pdf",
+      "processing": "Original existing Garware Technical Fibres logo retained after verification against manufacturer publication.",
+      "sha256": "bd428f8469c376b1c856810bf49bb7dea2aff695fd67aa553a8463788292e96e"
+    },
+    {
+      "name": "Balaji Industries",
+      "file": "/images/brands/official/balaji-industries.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://balajiindustries.in/",
+      "sourceImage": "https://balajiindustries.in/images/logo.png",
+      "sha256": "91173737f9fa80e0fc68ee21a3f48b3af6c04201ba2fa16a9112b4427d51ee13"
+    },
+    {
+      "name": "Ador Welding",
+      "file": "/images/brands/official/ador-welding.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://adorwelding.com/",
+      "sourceImage": "https://adorwelding.com/wp-content/uploads/2024/09/logo.svg",
+      "sha256": "1c774924b7cb1ca3475829779bb351e0b456df102df60689225e23cd3a268478"
+    },
+    {
+      "name": "D&H Sécheron",
+      "file": "/images/brands/official/d-h-s-cheron.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.dnhsecheron.com/",
+      "sourceImage": "https://www.dnhsecheron.com/uploads/setting/60%20Years%20Logo%20(1).png",
+      "sha256": "b412ba0a3543084720f811e204ecd4910b406c06f0eeb9116fa19adb041094bc"
+    },
+    {
+      "name": "UDYOGI",
+      "file": "/images/brands/official/udyogi.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://udyogisafety.com/",
+      "sourceImage": "https://udyogisafety.com/_next/static/media/logo.0c4wcxcno46nr.svg",
+      "sha256": "c8d2fc24df9d537d2b14466a62bc7f439a2fd60b96aa8af1590253d0e25e0d9c"
+    },
+    {
+      "name": "BroachCutter",
+      "file": "/images/brands/official/broachcutter.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://broachcutter.net/",
+      "sourceImage": "https://cdn.prod.website-files.com/633e80a6066c9176ec419f63/633e86cb58b927376fa06124_Logo.svg",
+      "sha256": "9a60e640b534660ebb2ad30e97e02f465f017908d0de5a616180e6bdbb66e23c"
+    },
+    {
+      "name": "STIHL",
+      "file": "/images/brands/official/stihl.svg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.stihl.in/en",
+      "sourceImage": "https://www.stihl.in/content/experience-fragments/stihl/in/en/main_navigation/master/_jcr_content/root/mainnav/logo.coreimg.svg/1686828280355/stihl-logo.svg",
+      "sha256": "55664e5ae07a62da2c2c77a718aaf468eeb6a592cc5a7a55f841ac8a10cb30a3"
+    },
+    {
+      "name": "Promotech",
+      "file": "/images/brands/official/promotech.webp",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.promotech.eu/",
+      "sourceImage": "https://www.promotech.eu/en/wp-content/uploads/images/logos/logo.webp",
+      "sha256": "4b1dcfd83419d945fe6cd2dd8873bfde9418ecf91992ec0dd60c5fc365ccd3de"
+    },
+    {
+      "name": "Ralli Wolf",
+      "file": "/images/brands/official/ralli-wolf.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://ralliwolf.com/",
+      "sourceImage": "https://ralliwolf.com/wp-content/themes/ralliwolf/images/logo.png",
+      "sha256": "25a94ca2d0278f39f8556167c890293a2c2651edc37c993c2bc9a39b5c953448"
+    },
+    {
+      "name": "Schifler",
+      "file": "/images/brands/official/schifler.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.schifler.de/",
+      "sourceImage": "https://www.schifler.de/wp-content/themes/twentytwentyone-child/custom/images/logo.png",
+      "sha256": "0c4bcf5551b6e9776ddf2caaa4d09e0d05f3800e33d78a3213e4bcdfbc6e323c"
+    },
+    {
+      "name": "Freemans",
+      "file": "/images/brands/official/freemans.jpg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.freemansgroup.com/",
+      "sourceImage": "https://www.freemansgroup.com/wp-content/uploads/2026/04/FREEMANS-LOGO-28th-april-1.jpg",
+      "sha256": "3dc7dead56b0838740c990885ab8a6e77997441a9b8658f7d5149331094ebd94"
+    },
+    {
+      "name": "JK Files & Tools",
+      "file": "/images/brands/official/jk-files-tools.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://jksuperdrive.com/",
+      "sourceImage": "https://jksuperdrive.com/wp-content/uploads/2021/05/jk-superdrive-logo.png",
+      "sha256": "f3c0be5af9568f0107d8031a4651d634e3b983a47708d7d36245daa8fafa0ee4"
+    },
+    {
+      "name": "Celo",
+      "file": "/images/brands/official/celo.jpg",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.celofixings.com/",
+      "sourceImage": "https://www.celofixings.com/img/logo-1652077999.jpg",
+      "sha256": "5f3f14d8065a1e76352bb274d399f404ebe6cf3d5fef18d03b817454a4c7a55c"
+    },
+    {
+      "name": "Polymak",
+      "file": "/images/brands/official/polymak.png",
+      "sourceKind": "official-manufacturer-asset",
+      "sourcePage": "https://www.polymak.co.in/",
+      "sourceImage": "https://www.polymak.co.in/img/logo.png",
+      "sha256": "c5f61a64e35a4802b047977c42b311f3543b3244a51dd5a24dcbc4198e016b52"
+    }
+  ]
+}
