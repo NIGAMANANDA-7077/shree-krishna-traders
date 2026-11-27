@@ -10,8 +10,8 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Technical Review & Quotation',
-    desc: 'Our Cuttack desk reviews your bill of quantities, checks brand stock availability, and prepares a competitive itemized quotation.',
+    title: 'Quotation',
+    desc: 'We check availability and prepare a quotation.',
   },
   {
     number: '03',

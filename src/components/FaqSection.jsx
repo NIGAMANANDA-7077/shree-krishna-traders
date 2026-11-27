@@ -13,19 +13,19 @@ const faqs = [
   },
   {
     q: 'Can you deliver directly to construction sites?',
-    a: 'Yes. We coordinate direct site supply across Odisha and all over India. Share your delivery location, material quantities and required date so our Cuttack team can confirm the dispatch arrangements.',
+    a: 'Yes. Share your delivery address and the date you need the materials.',
   },
   {
     q: 'How do I request a quotation?',
-    a: 'You can WhatsApp us on +91 9437564007, call our order desk, or fill in the Request a Quotation form on this website. Share product names, quantities, grade specifications, and your delivery location.',
+    a: 'Call or message us on WhatsApp at +91 9437564007, or use the quotation form. Include the products and quantities you need.',
   },
   {
     q: 'Do you provide GST-compliant invoices?',
     a: 'Yes. All transactions are issued with fully GST-compliant tax invoices. Our GSTIN is 21BAWPD4179C1ZT. We also hold UDYAM registration: UDYAM-OD-07-0126876.',
   },
   {
-    q: 'Can you handle bulk orders for ongoing infrastructure projects?',
-    a: 'Yes. We carry out BOQ analysis and procurement execution, including specification and quantity review, itemized quotations, material sourcing and scheduled delivery for ongoing infrastructure and industrial projects.',
+    q: 'Do you take bulk orders?',
+    a: 'Yes. Contact us to check availability and delivery for your order.',
   },
 ];
 

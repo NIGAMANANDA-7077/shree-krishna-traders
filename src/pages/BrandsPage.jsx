@@ -29,7 +29,7 @@ export default function BrandsPage() {
       <PageHero
         eyebrow="Brands we supply"
         title="Our brands"
-        description={`Tools, materials and safety products from ${brands.length} brands, available through our Cuttack supply desk for projects across Odisha and India.`}
+        description="Browse brands for tools, materials and safety products."
         image="/images/products/power-tools.jpg"
         imageAlt="Power tools and industrial equipment supplied by Shree Krishna Traders"
       />

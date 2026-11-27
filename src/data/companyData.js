@@ -10,7 +10,7 @@ export const companyInfo = {
   tagline: "We are here to serve you there",
   supplyStatement: "Civil, electronics and industrial accessories supplied across Odisha and all over India.",
   description:
-    "Shree Krishna Traders is an industrial supply, trading, and contract solutions company based in Madhupatna, Cuttack, Odisha. We supply civil, electronics and industrial accessories across Odisha and all over India, with BOQ analysis, procurement execution, fasteners, chemical anchors, construction chemicals and project material coordination.",
+    "Shree Krishna Traders supplies fasteners, tools, construction chemicals and industrial accessories.",
   address: {
     line1: "Rajendra Nagar, Madhupatna",
     city: "Cuttack",
@@ -116,7 +116,7 @@ export const productCategories = [
     "title": "Screws, Bolts & Foundation Bolts",
     "categoryNumber": "03",
     "shortDesc": "Self-drilling screws, structural bolts and custom foundation bolts, with matching nuts and washers.",
-    "fullDesc": "Shree Krishna Traders supplies self-drilling screws, structural bolts, nuts, washers and precision-manufactured foundation bolts for civil works, steel fabrication and industrial projects. Foundation bolts are available to engineering drawings in L-bend, J-hook, plate-welded and sleeve configurations, with diameters from M12 up to M72+. Share the required material, grade, dimensions and quantities for BOQ-based procurement and delivery across Odisha and all over India.",
+    "fullDesc": "Shree Krishna Traders supplies self-drilling screws, structural bolts, nuts, washers and precision-manufactured foundation bolts for civil works, steel fabrication and industrial projects. Foundation bolts are available to engineering drawings in L-bend, J-hook, plate-welded and sleeve configurations, with diameters from M12 up to M72+.",
     "image": "/images/products/Industrial fastener 1.jpeg",
     "badge": "Custom Engineered",
     "featured": true,
@@ -139,7 +139,7 @@ export const productCategories = [
     "title": "Measuring Instruments",
     "categoryNumber": "04",
     "shortDesc": "Measuring tapes, levels and other tools for site and workshop measurements.",
-    "fullDesc": "Measuring instruments for dimensional checks, levelling and marking in civil works and fabrication. Share the required measuring range and application with our Cuttack desk to check product availability and request a quotation.",
+    "fullDesc": "Measuring instruments for checking dimensions, levelling and marking on site or in the workshop.",
     "image": "/images/products/power-tools.jpg",
     "badge": "Site Measurement",
     "items": [
@@ -841,7 +841,7 @@ export const companyValues = [
   },
   {
     title: "Timely Dispatch",
-    description: "Supplies dispatched from Cuttack to project sites across Odisha."
+    description: "Materials sent directly to project sites."
   },
   {
     title: "Order Support",
@@ -862,7 +862,7 @@ export const galleryVideos = [
     duration: "1:03",
     category: "Warehouse Tour",
     badge: "Featured Facility Tour",
-    description: "An extensive tour of our Cuttack warehouse facility showcasing high-tensile fasteners, structural anchors, industrial sealants, and power equipment ready for immediate dispatch.",
+    description: "A tour of our warehouse and the materials we stock.",
     tags: ["Warehouse Tour", "Fasteners", "Structural Anchors"]
   },
   {
@@ -890,7 +890,7 @@ export const galleryVideos = [
   {
     id: "vid-4",
     title: "Contractor Order Staging & Direct Site Supply",
-    subtitle: "Cuttack-Bhubaneswar Industrial Corridor",
+    subtitle: "Order staging and dispatch",
     src: "/videos/skt-site-supply.mp4",
     duration: "0:23",
     category: "Site Supply",
@@ -1166,7 +1166,7 @@ export const galleryItems = [
   },
   {
     id: 33,
-    title: "Madhupatna Cuttack Central Godown Buffer - 02",
+    title: "Warehouse inventory",
     category: "Project Supplies",
     image: "/images/products/Project Material Supply 2.jpeg",
     caption: "Active warehouse buffer stocks maintaining fast order turnaround for ongoing infrastructure and EPC contracts."
@@ -1198,5 +1198,5 @@ export const statHighlights = [
   { value: "10+", label: "Product Categories", note: "Fasteners, Chemicals & Tools" },
   { value: "8+", label: "Authorized & Partner Brands", note: "fischer, RAWLPLUG, Bosch, Sika" },
   { value: "100%", label: "Genuine Products", note: "Factory-sealed with MTC" },
-  { value: "Odisha-Wide", label: "Dispatch Coverage", note: "Cuttack, BBSR, Angul, Paradeep" }
+  { value: "Odisha-Wide", label: "Dispatch Coverage", note: "Project deliveries" }
 ];

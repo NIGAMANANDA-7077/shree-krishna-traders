@@ -107,7 +107,7 @@ export default function Footer() {
               We are here to serve you there
             </p>
             <p className="font-['Heebo'] text-sm text-[#94a3b8] leading-relaxed">
-              {companyInfo.supplyStatement} Based in Madhupatna, Cuttack, with BOQ analysis and procurement support for your projects.
+              {companyInfo.supplyStatement}
             </p>
             <div className="space-y-1.5 font-['Heebo'] text-xs text-[#64748b]">
               <div><span className="text-[#94a3b8] font-medium">GSTIN: </span><span className="text-white font-mono">{companyInfo.gstin}</span></div>
@@ -162,8 +162,8 @@ export default function Footer() {
               <li className="pt-2 border-t border-white/5 space-y-2">
                 <Link to="/about" className="block font-['Heebo'] text-sm text-[#64748b] hover:text-white transition-colors">About Shree Krishna Traders</Link>
                 <Link to="/brands" className="block font-['Heebo'] text-sm text-[#64748b] hover:text-white transition-colors">Brands</Link>
-                <Link to="/gallery" className="block font-['Heebo'] text-sm text-[#64748b] hover:text-white transition-colors">Project Supply Gallery</Link>
-                <Link to="/contact" className="block font-['Heebo'] text-sm text-[#64748b] hover:text-white transition-colors">Contact Technical Desk</Link>
+                <Link to="/gallery" className="block font-['Heebo'] text-sm text-[#64748b] hover:text-white transition-colors">Gallery</Link>
+                <Link to="/contact" className="block font-['Heebo'] text-sm text-[#64748b] hover:text-white transition-colors">Contact us</Link>
               </li>
             </ul>
           </div>

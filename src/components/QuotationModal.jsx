@@ -98,10 +98,7 @@ export default function QuotationModal({ isOpen, onClose, defaultCategory, initi
 
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-4 sm:px-7 sm:py-5 border-b border-[rgba(0,17,52,0.08)] bg-[#F4F6F9]">
-          <div className="min-w-0">
-            <div className="s-pill-orange text-sm mb-1">Quotation desk</div>
-            <h2 id={`${formId}-title`} className="font-['Heebo'] font-semibold text-base sm:text-lg text-[#001134]">Request a Quotation</h2>
-          </div>
+          <h2 id={`${formId}-title`} className="min-w-0 font-['Heebo'] font-semibold text-base sm:text-lg text-[#001134]">Request a Quotation</h2>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Close quotation form" className="w-11 h-11 shrink-0 rounded-full bg-white border border-[rgba(0,17,52,0.1)] flex items-center justify-center hover:bg-[#ff571d] hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff571d]">
             <LuX className="w-4 h-4 stroke-[2.5]" />
           </button>
@@ -113,10 +110,7 @@ export default function QuotationModal({ isOpen, onClose, defaultCategory, initi
               <div className="w-14 h-14 rounded-full bg-[#ff571d]/10 flex items-center justify-center">
                 <LuCircleCheck className="w-7 h-7 text-[#ff571d]" />
               </div>
-              <div>
-                <h3 className="font-['Heebo'] font-semibold text-xl text-[#001134] mb-1">Request Sent!</h3>
-                <p className="text-sm text-[#64748b]">We'll respond via WhatsApp shortly.</p>
-              </div>
+              <h3 className="font-['Heebo'] font-semibold text-xl text-[#001134]">Send your request in WhatsApp</h3>
               <button onClick={() => { setSubmitted(false); onClose(); }} className="cssbuttons-io btn-sm text-sm">
                 <span>Close Window</span>
               </button>
@@ -153,7 +147,7 @@ export default function QuotationModal({ isOpen, onClose, defaultCategory, initi
               <button type="submit" disabled={loading} className="w-full btn-bubbles py-3.5 text-sm font-bold disabled:opacity-60 justify-center">
                 <span /><span /><span /><span /><span />
                 <span>
-                  {loading ? 'Sending...' : 'Send via WhatsApp'}
+                  {loading ? 'Opening WhatsApp…' : 'Open WhatsApp'}
                   <LuSend className="w-3.5 h-3.5 stroke-[2.5]" />
                 </span>
               </button>

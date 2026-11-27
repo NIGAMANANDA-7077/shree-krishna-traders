@@ -296,7 +296,7 @@ export default function HomePage({ onOpenQuote }) {
               { target: 25, suffix: '+', label: 'Years Serving Odisha', sub: 'Trusted Since Day One' },
               { target: 500, suffix: '+', label: 'Active Project Clients', sub: 'Contractors & Plants' },
               { target: 10000, suffix: '+', label: 'SKUs In Stock', sub: 'Fasteners, Anchors & More' },
-              { target: 24, suffix: 'H', label: 'Site Dispatch', sub: 'Across Cuttack, BBSR & Odisha' },
+              { target: 24, suffix: 'H', label: 'Site Dispatch', sub: 'Project deliveries' },
             ].map((stat, i) => (
               <div key={i} data-motion-reveal="rise" style={{ '--motion-delay': `${i * 80}ms` }} className="flex flex-col items-center lg:items-start text-center lg:text-left lg:px-10">
                 <div className="font-['Oswald'] font-bold text-5xl lg:text-6xl text-[#ff571d] leading-none">
@@ -419,27 +419,18 @@ export default function HomePage({ onOpenQuote }) {
 
             {/* Left prompt */}
             <div className="lg:col-span-5 space-y-6">
-              <div className={`flex items-center gap-3 reveal d1 ${quoteInView ? 'visible' : ''}`}>
-                <span className="block w-8 h-[3px] bg-[#ff571d]" />
-                <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">
-                  PROJECT PROCUREMENT DESK
-                </span>
-              </div>
-              <h2 className={`font-['Oswald'] font-bold uppercase text-4xl sm:text-5xl text-[#001134] leading-[0.95] reveal d2 ${quoteInView ? 'visible' : ''}`}>
-                HAVE AN INDUSTRIAL OR PROJECT REQUIREMENT?
+              <h2 className={`font-['Heebo'] font-semibold text-4xl sm:text-5xl text-[#001134] leading-tight reveal d1 ${quoteInView ? 'visible' : ''}`}>
+                Get in touch
               </h2>
-              <p className={`font-['Heebo'] text-base text-[#475569] leading-relaxed reveal d3 ${quoteInView ? 'visible' : ''}`}>
-                Share your BOQ, specifications, quantities and project location. Our Cuttack desk will analyse your requirements, provide an itemized quotation and coordinate procurement and delivery across Odisha and all over India.
-              </p>
 
-              <div className={`space-y-3 pt-2 reveal d4 ${quoteInView ? 'visible' : ''}`}>
+              <div className={`space-y-3 pt-2 reveal d2 ${quoteInView ? 'visible' : ''}`}>
                 <a href={`tel:${companyInfo.primaryPhone}`}
                   className="bg-white border border-[#E2E8F0] rounded-sm p-5 flex items-center space-x-4 group block hover:border-[#ff571d] hover:shadow-md transition-all">
                   <div className="w-12 h-12 rounded-sm bg-[#F4F6F9] border border-[#E2E8F0] flex items-center justify-center text-[#ff571d] group-hover:scale-105 transition-transform shrink-0">
                     <LuPhone className="w-5 h-5 stroke-[2]" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-['Heebo'] uppercase tracking-wider text-[#64748b]">Direct Call Support</div>
+                    <div className="text-[10px] font-['Heebo'] uppercase tracking-wider text-[#64748b]">Phone</div>
                     <div className="text-base font-bold text-[#001134] group-hover:text-[#ff571d] font-mono">{companyInfo.primaryPhone}</div>
                   </div>
                 </a>
@@ -450,7 +441,7 @@ export default function HomePage({ onOpenQuote }) {
                     <LuMessageSquare className="w-5 h-5 fill-current" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-['Heebo'] uppercase tracking-wider text-[#64748b]">WhatsApp Desk (Fastest)</div>
+                    <div className="text-[10px] font-['Heebo'] uppercase tracking-wider text-[#64748b]">WhatsApp</div>
                     <div className="text-base font-bold text-[#001134] group-hover:text-emerald-500 font-mono">+91 9437564007</div>
                   </div>
                 </a>
@@ -459,7 +450,7 @@ export default function HomePage({ onOpenQuote }) {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center text-[#001134] font-semibold">
                       <LuMapPin className="w-3.5 h-3.5 text-[#ff571d] mr-1.5" />
-                      <span>Our Address (Cuttack):</span>
+                      <span>Our address</span>
                     </div>
                     <a
                       href={companyInfo.googleMapsDirectLink}

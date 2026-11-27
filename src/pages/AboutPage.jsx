@@ -99,7 +99,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Box 3: Quick Desk & Verified Location */}
+            {/* Contact details */}
             <div data-page-reveal="rise">
               <div data-page-hover className="s-card h-full p-6 bg-white">
                 <div className="flex items-center gap-2 mb-4">
@@ -119,7 +119,7 @@ export default function AboutPage() {
                   </div>
 
                   <div>
-                    <div className="text-sm font-['Heebo'] text-[#64748b] mb-0.5">Email Desk</div>
+                    <div className="text-sm font-['Heebo'] text-[#64748b] mb-0.5">Email</div>
                     <a href={`mailto:${companyInfo.email}`} className="font-['Heebo'] font-bold text-[#001134] hover:text-[#ff571d] transition-colors break-all">
                       {companyInfo.email}
                     </a>

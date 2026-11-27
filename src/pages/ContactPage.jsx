@@ -11,7 +11,6 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get in touch"
         title="Contact us"
-        description="Speak with our Cuttack team about products, BOQ analysis, quotations and material supply across Odisha and all over India."
       >
         <a href={`tel:${companyInfo.primaryPhone.replace(/\s+/g, '')}`} className="page-button"><LuPhone aria-hidden="true" />{companyInfo.primaryPhone}</a>
       </PageHero>
@@ -33,7 +32,7 @@ export default function ContactPage() {
                     <LuMessageSquare className="w-5 h-5 fill-current" />
                   </div>
                   <div>
-                    <div className="text-sm font-['Heebo'] text-[#64748b] tracking-normal mb-0.5">WhatsApp (Fastest Response)</div>
+                    <div className="text-sm font-['Heebo'] text-[#64748b] tracking-normal mb-0.5">WhatsApp</div>
                     <div className="font-bold text-[#001134] group-hover:text-emerald-500 font-['Heebo'] transition-colors">+91 9437564007</div>
                   </div>
                   <LuArrowUpRight className="w-4 h-4 text-[#64748b] ml-auto group-hover:text-emerald-500 transition-colors" />
@@ -114,12 +113,8 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <div data-page-reveal="rise" className="s-pill mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff571d] animate-pulse" />
-                <span>Visit our Cuttack office</span>
-              </div>
               <MotionHeading as="h2" className="text-[#001134]">
-                Find us in Cuttack
+                Our location
               </MotionHeading>
             </div>
 

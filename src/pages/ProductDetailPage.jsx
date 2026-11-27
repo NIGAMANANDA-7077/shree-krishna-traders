@@ -115,17 +115,15 @@ export default function ProductDetailPage({ onOpenQuote }) {
                   className="page-button page-button--outline"
                   data-page-magnetic
                 >
-                  WhatsApp desk
+                  WhatsApp
                 </a>
               </div>
             </div>
 
-            {/* Project supply information */}
+            {/* Product applications */}
             <div className="lg:col-span-5" data-page-reveal="right" style={{ '--page-delay': '120ms' }}>
               <div className="s-card p-6 sm:p-8 bg-[#F4F6F9]" data-page-hover>
-                <h3 className="text-[#001134] mb-3">Direct site supply</h3>
-                <p className="text-[#475569]">BOQ-based procurement and delivery across Odisha and all over India. Share your quantities, specifications and delivery location for a quotation.</p>
-                <h4 className="mt-6 mb-2 text-[#001134]">Applications</h4>
+                <h3 className="text-[#001134] mb-3">Applications</h3>
                 <p className="text-[#475569]">{category.applications}</p>
               </div>
             </div>
@@ -143,7 +141,6 @@ export default function ProductDetailPage({ onOpenQuote }) {
                 <li key={item} className="border-l-4 border-[#ff571d] bg-[#F4F6F9] px-5 py-4 text-base font-bold text-[#001134] leading-relaxed" data-page-reveal="rise">{item}</li>
               ))}
             </ul>
-            <p className="mt-8 text-base leading-relaxed text-[#475569]" data-page-reveal="rise">Share your drawings, BOQ, sizes, grades and quantities for a project-specific quotation and procurement support.</p>
           </div>
         </section>
       )}

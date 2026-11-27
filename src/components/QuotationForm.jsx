@@ -14,7 +14,7 @@ export default function QuotationForm() {
     e.preventDefault();
     setLoading(true);
     const msg = encodeURIComponent(
-      `Hello Shree Krishna Traders,\n\nI would like to request a quotation.\n\nName: ${form.name}\nCompany: ${form.company}\nPhone: ${form.phone}\nEmail: ${form.email}\nProduct/Service: ${form.category}\n\nDetails:\n${form.message}\n\nPlease provide pricing at the earliest.`
+      `Hello Shree Krishna Traders,\n\nI would like to request a quotation.\n\nName: ${form.name}\nCompany: ${form.company}\nPhone: ${form.phone}\nEmail: ${form.email}\nProduct/Service: ${form.category}\n\nDetails:\n${form.message}`
     );
     setTimeout(() => {
       window.open(`https://wa.me/${companyInfo.whatsappNumber}?text=${msg}`, '_blank');
@@ -29,10 +29,7 @@ export default function QuotationForm() {
         <div className="w-16 h-16 rounded-full bg-[#ff571d]/10 flex items-center justify-center">
           <LuCircleCheck className="w-8 h-8 text-[#ff571d] stroke-[2]" />
         </div>
-        <div>
-          <h3 className="font-['Oswald'] font-bold text-2xl text-[#001134] uppercase mb-2">Quotation Sent!</h3>
-          <p className="font-['Heebo'] text-sm text-[#64748b]">Your request has been routed to our WhatsApp technical desk. We will respond shortly.</p>
-        </div>
+        <h3 className="font-['Heebo'] font-semibold text-2xl text-[#001134]">Send your request in WhatsApp</h3>
         <button
           onClick={() => setSubmitted(false)}
           className="inline-flex min-h-11 items-center justify-center gap-2 border-2 border-[#001134] text-[#001134] px-4 sm:px-6 py-2.5 font-['Oswald'] font-semibold uppercase tracking-widest text-xs hover:bg-[#001134] hover:text-white transition-all rounded-sm"
@@ -45,16 +42,7 @@ export default function QuotationForm() {
 
   return (
     <form onSubmit={handleSubmit} className="quotation-form min-w-0 bg-white border border-[#E2E8F0] rounded-sm p-4 sm:p-8 space-y-5 shadow-[0_4px_24px_rgba(0,17,52,0.06)]">
-      <div className="mb-2">
-        <div className="flex items-center gap-2 mb-1">
-          <span className="block w-6 h-[2px] bg-[#ff571d]" />
-          <span className="font-['Raleway'] font-bold text-[11px] uppercase tracking-[0.15em] text-[#ff571d]">
-            Fast site pricing
-          </span>
-        </div>
-        <h3 className="font-['Oswald'] font-bold text-2xl text-[#001134] uppercase tracking-tight">Request a Quotation</h3>
-        <p className="font-['Heebo'] text-xs text-[#64748b] mt-1">Fill the form below — our Cuttack technical desk will respond with itemized rates.</p>
-      </div>
+      <h3 className="font-['Heebo'] font-semibold text-2xl text-[#001134]">Request a Quotation</h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -78,7 +66,7 @@ export default function QuotationForm() {
             autoComplete="organization"
             value={form.company}
             onChange={handleChange}
-            placeholder="e.g. L&T, Tata Projects, Local PEB"
+            placeholder="Company name"
             className="min-w-0 w-full px-4 py-3 rounded-sm bg-[#F4F6F9] border border-[#E2E8F0] text-[#001134] text-base lg:text-sm placeholder-[#94a3b8] focus:outline-none focus:border-[#ff571d] focus:bg-white transition-colors font-['Heebo']"
           />
         </div>
@@ -132,7 +120,7 @@ export default function QuotationForm() {
       </div>
 
       <div>
-        <label htmlFor={`${formId}-message`} className="block text-[10px] font-['Heebo'] font-bold text-[#64748b] uppercase tracking-wider mb-1.5">Project Details &amp; Quantities *</label>
+        <label htmlFor={`${formId}-message`} className="block text-[10px] font-['Heebo'] font-bold text-[#64748b] uppercase tracking-wider mb-1.5">Details *</label>
         <textarea
           id={`${formId}-message`}
           name="message"
@@ -140,7 +128,7 @@ export default function QuotationForm() {
           rows={4}
           value={form.message}
           onChange={handleChange}
-          placeholder="Share BOQ items, product names, quantities, grades (e.g. 8.8, 10.9), delivery location in India, and timeline..."
+          placeholder="Products, quantities and delivery location"
           className="min-w-0 w-full px-4 py-3 rounded-sm bg-[#F4F6F9] border border-[#E2E8F0] text-[#001134] text-base lg:text-sm placeholder-[#94a3b8] focus:outline-none focus:border-[#ff571d] focus:bg-white transition-colors resize-y font-['Heebo']"
         />
       </div>
@@ -150,7 +138,7 @@ export default function QuotationForm() {
         disabled={loading}
         className="w-full bg-[#ff571d] text-white py-4 px-4 sm:px-8 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#e04a15] transition-all rounded-sm flex items-center justify-center gap-2 shadow-md hover:-translate-y-0.5 disabled:opacity-60"
       >
-        <span>{loading ? 'Routing to Desk...' : 'Send Enquiry via WhatsApp'}</span>
+        <span>{loading ? 'Opening WhatsApp…' : 'Open WhatsApp'}</span>
         <LuSend className="w-4 h-4 shrink-0 ml-1 stroke-[2]" />
       </button>
     </form>
