@@ -44,12 +44,12 @@ export default function QuotationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="min-w-0 bg-white border border-[#E2E8F0] rounded-sm p-4 sm:p-8 space-y-5 shadow-[0_4px_24px_rgba(0,17,52,0.06)]">
+    <form onSubmit={handleSubmit} className="quotation-form min-w-0 bg-white border border-[#E2E8F0] rounded-sm p-4 sm:p-8 space-y-5 shadow-[0_4px_24px_rgba(0,17,52,0.06)]">
       <div className="mb-2">
         <div className="flex items-center gap-2 mb-1">
           <span className="block w-6 h-[2px] bg-[#ff571d]" />
           <span className="font-['Raleway'] font-bold text-[11px] uppercase tracking-[0.15em] text-[#ff571d]">
-            FAST SITE PRICING
+            Fast site pricing
           </span>
         </div>
         <h3 className="font-['Oswald'] font-bold text-2xl text-[#001134] uppercase tracking-tight">Request a Quotation</h3>
@@ -127,7 +127,6 @@ export default function QuotationForm() {
           <option value="">Select a category…</option>
           {productCategories.map(c => <option key={c.id} value={c.title}>{c.title}</option>)}
           <option value="General Industrial Supply">General Industrial Supply</option>
-          <option value="Project Supply Coordination">Project Supply Coordination</option>
           <option value="Bird Protection Netting Solutions">Bird Protection Netting Solutions</option>
         </select>
       </div>
@@ -141,7 +140,7 @@ export default function QuotationForm() {
           rows={4}
           value={form.message}
           onChange={handleChange}
-          placeholder="Specify requirement — product names, quantities, grades (e.g. 8.8, 10.9), delivery location in Odisha, and timeline..."
+          placeholder="Share BOQ items, product names, quantities, grades (e.g. 8.8, 10.9), delivery location in India, and timeline..."
           className="min-w-0 w-full px-4 py-3 rounded-sm bg-[#F4F6F9] border border-[#E2E8F0] text-[#001134] text-base lg:text-sm placeholder-[#94a3b8] focus:outline-none focus:border-[#ff571d] focus:bg-white transition-colors resize-y font-['Heebo']"
         />
       </div>

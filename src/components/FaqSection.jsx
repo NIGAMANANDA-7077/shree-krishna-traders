@@ -5,7 +5,7 @@ import { useInView } from '../hooks/useInView';
 const faqs = [
   {
     q: 'What types of businesses do you supply?',
-    a: 'We supply EPC contractors, infrastructure developers, PEB builders, steel fabricators, cement plants, power plants, warehousing companies, and industrial maintenance teams across Odisha and Eastern India.',
+    a: 'We supply civil, electronics and industrial accessories to contractors, infrastructure developers, PEB builders, fabrication workshops and industrial teams across Odisha and all over India.',
   },
   {
     q: 'Do you supply genuine branded products?',
@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Can you deliver directly to construction sites?',
-    a: 'Absolutely. We specialize in direct project site delivery across Cuttack, Bhubaneswar, Paradeep, Angul, Jajpur, Jharsuguda, and Rourkela. Emergency dispatches are also handled on call.',
+    a: 'Yes. We coordinate direct site supply across Odisha and all over India. Share your delivery location, material quantities and required date so our Cuttack team can confirm the dispatch arrangements.',
   },
   {
     q: 'How do I request a quotation?',
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Can you handle bulk orders for ongoing infrastructure projects?',
-    a: 'Yes. We maintain buffer inventories and provide dedicated project-based supply coordination, milestone-aligned delivery schedules, and centralized billing for ongoing infrastructure and EPC contracts.',
+    a: 'Yes. We carry out BOQ analysis and procurement execution, including specification and quantity review, itemized quotations, material sourcing and scheduled delivery for ongoing infrastructure and industrial projects.',
   },
 ];
 

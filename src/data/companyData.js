@@ -8,8 +8,9 @@ export const companyInfo = {
   eyebrow: "INDUSTRIAL SUPPLY & PROJECT SOLUTIONS",
   headline: "Reasonable, Reliable and Speed Dispatch",
   tagline: "We are here to serve you there",
+  supplyStatement: "Civil, electronics and industrial accessories supplied across Odisha and all over India.",
   description:
-    "Shree Krishna Traders is a premier industrial supply, trading, and contract solutions company based in Madhupatna, Cuttack, Odisha. We supply contractors, infrastructure developers, fabrication workshops, and industrial plants with authentic fasteners, chemical anchors, waterproofing chemicals, welding consumables, power tools, and bird safety net installations.",
+    "Shree Krishna Traders is an industrial supply, trading, and contract solutions company based in Madhupatna, Cuttack, Odisha. We supply civil, electronics and industrial accessories across Odisha and all over India, with BOQ analysis, procurement execution, fasteners, chemical anchors, construction chemicals and project material coordination.",
   address: {
     line1: "Rajendra Nagar, Madhupatna",
     city: "Cuttack",
@@ -32,7 +33,7 @@ export const companyInfo = {
   udyam: "UDYAM-OD-07-0126876",
   timings: "Monday – Saturday: 9:00 AM – 8:00 PM (Emergency site dispatch on call)",
   foundedIn: "Cuttack, Odisha",
-  regionsServed: "Cuttack, Bhubaneswar, Paradeep, Angul, Jajpur, Jharsuguda, Rourkela and across Odisha & Eastern India",
+  regionsServed: "Cuttack, Bhubaneswar, Paradeep, Angul, Jajpur, Jharsuguda, Rourkela, across Odisha and all over India",
   googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3738.3711554761926!2d85.8967780752409!3d20.449943481058515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDI2JzU5LjgiTiA4NcKwNTMnNTcuNyJF!5e0!3m2!1sen!2sin!4v1792602735098!5m2!1sen!2sin",
   googleMapsDirectLink: "https://www.google.com/maps/search/?api=1&query=20.449943481058515,85.8967780752409",
   hardwareSpecialties: ["Clamps", "GI Wire", "Nails", "High-Tensile Fasteners", "Structural Anchors"],
@@ -112,13 +113,17 @@ export const productCategories = [
   },
   {
     "id": "foundation-fabrication",
-    "title": "Foundation Bolts",
+    "title": "Screws, Bolts & Foundation Bolts",
     "categoryNumber": "03",
-    "shortDesc": "Foundation bolts, nuts and washers for buildings and machinery.",
-    "fullDesc": "Shree Krishna Traders supplies precision-manufactured foundation bolts and heavy fabrication hardware built to exact engineering drawings and project specifications. Sourced in diverse configurations including 90° L-bend, J-hook, plate-welded, and sleeve assemblies with customizable diameters from M12 up to M72+. Available in structural grades (IS 2062 Grade A/E250, EN8, High-Tensile Grade 8.8/10.9, and SS 304/316) complete with matching heavy hex nuts, flat washers, and spring washers.",
+    "shortDesc": "Self-drilling screws, structural bolts and custom foundation bolts, with matching nuts and washers.",
+    "fullDesc": "Shree Krishna Traders supplies self-drilling screws, structural bolts, nuts, washers and precision-manufactured foundation bolts for civil works, steel fabrication and industrial projects. Foundation bolts are available to engineering drawings in L-bend, J-hook, plate-welded and sleeve configurations, with diameters from M12 up to M72+. Share the required material, grade, dimensions and quantities for BOQ-based procurement and delivery across Odisha and all over India.",
     "image": "/images/products/Industrial fastener 1.jpeg",
     "badge": "Custom Engineered",
+    "featured": true,
+    "highlights": ["Screws", "Bolts", "Foundation Bolts"],
     "items": [
+      "Self-Drilling & Self-Tapping Screws for Roofing & Fabrication",
+      "High-Tensile Hex Bolts, Nuts & Washers (Grades 8.8 & 10.9)",
       "Custom L-Type Foundation Anchor Bolts (M12 to M72+)",
       "J-Type Hook Foundation Bolts for Civil Foundations",
       "Plate-Welded Heavy Foundation Anchor Assemblies",
@@ -287,8 +292,8 @@ export const services = [
     id: "industrial-material-supply",
     title: "Industrial Material Supply",
     serviceNumber: "01",
-    shortDesc: "Bulk procurement and scheduled batch dispatch of certified fasteners, structural consumables, and maintenance hardware.",
-    fullDesc: "We eliminate procurement bottlenecks for EPC contractors and manufacturing units by acting as a single-window source for genuine fasteners, consumables, and hardware. We coordinate stock availability, lot test certifications, and staggered site dispatches across Odisha.",
+    shortDesc: "Supply of fasteners, tools and industrial hardware.",
+    fullDesc: "We support EPC contractors and manufacturing units with a single source for civil, electronics and industrial accessories. We coordinate stock availability, lot test certifications and scheduled dispatches across Odisha and all over India.",
     image: "/images/products/Industrial fastener 1.jpeg",
     imageAlt: "Industrial fasteners stocked for material supply",
     features: [
@@ -303,7 +308,7 @@ export const services = [
     id: "construction-chemical-supply",
     title: "Construction Chemical Supply",
     serviceNumber: "02",
-    shortDesc: "Supply of high-grade concrete admixtures, non-shrink grouts, repair mortars, and surface treatments.",
+    shortDesc: "Supply of construction chemicals, grouts and repair materials.",
     fullDesc: "We provide technical grade construction chemicals suited for critical civil infrastructure. Our team assists clients with batch sizing, dosage guidance, compatibility checks, and prompt deliveries directly to batching plants and project sites.",
     image: "/images/products/Construction Chemicals 1.jpeg",
     imageAlt: "Construction chemical container available for project supply",
@@ -319,7 +324,7 @@ export const services = [
     id: "waterproofing-solutions",
     title: "Waterproofing Solutions",
     serviceNumber: "03",
-    shortDesc: "Complete material supply and application guidance for structural basements, terraces, water retention tanks, and joints.",
+    shortDesc: "Waterproofing materials for roofs, basements and water tanks.",
     fullDesc: "Water ingress causes severe structural deterioration. We supply integrated waterproofing systems including crystalline waterproofing, acrylic elastomeric terrace membranes, polymer cementitious coatings, and joint waterstops backed by verified technical application procedures.",
     image: "/images/services/waterproofing-application.jpg",
     imageAlt: "Worker applying a waterproof coating to a concrete terrace",
@@ -336,7 +341,7 @@ export const services = [
     id: "bird-safety-net-installation",
     title: "Bird Protection Netting Solutions",
     serviceNumber: "04",
-    shortDesc: "High-density UV-stabilized bird netting supply and certified installation for factory sheds, warehouses, and balconies.",
+    shortDesc: "Bird protection net supply and installation.",
     fullDesc: "Bird droppings and nesting pose serious hygiene, health, and corrosion hazards inside industrial factories, food processing facilities, and warehouses. We supply high-density, UV-stabilized Garware bird safety nets and provide professional installation services with SS wire rope rigging and heavy-duty corner fasteners.",
     image: "/images/services/bird-protection-netting.jpg",
     imageAlt: "Bird protection netting secured beneath an industrial warehouse canopy",
@@ -352,7 +357,7 @@ export const services = [
     id: "chemical-anchoring",
     title: "Chemical Anchoring Services & Material",
     serviceNumber: "05",
-    shortDesc: "Supply of pure epoxy/vinylester chemical anchors, threaded studs, dispensing tools, and pull-out verification support.",
+    shortDesc: "Chemical anchors, threaded rods and installation support.",
     fullDesc: "Heavy industrial loads demand unyielding anchoring security. We supply pure epoxy injection mortars, mechanical through-bolts, and threaded anchor rods from fischer and RAWLPLUG. We also assist contractors with rebar dowelling hole drilling diameters, embedment depth calculations, and on-site dispensing guidance.",
     image: "/images/products/Mechanical and chemical anchors Anchoring systems 2.jpeg",
     imageAlt: "Chemical anchoring cartridge and injection equipment",
@@ -363,22 +368,6 @@ export const services = [
       "Dispensing guns, static mixer nozzles, and cleaning brush accessories"
     ],
     scope: "Structural steel fabricators, PEB contractors, industrial plant maintenance, and retrofit engineers."
-  },
-  {
-    id: "project-based-supply",
-    title: "Project-Based Supply Coordination",
-    serviceNumber: "06",
-    shortDesc: "Dedicated material coordination, buffer stocks, and urgent site delivery for infrastructure and turnkey contracts.",
-    fullDesc: "Managing multiple industrial vendors leads to site downtime and cost overruns. Shree Krishna Traders acts as an agile project supply coordinator for contractors operating across Odisha. We maintain buffer reserves for contracted bills of quantities (BOQ) and manage urgent dispatches directly to project sites.",
-    image: "/images/services/project-material-delivery.jpg",
-    imageAlt: "Site coordinator checking a delivery of fasteners and construction materials",
-    features: [
-      "Dedicated single point of contact for project purchase managers",
-      "Milestone-based delivery schedules synchronized with site progress",
-      "Urgent emergency replenishment to prevent work halts",
-      "Centralized GST invoicing and compliance documentation"
-    ],
-    scope: "Infrastructure projects, power plants, bridge constructions, and industrial EPCs."
   }
 ];
 

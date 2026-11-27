@@ -102,7 +102,7 @@ export default function Navbar({ onOpenQuote }) {
       {/* ── Main Navbar ─────────────────────────────────────────────── */}
       <header className={isHome
         ? `home-header ${scrolled || open ? 'home-header--solid' : ''}`
-        : `site-header sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] transition-shadow duration-300 ${scrolled ? 'shadow-[0_2px_16px_rgba(0,17,52,0.08)]' : ''}`
+        : `site-header site-header--themed sticky top-0 z-40 w-full border-b transition-shadow duration-300 ${scrolled ? 'shadow-[0_2px_16px_rgba(0,17,52,0.12)]' : ''}`
       }>
         <div className={isHome ? 'home-header__inner' : 'site-header__inner flex items-center justify-between py-3 px-6 lg:px-12'}>
 
@@ -112,8 +112,8 @@ export default function Navbar({ onOpenQuote }) {
               src={companyInfo.emblem}
               alt="Shree Krishna monogram"
               className="site-brand__emblem object-contain transition-transform duration-300 group-hover:scale-105"
-              width="64"
-              height="64"
+              width="84"
+              height="84"
             />
             <span className="site-brand__text">
               <span className="site-brand__name">{companyInfo.name}</span>
@@ -131,7 +131,7 @@ export default function Navbar({ onOpenQuote }) {
                 className={isHome ? `home-header__link ${isActive(l.path) ? 'home-header__link--active' : ''}` : `font-['Heebo'] font-semibold text-sm uppercase tracking-wide transition-colors ${
                   isActive(l.path)
                     ? 'text-[#ff571d] border-b-2 border-[#ff571d] pb-0.5'
-                    : 'text-[#334155] hover:text-[#ff571d]'
+                    : 'text-[#cbd5e1] hover:text-[#ff571d]'
                 }`}
               >
                 {l.name}
@@ -159,7 +159,7 @@ export default function Navbar({ onOpenQuote }) {
             <button
               ref={toggleRef}
               onClick={() => setOpen(!open)}
-              className={`mobile-nav-toggle xl:hidden hover:text-[#ff571d] transition-colors shrink-0 ${isHome ? 'text-white' : 'text-[#001134]'}`}
+              className="mobile-nav-toggle xl:hidden text-white hover:text-[#ff571d] transition-colors shrink-0"
               aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={open}
               aria-controls="mobile-navigation"
@@ -171,7 +171,7 @@ export default function Navbar({ onOpenQuote }) {
 
         {/* Mobile drawer */}
         {open && (
-          <nav id="mobile-navigation" aria-label="Mobile navigation" className={`mobile-navigation xl:hidden border-t shadow-lg px-6 pb-6 pt-4 space-y-3 ${isHome ? 'home-header__drawer' : 'bg-white border-[#E2E8F0]'}`}>
+          <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-navigation home-header__drawer xl:hidden border-t shadow-lg px-6 pb-6 pt-4 space-y-3">
             {links.map(l => (
               <Link
                 key={l.name}
@@ -181,7 +181,7 @@ export default function Navbar({ onOpenQuote }) {
                 className={`block px-4 py-2.5 text-sm font-['Heebo'] font-semibold uppercase tracking-wide transition-all ${
                   isActive(l.path)
                     ? 'text-[#ff571d] border-l-2 border-[#ff571d] pl-3'
-                    : `${isHome ? 'text-white' : 'text-[#334155]'} hover:text-[#ff571d] hover:pl-5`
+                    : 'text-white hover:text-[#ff571d] hover:pl-5'
                 }`}
               >
                 {l.name}
@@ -197,7 +197,7 @@ export default function Navbar({ onOpenQuote }) {
               </button>
               <a
                 href={`tel:${companyInfo.primaryPhone}`}
-                className={`w-full flex items-center justify-center gap-2 border-2 px-6 py-2.5 font-['Heebo'] font-semibold text-sm transition-all rounded-sm ${isHome ? 'border-white/30 text-white hover:border-[#ff571d]' : 'border-[#001134] text-[#001134] hover:bg-[#001134] hover:text-white'}`}
+                className="w-full flex items-center justify-center gap-2 border-2 border-white/30 text-white hover:border-[#ff571d] px-6 py-2.5 font-['Heebo'] font-semibold text-sm transition-all rounded-sm"
               >
                 <LuPhone className="w-4 h-4 text-[#ff571d]" />
                 {companyInfo.primaryPhone}

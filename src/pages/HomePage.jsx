@@ -375,21 +375,21 @@ export default function HomePage({ onOpenQuote }) {
               <div className={`flex items-center gap-3 reveal d1 ${productsInView ? 'visible' : ''}`}>
                 <span className="block w-8 h-[3px] bg-[#ff571d]" />
                 <span className="font-['Raleway'] font-bold text-xs uppercase tracking-[0.15em] text-[#ff571d]">
-                  6 Product Divisions
+                  {productCategories.length} Product Divisions
                 </span>
               </div>
               <h2 className={`font-['Oswald'] font-bold uppercase text-2xl sm:text-3xl lg:text-4xl text-[#001134] max-w-4xl leading-[1.2] reveal d2 ${productsInView ? 'visible' : ''}`}>
                 {productCategories.map(category => category.title).join(', ')}
               </h2>
               <p className={`font-['Heebo'] text-sm sm:text-base text-[#64748b] max-w-xl reveal d3 ${productsInView ? 'visible' : ''}`}>
-                Essential supplies for construction, fabrication and industrial sites.
+                {companyInfo.supplyStatement}
               </p>
             </div>
             <Link
               to="/products"
               className={`inline-flex items-center gap-2 border-2 border-[#001134] text-[#001134] px-7 py-3.5 font-['Oswald'] font-semibold uppercase tracking-widest text-sm hover:bg-[#001134] hover:text-white transition-all shrink-0 reveal d4 ${productsInView ? 'visible' : ''}`}
             >
-              <span>View All 6 Divisions</span>
+              <span>View All {productCategories.length} Divisions</span>
               <LuArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -429,8 +429,7 @@ export default function HomePage({ onOpenQuote }) {
                 HAVE AN INDUSTRIAL OR PROJECT REQUIREMENT?
               </h2>
               <p className={`font-['Heebo'] text-base text-[#475569] leading-relaxed reveal d3 ${quoteInView ? 'visible' : ''}`}>
-                Share your product requirements, quantities, and project details with Shree Krishna Traders.
-                Our Cuttack technical desk will evaluate your specifications and provide a competitive, itemized quotation.
+                Share your BOQ, specifications, quantities and project location. Our Cuttack desk will analyse your requirements, provide an itemized quotation and coordinate procurement and delivery across Odisha and all over India.
               </p>
 
               <div className={`space-y-3 pt-2 reveal d4 ${quoteInView ? 'visible' : ''}`}>

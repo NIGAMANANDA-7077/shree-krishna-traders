@@ -8,15 +8,14 @@ export default function CategoryCard({ category, onQuoteClick }) {
   return (
     <div
       ref={ref}
-      className={`group overflow-hidden flex flex-col h-full reveal-scale ${inView ? 'visible' : ''} bg-white border border-[#E2E8F0] rounded-sm transition-all duration-300`}
-      style={{}}
+      className={`category-card group overflow-hidden flex flex-col h-full reveal-scale ${inView ? 'visible' : ''} bg-white border rounded-sm transition-all duration-300 ${category.featured ? 'border-[#ff571d] ring-1 ring-[#ff571d]/20' : 'border-[#E2E8F0]'}`}
       onMouseEnter={e => {
         e.currentTarget.style.borderColor = '#ff571d';
         e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,17,52,0.12)';
         e.currentTarget.style.transform = 'translateY(-4px)';
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.borderColor = '#E2E8F0';
+        e.currentTarget.style.borderColor = category.featured ? '#ff571d' : '#E2E8F0';
         e.currentTarget.style.boxShadow = 'none';
         e.currentTarget.style.transform = 'translateY(0)';
       }}
@@ -47,9 +46,14 @@ export default function CategoryCard({ category, onQuoteClick }) {
 
       {/* Content */}
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-['Oswald'] font-bold uppercase text-xl text-[#001134] mb-2 leading-snug">
+        <h3 className="category-card__title font-['Oswald'] font-bold uppercase text-xl text-[#001134] mb-2 leading-snug">
           {category.title}
         </h3>
+        {category.highlights && (
+          <ul className="product-highlights flex flex-wrap gap-2 mb-3" aria-label="Featured products">
+            {category.highlights.map(item => <li key={item} className="rounded bg-[#fff0e8] px-2.5 py-1 text-sm font-extrabold text-[#9f300c]">{item}</li>)}
+          </ul>
+        )}
         <p className="font-['Arial'] font-normal normal-case tracking-normal text-sm text-[#64748b] leading-relaxed flex-1 mb-4">
           {category.shortDesc}
         </p>
@@ -58,7 +62,7 @@ export default function CategoryCard({ category, onQuoteClick }) {
         {category.brandsAssociated?.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-4">
             {category.brandsAssociated.map(b => (
-              <span key={b} className="text-[9px] font-['Heebo'] font-bold uppercase px-2.5 py-1 bg-[#F4F6F9] text-[#334155] border border-[#E2E8F0]">
+              <span key={b} className="category-card__brand text-[9px] font-['Heebo'] font-bold uppercase px-2.5 py-1 bg-[#F4F6F9] text-[#334155] border border-[#E2E8F0]">
                 {b}
               </span>
             ))}

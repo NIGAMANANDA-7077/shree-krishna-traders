@@ -151,11 +151,11 @@ export function usePageMotion(motionKey, pathname) {
         const dx = clamp((x - rect.left) / Math.max(rect.width, 1), 0, 1) - 0.5;
         const dy = clamp((y - rect.top) / Math.max(rect.height, 1), 0, 1) - 0.5;
         if (element.hasAttribute('data-page-hover')) {
-          element.style.setProperty('--page-tilt-x', `${(-dy * 3).toFixed(2)}deg`);
-          element.style.setProperty('--page-tilt-y', `${(dx * 3).toFixed(2)}deg`);
+          element.style.setProperty('--page-tilt-x', `${(-dy * 5).toFixed(2)}deg`);
+          element.style.setProperty('--page-tilt-y', `${(dx * 7).toFixed(2)}deg`);
         } else {
-          element.style.setProperty('--page-magnet-x', `${(dx * 6).toFixed(2)}px`);
-          element.style.setProperty('--page-magnet-y', `${(dy * 4).toFixed(2)}px`);
+          element.style.setProperty('--page-magnet-x', `${(dx * 8).toFixed(2)}px`);
+          element.style.setProperty('--page-magnet-y', `${(dy * 6).toFixed(2)}px`);
         }
       };
       const onPointer = event => {

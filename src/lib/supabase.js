@@ -1,117 +1,113 @@
 import { createClient } from '@supabase/supabase-js';
+import {
+  deleteLocalGalleryItem, getBrowserGalleryRemovals, getGalleryMediaBlob, getGalleryMediaType, getLocalGalleryItems,
+  getUploadMediaType, notifyGalleryChange, removeGalleryItemInBrowser, saveLocalGalleryItem, validateGalleryFile,
+} from './galleryStorage';
 
-// Environment variables or fallback credentials
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
-// Create a Supabase client if keys are provided
-export const supabase = (supabaseUrl && supabaseAnonKey)
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
-
-// Helper to check if Supabase is connected
+export const supabase = (supabaseUrl && supabaseAnonKey) ? createClient(supabaseUrl, supabaseAnonKey) : null;
 export const isSupabaseConfigured = () => Boolean(supabase);
+export const isSharedGalleryAdmin = user => user?.app_metadata?.gallery_admin === true;
 
-// Local storage key for custom uploaded gallery items (hybrid fallback)
-const LOCAL_STORAGE_GALLERY_KEY = 'skt_custom_gallery_items';
+const sharedRemovals = new Set();
 
-/**
- * Fetch dynamic gallery items:
- * First attempts to query Supabase 'gallery_items' table.
- * If Supabase is not yet configured, falls back to browser localStorage.
- */
-export async function getDynamicGalleryItems() {
+export async function getSharedGalleryState() {
   if (supabase) {
     try {
-      const { data, error } = await supabase
-        .from('gallery_items')
-        .select('*')
-        .order('created_at', { ascending: false });
-
+      const { data, error } = await supabase.from('gallery_removed_items').select('id');
       if (!error && Array.isArray(data)) {
-        return data;
+        data.forEach(({ id }) => sharedRemovals.add(id));
+        return { available: true, removedIds: new Set(sharedRemovals) };
       }
-      console.warn('Supabase fetch failed, falling back to local cache:', error);
-    } catch (err) {
-      console.warn('Supabase error:', err);
-    }
+    } catch { /* Keep previously confirmed removals while offline. */ }
   }
-
-  // Fallback to localStorage
-  try {
-    const cached = localStorage.getItem(LOCAL_STORAGE_GALLERY_KEY);
-    return cached ? JSON.parse(cached) : [];
-  } catch (e) {
-    return [];
-  }
+  return { available: false, removedIds: new Set(sharedRemovals) };
 }
 
-/**
- * Save new item to database / cloud storage:
- */
-export async function saveGalleryItem({ title, category, caption, imageFile, imageUrl }) {
-  let finalImageUrl = imageUrl;
-
-  // If Supabase is configured and image file is provided, upload to Supabase Storage bucket 'gallery'
-  if (supabase && imageFile) {
-    try {
-      const fileExt = imageFile.name.split('.').pop();
-      const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
-      const filePath = `uploads/${fileName}`;
-
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from('gallery')
-        .upload(filePath, imageFile, {
-          cacheControl: '3600',
-          upsert: false
-        });
-
-      if (!uploadError) {
-        const { data: publicUrlData } = supabase.storage
-          .from('gallery')
-          .getPublicUrl(filePath);
-        finalImageUrl = publicUrlData.publicUrl;
-      } else {
-        console.warn('Storage upload error, using direct URL/preview:', uploadError);
-      }
-    } catch (err) {
-      console.warn('Supabase storage upload exception:', err);
-    }
-  }
-
-  const newItem = {
-    id: `custom-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
-    title,
-    category,
-    caption,
-    image: finalImageUrl,
-    created_at: new Date().toISOString()
-  };
-
-  // If Supabase is configured, insert row into 'gallery_items' table
+export async function getDynamicGalleryItems(onLocalItems) {
+  const localPromise = getLocalGalleryItems().then(items => {
+    onLocalItems?.(items);
+    return items;
+  });
+  let remote = [];
   if (supabase) {
     try {
-      const { data, error } = await supabase
-        .from('gallery_items')
-        .insert([newItem])
-        .select();
+      const { data, error } = await supabase.from('gallery_items').select('*').order('created_at', { ascending: false });
+      if (!error && Array.isArray(data)) remote = data.map(item => ({ ...item, media_type: getGalleryMediaType(item), storage: 'supabase' }));
+    } catch { /* Browser uploads remain available when the connection fails. */ }
+  }
+  const local = await localPromise;
+  const removed = getBrowserGalleryRemovals();
+  return [...new Map([...local, ...remote].map(item => [item.id, item])).values()]
+    .filter(item => !removed.has(item.id) && !sharedRemovals.has(item.id))
+    .sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
+}
 
-      if (!error) {
-        return { success: true, item: data?.[0] || newItem, storage: 'supabase' };
-      }
-      console.warn('Supabase insert error, saving locally:', error);
-    } catch (err) {
-      console.warn('Supabase insert exception:', err);
-    }
+export async function deleteGalleryItem(item, { shared = false } = {}) {
+  if (!item?.id || !item.storage) throw new Error('Select a gallery item.');
+
+  if (shared && item.storage !== 'local') {
+    if (!supabase) throw new Error('The shared gallery is unavailable.');
+    const { error } = await supabase.from('gallery_removed_items')
+      .upsert({ id: item.id }, { onConflict: 'id', ignoreDuplicates: true });
+    if (error) throw new Error('Could not remove this item from the shared gallery. Check your sign-in and try again.');
+    sharedRemovals.add(item.id);
+  } else if (item.storage === 'local') {
+    await deleteLocalGalleryItem(item.id);
+  } else {
+    removeGalleryItemInBrowser(item.id);
   }
 
-  // Fallback save to localStorage
+  notifyGalleryChange();
+}
+
+export async function saveGalleryItem({ title, category, caption = '', mediaFile, imageFile, imageUrl = '' }) {
+  const file = mediaFile || imageFile;
+  const cleanTitle = title?.trim();
+  if (!cleanTitle) return { success: false, error: 'Enter a title.' };
+  if (!file && !imageUrl) return { success: false, error: 'Choose a photo or video.' };
+  const fileError = file ? validateGalleryFile(file) : '';
+  if (fileError) return { success: false, error: fileError };
+  const mediaBlob = file ? getGalleryMediaBlob(file) : undefined;
+
+  const item = {
+    id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9),
+    title: cleanTitle,
+    category: category?.trim() || 'General',
+    caption: (caption || '').trim(),
+    image: imageUrl,
+    created_at: new Date().toISOString(),
+  };
+  const mediaType = file ? getUploadMediaType(file) : getGalleryMediaType(item);
+
+  if (supabase) {
+    try {
+      if (file) {
+        const extension = file.name.split('.').pop().toLowerCase();
+        const path = 'uploads/' + item.id + '.' + extension;
+        const { error } = await supabase.storage.from('gallery').upload(path, mediaBlob, {
+          cacheControl: '3600', upsert: false, contentType: mediaBlob.type,
+        });
+        if (error) throw error;
+        item.image = supabase.storage.from('gallery').getPublicUrl(path).data.publicUrl;
+      }
+      // The existing "image" column stores the file URL for both photos and videos.
+      // Video URLs keep their extension, so the existing database needs no migration.
+      const { data, error } = await supabase.from('gallery_items').insert([item]).select();
+      if (error) throw error;
+      const saved = { ...(data?.[0] || item), media_type: mediaType, storage: 'supabase' };
+      notifyGalleryChange();
+      return { success: true, item: saved, storage: 'supabase' };
+    } catch { /* Save the original file locally and report its visibility to the uploader. */ }
+  }
+
   try {
-    const existing = JSON.parse(localStorage.getItem(LOCAL_STORAGE_GALLERY_KEY) || '[]');
-    existing.unshift(newItem);
-    localStorage.setItem(LOCAL_STORAGE_GALLERY_KEY, JSON.stringify(existing));
-    return { success: true, item: newItem, storage: 'local' };
-  } catch (err) {
-    return { success: false, error: err.message };
+    const saved = await saveLocalGalleryItem({ ...item, media_type: mediaType }, mediaBlob);
+    notifyGalleryChange();
+    return { success: true, item: saved, storage: 'local' };
+  } catch {
+    return { success: false, error: 'This upload could not be saved. Check your connection or browser storage and try again.' };
   }
 }

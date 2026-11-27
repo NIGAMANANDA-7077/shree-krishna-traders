@@ -16,14 +16,14 @@ export default function Footer() {
             <Link
               to="/"
               aria-label="Shree Krishna Traders home"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff571d]"
+              className="inline-flex h-16 w-16 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff571d]"
             >
               <img
                 src="/images/logo/skt-monogram-emblem.png"
                 alt=""
-                width="36"
-                height="36"
-                className="h-9 w-9 object-contain"
+                width="56"
+                height="56"
+                className="h-14 w-14 object-contain"
               />
             </Link>
             <Link
@@ -33,6 +33,8 @@ export default function Footer() {
               Contact <LuArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
+
+          <p className="mt-3 text-sm font-semibold leading-relaxed text-[#ffad8d]">{companyInfo.supplyStatement}</p>
 
           <div className="mt-3 grid grid-cols-2 gap-2">
             <a
@@ -91,7 +93,9 @@ export default function Footer() {
               <img
                 src="/images/logo/skt-monogram-emblem.png"
                 alt="Shree Krishna Traders Monogram Logo"
-                className="w-12 h-12 object-contain group-hover:scale-105 transition-transform shrink-0"
+                width="72"
+                height="72"
+                className="w-[72px] h-[72px] object-contain group-hover:scale-105 transition-transform shrink-0"
               />
               <div>
                 <div className="font-['Oswald'] font-bold text-lg text-white uppercase tracking-wide leading-tight group-hover:text-[#ff571d] transition-colors">
@@ -103,7 +107,7 @@ export default function Footer() {
               We are here to serve you there
             </p>
             <p className="font-['Heebo'] text-sm text-[#94a3b8] leading-relaxed">
-              Industrial supply and trading company based in Madhupatna, Cuttack — serving infrastructure, fabrication, and construction across Odisha.
+              {companyInfo.supplyStatement} Based in Madhupatna, Cuttack, with BOQ analysis and procurement support for your projects.
             </p>
             <div className="space-y-1.5 font-['Heebo'] text-xs text-[#64748b]">
               <div><span className="text-[#94a3b8] font-medium">GSTIN: </span><span className="text-white font-mono">{companyInfo.gstin}</span></div>

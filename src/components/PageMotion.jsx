@@ -2,11 +2,12 @@ import React, { Children, cloneElement, isValidElement } from 'react';
 import { useLocation } from 'react-router-dom';
 import { usePageMotion } from '../hooks/usePageMotion';
 import './PageMotion.css';
+import './PageTheme.css';
 
 export function PageMotion({ children, className = '', motionKey = '' }) {
   const { pathname } = useLocation();
   const ref = usePageMotion(motionKey, pathname);
-  return <div key={pathname} ref={ref} className={`motion-page ${className}`}>{children}</div>;
+  return <div key={pathname} ref={ref} className={`motion-page inner-page ${className}`}>{children}</div>;
 }
 
 const headingText = children => Children.toArray(children).map(child => (

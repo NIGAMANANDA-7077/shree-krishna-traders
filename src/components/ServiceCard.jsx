@@ -1,5 +1,5 @@
 import React from 'react';
-import { LuMessageSquare, LuArrowUpRight, LuBuilding2 } from 'react-icons/lu';
+import { LuMessageSquare } from 'react-icons/lu';
 
 export default function ServiceCard({ service, onQuoteClick }) {
   const whatsappUrl = `https://wa.me/919437564007?text=${encodeURIComponent(
@@ -7,9 +7,9 @@ export default function ServiceCard({ service, onQuoteClick }) {
   )}`;
 
   return (
-    <div className="s-card overflow-hidden flex flex-col h-full group bg-white border border-[rgba(30,22,21,0.08)] hover:border-[#F45F02]/40 transition-all duration-300">
+    <div className="s-card overflow-hidden flex flex-col h-full group bg-white border border-[#E2E8F0] hover:border-[#ff571d]/40 transition-all duration-300">
       {/* Image */}
-      <div className="relative h-48 overflow-hidden bg-[#F5EDD8] rounded-t-[1.5rem]">
+      <div className="relative h-48 overflow-hidden bg-[#F4F6F9]">
         <img
           src={service.image}
           alt={service.imageAlt || service.title}
@@ -18,53 +18,39 @@ export default function ServiceCard({ service, onQuoteClick }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
         <div className="absolute top-3 left-3">
-          <span className="s-pill text-[10px] bg-white/95 backdrop-blur-sm shadow-sm border border-[rgba(30,22,21,0.08)] font-mono">
-            <span className="text-[#F45F02] font-black">#{service.serviceNumber}</span>
+          <span className="s-pill bg-white shadow-sm border border-[#E2E8F0]">
+            <span className="text-[#ff571d]">{service.serviceNumber}</span>
           </span>
         </div>
       </div>
 
       {/* Content */}
       <div className="p-5 sm:p-6 flex flex-col flex-1">
-        <h3 className="font-display font-black text-lg text-[#2D2115] uppercase tracking-tight mb-2 group-hover:text-[#F45F02] transition-colors">
+        <h3 className="font-semibold text-[#001134] mb-2 group-hover:text-[#ff571d] transition-colors">
           {service.title}
         </h3>
 
-        <p className="text-xs text-[#6B5A49] leading-relaxed mb-4">
+        <p className="text-base text-[#64748b] leading-relaxed mb-4">
           {service.shortDesc}
         </p>
-
-        {/* Scope Note */}
-        {service.scope && (
-          <div className="flex items-start gap-1.5 text-[10px] text-[#8C7A68] mb-5">
-            <LuBuilding2 className="w-3.5 h-3.5 text-[#F45F02] shrink-0 mt-0.5" />
-            <span className="leading-tight"><strong className="text-[#52432E]">Scope:</strong> {service.scope}</span>
-          </div>
-        )}
 
         {/* Action Buttons */}
         <div className="flex items-center gap-2 mt-auto pt-2">
           <button
             onClick={() => onQuoteClick(service.title)}
-            className="cssbuttons-io btn-sm flex-1 justify-center"
+            className="page-button flex-1"
           >
-            <span>
-              Request Quote
-              <LuArrowUpRight className="w-3.5 h-3.5 ml-1 stroke-[2.5]" />
-            </span>
+            Request quote
           </button>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-bubbles btn-sm justify-center"
+            className="page-button page-button--outline"
             title="Enquire on WhatsApp"
           >
-            <span /><span /><span /><span /><span />
-            <span>
-              <LuMessageSquare className="w-3.5 h-3.5 text-emerald-400 fill-current" />
-              <span className="hidden sm:inline">WhatsApp</span>
-            </span>
+            <LuMessageSquare aria-hidden="true" />
+            <span className="sr-only">Enquire on WhatsApp</span>
           </a>
         </div>
       </div>

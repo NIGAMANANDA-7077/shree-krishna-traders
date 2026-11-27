@@ -49,6 +49,7 @@ export default function GalleryModal({ isOpen, onClose, items, currentIndex, onI
         <div className="gallery-lightbox__image">
           <img src={item.image} alt={item.title} />
         </div>
+        {item.caption && <p className="gallery-lightbox__caption">{item.caption}</p>}
         <footer className="gallery-lightbox__footer">
           <button type="button" onClick={() => onIndexChange((currentIndex - 1 + items.length) % items.length)} aria-label="Previous photo"><LuChevronLeft /></button>
           <span>{currentIndex + 1} / {items.length}</span>

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { LuSearch, LuArrowUpRight } from 'react-icons/lu';
 import { brands } from '../data/companyData';
-import { PageMotion, MotionHeading } from '../components/PageMotion';
+import { PageMotion } from '../components/PageMotion';
+import PageHero from '../components/PageHero';
 
 const categories = [
   { id: 'all', label: 'All Brands' },
@@ -24,18 +25,16 @@ export default function BrandsPage() {
   });
 
   return (
-    <PageMotion className="min-h-screen bg-white font-['Arial'] text-[#001134]" motionKey={`${activeCategory}:${query}`}>
-      <section className="px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <MotionHeading className="text-3xl sm:text-4xl font-semibold">Our Brands</MotionHeading>
-          <p data-page-reveal="rise" style={{ '--page-delay': '100ms' }} className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#64748b]">
-            Tools, materials and safety products from the brands below.
-          </p>
-          <p data-page-reveal="rise" style={{ '--page-delay': '160ms' }} className="mt-3 text-sm text-[#64748b]">{brands.length} brands</p>
-        </div>
-      </section>
+    <PageMotion className="min-h-screen bg-white font-['Heebo'] text-[#001134]" motionKey={`${activeCategory}:${query}`}>
+      <PageHero
+        eyebrow="Brands we supply"
+        title="Our brands"
+        description={`Tools, materials and safety products from ${brands.length} brands, available through our Cuttack supply desk for projects across Odisha and India.`}
+        image="/images/products/power-tools.jpg"
+        imageAlt="Power tools and industrial equipment supplied by Shree Krishna Traders"
+      />
 
-      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] px-4 py-5 sm:px-6 lg:px-8" aria-label="Filter brands">
+      <section className="inner-page__toolbar border-y border-[#E2E8F0] bg-[#F4F6F9] px-4 sm:px-6 lg:px-8" aria-label="Filter brands">
         <div data-page-reveal="rise" className="max-w-7xl mx-auto flex flex-col gap-5">
           <div className="flex flex-wrap gap-2">
             {categories.map(category => (
@@ -87,7 +86,7 @@ export default function BrandsPage() {
             <div data-page-stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredBrands.map(brand => (
                 <div key={brand.name} data-page-reveal="rise" className="h-full min-w-0">
-                  <article data-page-hover className="h-full flex flex-col rounded border border-[#E2E8F0] bg-white p-6">
+                  <article data-page-hover className="brand-card s-card h-full flex flex-col border border-[#E2E8F0] bg-white p-6">
                     <div className="flex h-24 items-center justify-start mb-5">
                       <img
                         src={brand.logo}

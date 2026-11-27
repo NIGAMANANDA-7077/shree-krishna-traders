@@ -47,9 +47,6 @@ export default function HomeHero() {
             <span className="industry-hero__title-line"><span className="industry-hero__line-text">Engineered to deliver</span></span>
             <strong className="industry-hero__title-line"><span className="industry-hero__line-text">Build to sustain</span></strong>
           </h1>
-          <p className="industry-hero__description">
-            Where we are for you everything
-          </p>
           <Link to="/about" className="industry-hero__button">
             <span>Read more</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
